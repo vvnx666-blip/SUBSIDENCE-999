@@ -14,7 +14,24 @@ local LootSystem = require(script.Parent.Systems.LootSystem)
 
 Net.serverInit()
 GameState.init()
-WorldService.buildLobby()
+local built, buildErr = pcall(function()
+	WorldService.buildLobby()
+end)
+if not built then
+	warn("[SUBSIDENCE 999] world build failed: ", buildErr)
+	local rescue = Instance.new("Part")
+	rescue.Name = "RescueFloor"
+	rescue.Anchored = true
+	rescue.Size = Vector3.new(40, 1, 40)
+	rescue.Position = Vector3.new(0, -0.5, -34)
+	rescue.Material = Enum.Material.Concrete
+	rescue.Parent = workspace
+	local spawn = Instance.new("SpawnLocation")
+	spawn.Anchored = true
+	spawn.Size = Vector3.new(8, 1, 8)
+	spawn.Position = Vector3.new(0, 0.5, -34)
+	spawn.Parent = workspace
+end
 RoundDirector.bind()
 
 local function hook(player: Player)

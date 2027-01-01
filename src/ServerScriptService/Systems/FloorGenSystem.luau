@@ -263,13 +263,18 @@ function FloorGenSystem.build(floorIndex: number): Model
 	WorldKit.part(floor, "CrateBand", Vector3.new(2.3, 0.12, 1.9), crateA.CFrame * CFrame.new(0, 0.4, 0), Color3.fromRGB(70, 74, 78), Enum.Material.Metal)
 	WorldKit.part(floor, "CrateDress", Vector3.new(2.0, 1.6, 1.6), CFrame.new(36, 1.0, 78), Color3.fromRGB(104, 80, 48), Enum.Material.Wood)
 
-	PbrRuntime.placeHero("SupplyCrate", CFrame.new(-26, 1.1, 48), 2.1, "Wood", floor)
-	PbrRuntime.placeHero("SupplyCrate", CFrame.new(36, 1.0, 78), 2.0, "Wood", floor)
-	PbrRuntime.placeHero("FluorescentLamp", CFrame.new(0, 12.2, 22), 2.2, "Metal", floor)
-	PbrRuntime.placeHero("FluorescentLamp", CFrame.new(16, 12.2, 30), 2.2, "Metal", floor)
-	PbrRuntime.placeHero("DebrisCluster", CFrame.new(34, 0.3, 84), 2.8, "Concrete", floor)
-	PbrRuntime.placeHero("DebrisCluster", CFrame.new(-12, 0.3, 60), 2.4, "Concrete", floor)
-	PbrRuntime.skinTree(floor)
+	local dressed, dressErr = pcall(function()
+		PbrRuntime.placeHero("SupplyCrate", CFrame.new(-26, 1.1, 48), 2.1, "Wood", floor)
+		PbrRuntime.placeHero("SupplyCrate", CFrame.new(36, 1.0, 78), 2.0, "Wood", floor)
+		PbrRuntime.placeHero("FluorescentLamp", CFrame.new(0, 12.2, 22), 2.2, "Metal", floor)
+		PbrRuntime.placeHero("FluorescentLamp", CFrame.new(16, 12.2, 30), 2.2, "Metal", floor)
+		PbrRuntime.placeHero("DebrisCluster", CFrame.new(34, 0.3, 84), 2.8, "Concrete", floor)
+		PbrRuntime.placeHero("DebrisCluster", CFrame.new(-12, 0.3, 60), 2.4, "Concrete", floor)
+		PbrRuntime.skinTree(floor)
+	end)
+	if not dressed then
+		warn("[SUBSIDENCE 999] floor material dress failed: ", dressErr)
+	end
 
 	floor:SetAttribute("FloorIndex", floorIndex)
 	return floor

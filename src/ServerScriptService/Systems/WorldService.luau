@@ -25,7 +25,11 @@ local function ensureEffect(className: string, name: string): Instance
 end
 
 local function lighting()
-	Lighting.Technology = Enum.Technology.Future
+	-- Technology is RobloxScript-only. Future is authored in default.project.json.
+	pcall(function()
+		Lighting.LightingStyle = Enum.LightingStyle.Realistic
+		Lighting.PrioritizeLightingQuality = true
+	end)
 	Lighting.Brightness = 0.85
 	Lighting.ClockTime = 20.15
 	Lighting.Ambient = Color3.fromRGB(12, 14, 16)
@@ -34,9 +38,9 @@ local function lighting()
 	Lighting.ColorShift_Bottom = Color3.fromRGB(8, 8, 10)
 	Lighting.EnvironmentDiffuseScale = 0.28
 	Lighting.EnvironmentSpecularScale = 0.72
-	Lighting.FogColor = Color3.fromRGB(28, 32, 36)
-	Lighting.FogStart = 12
-	Lighting.FogEnd = 118
+	Lighting.FogColor = Color3.fromRGB(36, 40, 44)
+	Lighting.FogStart = 8
+	Lighting.FogEnd = 96
 	Lighting.GlobalShadows = true
 	Lighting.ShadowSoftness = 0.28
 	Lighting.ExposureCompensation = -0.08
@@ -76,6 +80,8 @@ function WorldService.applyRaidMood(collapsing: boolean)
 	local grade = Lighting:FindFirstChild("Grade")
 	if collapsing then
 		Lighting.FogColor = Color3.fromRGB(62, 26, 22)
+		Lighting.FogStart = 6
+		Lighting.FogEnd = 72
 		Lighting.Ambient = Color3.fromRGB(32, 12, 10)
 		Lighting.ExposureCompensation = -0.18
 		if grade and grade:IsA("ColorCorrectionEffect") then
@@ -83,7 +89,9 @@ function WorldService.applyRaidMood(collapsing: boolean)
 			grade.Contrast = 0.22
 		end
 	else
-		Lighting.FogColor = Color3.fromRGB(28, 32, 36)
+		Lighting.FogColor = Color3.fromRGB(36, 40, 44)
+		Lighting.FogStart = 8
+		Lighting.FogEnd = 96
 		Lighting.Ambient = Color3.fromRGB(12, 14, 16)
 		Lighting.ExposureCompensation = -0.08
 		if grade and grade:IsA("ColorCorrectionEffect") then
@@ -98,7 +106,13 @@ function WorldService.buildLobby()
 	world.Name = "SubsidenceWorld"
 	world.Parent = Workspace
 
-	lighting()
+	local lit, lightErr = pcall(lighting)
+	if not lit then
+		warn("[SUBSIDENCE 999] lighting setup failed: ", lightErr)
+		Lighting.FogStart = 8
+		Lighting.FogEnd = 96
+		Lighting.FogColor = Color3.fromRGB(36, 40, 44)
+	end
 
 	-- Clear default baseplate if present.
 	local base = Workspace:FindFirstChild("Baseplate")
@@ -207,29 +221,34 @@ function WorldService.buildLobby()
 	rainBed.RollOffMaxDistance = 90
 	rainBed:Play()
 
-	-- Hero meshes sit on the played scene. Collision stays on the original parts.
-	local rig = ElevatorSystem.model()
-	local doorL = rig and rig:FindFirstChild("DoorL")
-	local doorR = rig and rig:FindFirstChild("DoorR")
-	local heroL = PbrRuntime.placeHero("ElevatorDoor", CFrame.new(-3.15, 5.05, -0.72), 3.15, "Metal", rig)
-	local heroR = PbrRuntime.placeHero("ElevatorDoor", CFrame.new(3.15, 5.05, -0.72) * CFrame.Angles(0, math.pi, 0), 3.15, "Metal", rig)
-	local function carry(mesh, door)
-		if mesh and door and door:IsA("BasePart") then
-			mesh.Anchored = false
-			mesh.Massless = true
-			local weld = Instance.new("WeldConstraint")
-			weld.Part0 = door
-			weld.Part1 = mesh
-			weld.Parent = mesh
+	-- Materials are optional. A failed skin must not erase the lobby or elevator.
+	local dressed, dressErr = pcall(function()
+		local rig = ElevatorSystem.model()
+		local doorL = rig and rig:FindFirstChild("DoorL")
+		local doorR = rig and rig:FindFirstChild("DoorR")
+		local heroL = PbrRuntime.placeHero("ElevatorDoor", CFrame.new(-3.15, 5.05, -0.72), 3.15, "Metal", rig)
+		local heroR = PbrRuntime.placeHero("ElevatorDoor", CFrame.new(3.15, 5.05, -0.72) * CFrame.Angles(0, math.pi, 0), 3.15, "Metal", rig)
+		local function carry(mesh, door)
+			if mesh and door and door:IsA("BasePart") then
+				mesh.Anchored = false
+				mesh.Massless = true
+				local weld = Instance.new("WeldConstraint")
+				weld.Part0 = door
+				weld.Part1 = mesh
+				weld.Parent = mesh
+			end
 		end
+		carry(heroL, doorL)
+		carry(heroR, doorR)
+		PbrRuntime.placeHero("SupplyCrate", CFrame.new(-12, 0.7, -30), 2.2, "Wood", lobby)
+		PbrRuntime.placeHero("SupplyCrate", CFrame.new(12.5, 0.7, -29), 2.0, "Wood", lobby)
+		PbrRuntime.placeHero("FluorescentLamp", CFrame.new(0, 15.4, -34), 2.4, "Metal", lobby)
+		PbrRuntime.placeHero("DebrisCluster", CFrame.new(8, 0.2, -46), 2.6, "Concrete", lobby)
+		PbrRuntime.skinTree(world)
+	end)
+	if not dressed then
+		warn("[SUBSIDENCE 999] material dress failed: ", dressErr)
 	end
-	carry(heroL, doorL)
-	carry(heroR, doorR)
-	PbrRuntime.placeHero("SupplyCrate", CFrame.new(-12, 0.7, -30), 2.2, "Wood", lobby)
-	PbrRuntime.placeHero("SupplyCrate", CFrame.new(12.5, 0.7, -29), 2.0, "Wood", lobby)
-	PbrRuntime.placeHero("FluorescentLamp", CFrame.new(0, 15.4, -34), 2.4, "Metal", lobby)
-	PbrRuntime.placeHero("DebrisCluster", CFrame.new(8, 0.2, -46), 2.6, "Concrete", lobby)
-	PbrRuntime.skinTree(world)
 
 	return world
 end
