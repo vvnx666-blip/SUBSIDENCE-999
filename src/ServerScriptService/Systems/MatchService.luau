@@ -369,9 +369,10 @@ function MatchService.build(parent: Instance)
 		pad.Reflectance = 0
 		pad.CastShadow = false
 		pad:SetAttribute("MatchCircle", circle.id)
-		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(214, 242, 232), Vector2.new(6.4, 1.8))
-		labelGui.StudsOffset = Vector3.new(0, 2.5, 0)
-		labelGui.MaxDistance = 26
+		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(214, 242, 232), Vector2.new(4.6, 1.15))
+		labelGui.StudsOffset = Vector3.new(0, 2.2, 0)
+		labelGui.MaxDistance = 8
+		labelGui:SetAttribute("UsePrompt", true)
 		labelGui.AlwaysOnTop = false
 		local light = WorldKit.pointLight(pad, Color3.fromRGB(110, 210, 190), 0.46, 10)
 		light.Shadows = false

@@ -13,6 +13,7 @@ require(Controllers:WaitForChild("InputController")).start()
 require(Controllers:WaitForChild("CameraController")).start()
 require(Controllers:WaitForChild("AudioController")).start()
 require(Controllers:WaitForChild("TouchController")).start()
+require(Controllers:WaitForChild("PromptController")).start()
 require(Controllers:WaitForChild("StoryController")).start()
 
 print("[SUBSIDENCE 999] client ready")

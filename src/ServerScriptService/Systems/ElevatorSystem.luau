@@ -111,10 +111,11 @@ function ElevatorSystem.build(parent: Instance)
 
 	lever = WorldKit.part(cabin, "Lever", Vector3.new(0.4, 1.6, 0.4), CFrame.new(5.6, 3.6, -13.6), Color3.fromRGB(180, 48, 36), Enum.Material.Metal)
 	WorldKit.part(cabin, "Panel", Vector3.new(1.6, 2.4, 0.2), CFrame.new(5.6, 5.4, -14.9), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
-	local leverLabel = WorldKit.billboard(lever, "Pull the lever to extract", Color3.fromRGB(255, 210, 120), Vector2.new(7.2, 1.8))
-	leverLabel.AlwaysOnTop = true
-	leverLabel.MaxDistance = 28
-	leverLabel:SetAttribute("KeepVisible", true)
+	local leverLabel = WorldKit.billboard(lever, "Pull the lever to extract", Color3.fromRGB(255, 210, 120), Vector2.new(4.2, 1.05))
+	leverLabel.AlwaysOnTop = false
+	leverLabel.MaxDistance = 9
+	leverLabel.StudsOffset = Vector3.new(0, 1.5, 0)
+	leverLabel:SetAttribute("UsePrompt", true)
 
 	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(214, 218, 200), Enum.Material.SmoothPlastic)
 	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 0.95, 20)
@@ -134,49 +135,90 @@ function ElevatorSystem.build(parent: Instance)
 	local hum = WorldKit.sound(cargoPad, "rbxasset://sounds/bass.wav", 0.055, true, 0.45)
 	hum:Play()
 
-	doorsOpen = true
-	ElevatorSystem.openDoors(true)
+	leftDoor.Transparency = 0
+	rightDoor.Transparency = 0
+	doorsOpen = false
+	ElevatorSystem.closeDoors(true)
+	ElevatorSystem.bindDoorPieces()
 	return rig
 end
+
+local doorFollowers: { { part: BasePart, door: BasePart, offset: CFrame } } = {}
 
 local function tweenDoor(door: BasePart, cf: CFrame, instant: boolean)
 	if instant then
 		door.CFrame = cf
+	else
+		TweenService:Create(door, TweenInfo.new(1.15, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { CFrame = cf }):Play()
+	end
+	for _, follower in ipairs(doorFollowers) do
+		if follower.door == door and follower.part.Parent then
+			local nextCf = cf * follower.offset
+			if instant then
+				follower.part.CFrame = nextCf
+			else
+				TweenService:Create(follower.part, TweenInfo.new(1.15, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { CFrame = nextCf }):Play()
+			end
+		end
+	end
+end
+
+function ElevatorSystem.bindDoorPieces()
+	table.clear(doorFollowers)
+	if not rig or not leftDoor or not rightDoor then
 		return
 	end
-	TweenService:Create(door, TweenInfo.new(1.15, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { CFrame = cf }):Play()
+	local function belongs(part: BasePart, door: BasePart): boolean
+		if part == door then
+			return false
+		end
+		if part.Name == "DoorPanelL" or part.Name == "DoorSlitL" or string.sub(part.Name, 1, 5) == "DoorL" then
+			return door == leftDoor
+		end
+		if part.Name == "DoorPanelR" or part.Name == "DoorSlitR" or string.sub(part.Name, 1, 5) == "DoorR" then
+			return door == rightDoor
+		end
+		return part:IsDescendantOf(door)
+	end
+	for _, inst in ipairs(rig:GetDescendants()) do
+		if inst:IsA("BasePart") then
+			local door = if belongs(inst, leftDoor) then leftDoor elseif belongs(inst, rightDoor) then rightDoor else nil
+			if door then
+				for _, weld in ipairs(inst:GetChildren()) do
+					if weld:IsA("WeldConstraint") then
+						weld:Destroy()
+					end
+				end
+				inst.Anchored = true
+				inst.CanCollide = false
+				table.insert(doorFollowers, {
+					part = inst,
+					door = door,
+					offset = door.CFrame:ToObjectSpace(inst.CFrame),
+				})
+			end
+		end
+	end
 end
 
 function ElevatorSystem.openDoors(instant: boolean?)
 	doorsOpen = true
+	leftDoor.Transparency = 0
+	rightDoor.Transparency = 0
 	leftDoor.CanCollide = false
 	rightDoor.CanCollide = false
 	tweenDoor(leftDoor, CFrame.new(-8.4, 5.05, -0.55), instant == true)
 	tweenDoor(rightDoor, CFrame.new(8.4, 5.05, -0.55), instant == true)
-	local slitL = rig:FindFirstChild("DoorSlitL")
-	local slitR = rig:FindFirstChild("DoorSlitR")
-	if slitL and slitL:IsA("BasePart") then
-		tweenDoor(slitL, CFrame.new(-6.95, 6.4, -0.74), instant == true)
-	end
-	if slitR and slitR:IsA("BasePart") then
-		tweenDoor(slitR, CFrame.new(6.95, 6.4, -0.74), instant == true)
-	end
 	local snd = WorldKit.sound(leftDoor, "rbxasset://sounds/switch.wav", 0.5, false, 0.7)
 	snd:Play()
 end
 
 function ElevatorSystem.closeDoors(instant: boolean?)
 	doorsOpen = false
+	leftDoor.Transparency = 0
+	rightDoor.Transparency = 0
 	tweenDoor(leftDoor, CFrame.new(-3.15, 5.05, -0.55), instant == true)
 	tweenDoor(rightDoor, CFrame.new(3.15, 5.05, -0.55), instant == true)
-	local slitL = rig:FindFirstChild("DoorSlitL")
-	local slitR = rig:FindFirstChild("DoorSlitR")
-	if slitL and slitL:IsA("BasePart") then
-		tweenDoor(slitL, CFrame.new(-1.7, 6.4, -0.74), instant == true)
-	end
-	if slitR and slitR:IsA("BasePart") then
-		tweenDoor(slitR, CFrame.new(1.7, 6.4, -0.74), instant == true)
-	end
 	task.delay(if instant then 0 else 1.1, function()
 		if not doorsOpen then
 			leftDoor.CanCollide = true

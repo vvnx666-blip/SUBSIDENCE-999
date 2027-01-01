@@ -205,9 +205,10 @@ function WorldService.buildLobby()
 		local halo = glowDisc(lobby, "ClassHalo_" .. info.id, 6.1, CFrame.new(info.x, 0.22, -40) * yaw, classGlow[info.id], 0.62)
 		local pad = glowDisc(lobby, "Class_" .. info.id, 5.1, CFrame.new(info.x, 0.34, -40) * yaw, classGlow[info.id], 0.18)
 		pad:SetAttribute("ClassId", info.id)
-		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(214, 236, 228), Vector2.new(6.8, 2.1))
-		classLabel.StudsOffset = Vector3.new(0, 3.2, 0)
-		classLabel.MaxDistance = 26
+		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(214, 236, 228), Vector2.new(4.4, 1.15))
+		classLabel.StudsOffset = Vector3.new(0, 2.4, 0)
+		classLabel.MaxDistance = 10
+		classLabel:SetAttribute("UsePrompt", true)
 		classLabel:SetAttribute("ClassId", info.id)
 		local light = WorldKit.pointLight(pad, classGlow[info.id], 0.48, 9)
 		light.Shadows = false
@@ -218,9 +219,9 @@ function WorldService.buildLobby()
 	local ready = WorldKit.part(lobby, "ReadyConsole", Vector3.new(2.2, 3.2, 1.2), CFrame.new(0, 1.6, -20), Color3.fromRGB(28, 32, 34), Enum.Material.Metal)
 	ready:SetAttribute("ReadyConsole", true)
 	WorldKit.surfaceText(ready, Enum.NormalId.Front, "ROOMS", Color3.fromRGB(140, 230, 170), Color3.fromRGB(8, 12, 10))
-	local readyLabel = WorldKit.billboard(ready, "Enter a circle to create a room", Color3.fromRGB(180, 255, 200), Vector2.new(7.4, 1.8))
-	readyLabel.StudsOffset = Vector3.new(0, 3.1, 0)
-	readyLabel.MaxDistance = 24
+	local readyLabel = WorldKit.billboard(ready, "Enter a circle to create a room", Color3.fromRGB(180, 255, 200), Vector2.new(5.2, 1.15))
+	readyLabel.StudsOffset = Vector3.new(0, 2.4, 0)
+	readyLabel.MaxDistance = 7
 
 	-- Readable dusk hall. SmoothPlastic fixtures avoid the Neon wash, and the lamps stay bright enough to see the room.
 	for _, x in ipairs({ -16, 0, 16 }) do
@@ -296,6 +297,7 @@ function WorldService.buildLobby()
 	if not dressed then
 		warn("[SUBSIDENCE 999] lobby dress failed: ", dressErr)
 	end
+	ElevatorSystem.bindDoorPieces()
 	require(script.Parent.MatchService).build(lobby)
 	for _, inst in ipairs(lobby:GetChildren()) do
 		if inst:IsA("BasePart") and (string.sub(inst.Name, 1, 11) == "MatchCircle" or string.sub(inst.Name, 1, 9) == "MatchHalo") then
@@ -311,6 +313,11 @@ function WorldService.setSealVisible(visible: boolean)
 	if seal and seal:IsA("BasePart") then
 		seal.Transparency = if visible then 0 else 1
 		seal.CanCollide = visible
+		for _, gui in ipairs(seal:GetChildren()) do
+			if gui:IsA("SurfaceGui") then
+				gui.Enabled = visible
+			end
+		end
 	end
 end
 

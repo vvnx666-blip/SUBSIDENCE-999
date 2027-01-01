@@ -87,8 +87,9 @@ function LootSystem.spawn(itemId: string, position: Vector3): Model?
 	dressLoot(model, body, item.id)
 	local glow = WorldKit.pointLight(body, colorOf(item), 0.28, 5)
 	glow.Shadows = false
-	local label = WorldKit.billboard(body, item.name, Color3.fromRGB(230, 220, 190), Vector2.new(3.6, 1.1))
-	label.MaxDistance = 16
+	local label = WorldKit.billboard(body, item.name, Color3.fromRGB(230, 220, 190), Vector2.new(2.8, 0.85))
+	label.MaxDistance = 10
+	label:SetAttribute("UsePrompt", true)
 	label.AlwaysOnTop = false
 	model.PrimaryPart = body
 	model.Parent = FloorGenSystem.current() or workspace

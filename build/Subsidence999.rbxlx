@@ -1043,6 +1043,13 @@ LocaleData.Rows = {
 	{ "classShort.Hauler", "Hauler", "搬运工", "搬運工", "運搬役", "운반원", "Cargador", "Carregador", "Porteur", "Träger", "Грузчик", "Pengangkut", "คนขนของ", "Người khuân", "Taşıyıcı", "Tragarz", "Portatore", "ढोने वाला", "حمّال" },
 	{ "classShort.Sonar", "Scout", "侦察兵", "偵察兵", "斥候", "정찰병", "Explorador", "Batedor", "Éclaireur", "Späher", "Разведчик", "Pengintai", "หน่วยลาดตระเวน", "Trinh sát", "İzci", "Zwiadowca", "Esploratore", "स्काउट", "كشاف" },
 	{ "classShort.Medic", "Medic", "医疗兵", "醫療兵", "衛生兵", "의무병", "Médico", "Médico", "Médecin", "Sanitäter", "Медик", "Medis", "แพทย์", "Quân y", "Sıhhiyeci", "Medyk", "Medico", "मेडिक", "مسعف" },
+	{ "prompt.selectClass", "Select this character", "选择该职业", "選擇該職業", "このキャラクターを選ぶ", "이 캐릭터 선택", "Elegir este personaje", "Selecionar este personagem", "Choisir ce personnage", "Diesen Charakter wählen", "Выбрать этого персонажа", "Pilih karakter ini", "เลือกตัวละครนี้", "Chọn nhân vật này", "Bu karakteri seç", "Wybierz tę postać", "Scegli questo personaggio", "यह किरदार चुनें", "اختر هذه الشخصية" },
+	{ "prompt.walkCircle", "Walk into the circle", "走进光圈", "走進光圈", "円の中に入る", "원 안으로 들어가기", "Entra en el círculo", "Entre no círculo", "Entrez dans le cercle", "In den Kreis gehen", "Войдите в круг", "Masuk ke lingkaran", "เดินเข้าไปในวง", "Đi vào vòng", "Dairenin içine gir", "Wejdź do kręgu", "Entra nel cerchio", "वृत्त में जाएँ", "ادخل الدائرة" },
+	{ "prompt.pickup", "Pick up", "拾取", "拾取", "拾う", "줍기", "Recoger", "Pegar", "Ramasser", "Aufheben", "Подобрать", "Ambil", "เก็บ", "Nhặt", "Al", "Podnieś", "Raccogli", "उठाएँ", "التقط" },
+	{ "prompt.stow", "Stow the cargo", "存放货物", "存放貨物", "荷物を置く", "화물 보관", "Guardar la carga", "Guardar a carga", "Ranger la cargaison", "Fracht verstauen", "Убрать груз", "Simpan muatan", "เก็บสินค้า", "Cất hàng", "Yükü yerleştir", "Odłóż ładunek", "Riponi il carico", "माल रखें", "ضع الحمولة" },
+	{ "prompt.column", "Break the support column", "拆除承重柱", "拆除承重柱", "支柱を壊す", "지지 기둥 파괴", "Romper la columna", "Quebrar a coluna", "Briser la colonne", "Stützsäule brechen", "Сломать опорную колонну", "Hancurkan pilar", "ทำลายเสาค้ำ", "Phá cột chịu lực", "Taşıyıcı kolonu kır", "Złam kolumnę nośną", "Rompi la colonna", "सहायक स्तंभ तोड़ें", "اكسر العمود الداعم" },
+	{ "prompt.revive", "Revive teammate", "救起队友", "救起隊友", "仲間を起こす", "동료 소생", "Reanimar al compañero", "Reanimar o colega", "Réanimer le coéquipier", "Teammitglied wiederbeleben", "Поднять напарника", "Bangunkan rekan", "ช่วยเพื่อนร่วมทีม", "Cứu đồng đội", "Takım arkadaşını kaldır", "Ożyw sojusznika", "Rianima il compagno", "साथी को उठाएँ", "أنقذ الزميل" },
+	{ "prompt.keyE", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E" },
 }
 
 function LocaleData.entries()
@@ -1941,7 +1948,7 @@ function RoundDirector.onReturnLobby()
 	ThreatSystem.clear()
 	LootSystem.clear()
 	ElevatorSystem.clearCargo()
-	ElevatorSystem.openDoors(true)
+	ElevatorSystem.closeDoors(true)
 	WorldService.setSealVisible(true)
 	for _, player in ipairs(Players:GetPlayers()) do
 		player:LoadCharacter()
@@ -2288,10 +2295,11 @@ function ElevatorSystem.build(parent: Instance)
 
 	lever = WorldKit.part(cabin, "Lever", Vector3.new(0.4, 1.6, 0.4), CFrame.new(5.6, 3.6, -13.6), Color3.fromRGB(180, 48, 36), Enum.Material.Metal)
 	WorldKit.part(cabin, "Panel", Vector3.new(1.6, 2.4, 0.2), CFrame.new(5.6, 5.4, -14.9), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
-	local leverLabel = WorldKit.billboard(lever, "Pull the lever to extract", Color3.fromRGB(255, 210, 120), Vector2.new(7.2, 1.8))
-	leverLabel.AlwaysOnTop = true
-	leverLabel.MaxDistance = 28
-	leverLabel:SetAttribute("KeepVisible", true)
+	local leverLabel = WorldKit.billboard(lever, "Pull the lever to extract", Color3.fromRGB(255, 210, 120), Vector2.new(4.2, 1.05))
+	leverLabel.AlwaysOnTop = false
+	leverLabel.MaxDistance = 9
+	leverLabel.StudsOffset = Vector3.new(0, 1.5, 0)
+	leverLabel:SetAttribute("UsePrompt", true)
 
 	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(214, 218, 200), Enum.Material.SmoothPlastic)
 	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 0.95, 20)
@@ -2311,49 +2319,90 @@ function ElevatorSystem.build(parent: Instance)
 	local hum = WorldKit.sound(cargoPad, "rbxasset://sounds/bass.wav", 0.055, true, 0.45)
 	hum:Play()
 
-	doorsOpen = true
-	ElevatorSystem.openDoors(true)
+	leftDoor.Transparency = 0
+	rightDoor.Transparency = 0
+	doorsOpen = false
+	ElevatorSystem.closeDoors(true)
+	ElevatorSystem.bindDoorPieces()
 	return rig
 end
+
+local doorFollowers: { { part: BasePart, door: BasePart, offset: CFrame } } = {}
 
 local function tweenDoor(door: BasePart, cf: CFrame, instant: boolean)
 	if instant then
 		door.CFrame = cf
+	else
+		TweenService:Create(door, TweenInfo.new(1.15, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { CFrame = cf }):Play()
+	end
+	for _, follower in ipairs(doorFollowers) do
+		if follower.door == door and follower.part.Parent then
+			local nextCf = cf * follower.offset
+			if instant then
+				follower.part.CFrame = nextCf
+			else
+				TweenService:Create(follower.part, TweenInfo.new(1.15, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { CFrame = nextCf }):Play()
+			end
+		end
+	end
+end
+
+function ElevatorSystem.bindDoorPieces()
+	table.clear(doorFollowers)
+	if not rig or not leftDoor or not rightDoor then
 		return
 	end
-	TweenService:Create(door, TweenInfo.new(1.15, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { CFrame = cf }):Play()
+	local function belongs(part: BasePart, door: BasePart): boolean
+		if part == door then
+			return false
+		end
+		if part.Name == "DoorPanelL" or part.Name == "DoorSlitL" or string.sub(part.Name, 1, 5) == "DoorL" then
+			return door == leftDoor
+		end
+		if part.Name == "DoorPanelR" or part.Name == "DoorSlitR" or string.sub(part.Name, 1, 5) == "DoorR" then
+			return door == rightDoor
+		end
+		return part:IsDescendantOf(door)
+	end
+	for _, inst in ipairs(rig:GetDescendants()) do
+		if inst:IsA("BasePart") then
+			local door = if belongs(inst, leftDoor) then leftDoor elseif belongs(inst, rightDoor) then rightDoor else nil
+			if door then
+				for _, weld in ipairs(inst:GetChildren()) do
+					if weld:IsA("WeldConstraint") then
+						weld:Destroy()
+					end
+				end
+				inst.Anchored = true
+				inst.CanCollide = false
+				table.insert(doorFollowers, {
+					part = inst,
+					door = door,
+					offset = door.CFrame:ToObjectSpace(inst.CFrame),
+				})
+			end
+		end
+	end
 end
 
 function ElevatorSystem.openDoors(instant: boolean?)
 	doorsOpen = true
+	leftDoor.Transparency = 0
+	rightDoor.Transparency = 0
 	leftDoor.CanCollide = false
 	rightDoor.CanCollide = false
 	tweenDoor(leftDoor, CFrame.new(-8.4, 5.05, -0.55), instant == true)
 	tweenDoor(rightDoor, CFrame.new(8.4, 5.05, -0.55), instant == true)
-	local slitL = rig:FindFirstChild("DoorSlitL")
-	local slitR = rig:FindFirstChild("DoorSlitR")
-	if slitL and slitL:IsA("BasePart") then
-		tweenDoor(slitL, CFrame.new(-6.95, 6.4, -0.74), instant == true)
-	end
-	if slitR and slitR:IsA("BasePart") then
-		tweenDoor(slitR, CFrame.new(6.95, 6.4, -0.74), instant == true)
-	end
 	local snd = WorldKit.sound(leftDoor, "rbxasset://sounds/switch.wav", 0.5, false, 0.7)
 	snd:Play()
 end
 
 function ElevatorSystem.closeDoors(instant: boolean?)
 	doorsOpen = false
+	leftDoor.Transparency = 0
+	rightDoor.Transparency = 0
 	tweenDoor(leftDoor, CFrame.new(-3.15, 5.05, -0.55), instant == true)
 	tweenDoor(rightDoor, CFrame.new(3.15, 5.05, -0.55), instant == true)
-	local slitL = rig:FindFirstChild("DoorSlitL")
-	local slitR = rig:FindFirstChild("DoorSlitR")
-	if slitL and slitL:IsA("BasePart") then
-		tweenDoor(slitL, CFrame.new(-1.7, 6.4, -0.74), instant == true)
-	end
-	if slitR and slitR:IsA("BasePart") then
-		tweenDoor(slitR, CFrame.new(1.7, 6.4, -0.74), instant == true)
-	end
 	task.delay(if instant then 0 else 1.1, function()
 		if not doorsOpen then
 			leftDoor.CanCollide = true
@@ -2729,7 +2778,9 @@ function FloorGenSystem.build(floorIndex: number): Model
 	local column = WorldKit.part(floor, "SupportColumn", Vector3.new(2.2, 12.4, 2.2), CFrame.new(34, 6.3, 86), Color3.fromRGB(120, 112, 100), Enum.Material.Concrete)
 	column:SetAttribute("SupportColumn", true)
 	column:SetAttribute("Broken", false)
-	WorldKit.billboard(column, "Support column", Color3.fromRGB(255, 170, 90), Vector2.new(4.4, 1.2))
+	local columnLabel = WorldKit.billboard(column, "Support column", Color3.fromRGB(255, 170, 90), Vector2.new(3.2, 0.9))
+	columnLabel.MaxDistance = 12
+	columnLabel:SetAttribute("UsePrompt", true)
 	WorldKit.pointLight(column, Color3.fromRGB(180, 90, 40), 0.45, 10)
 	ceilingLamp(floor, 34, 86, false)
 
@@ -3011,8 +3062,9 @@ function LootSystem.spawn(itemId: string, position: Vector3): Model?
 	dressLoot(model, body, item.id)
 	local glow = WorldKit.pointLight(body, colorOf(item), 0.28, 5)
 	glow.Shadows = false
-	local label = WorldKit.billboard(body, item.name, Color3.fromRGB(230, 220, 190), Vector2.new(3.6, 1.1))
-	label.MaxDistance = 16
+	local label = WorldKit.billboard(body, item.name, Color3.fromRGB(230, 220, 190), Vector2.new(2.8, 0.85))
+	label.MaxDistance = 10
+	label:SetAttribute("UsePrompt", true)
 	label.AlwaysOnTop = false
 	model.PrimaryPart = body
 	model.Parent = FloorGenSystem.current() or workspace
@@ -3623,9 +3675,10 @@ function MatchService.build(parent: Instance)
 		pad.Reflectance = 0
 		pad.CastShadow = false
 		pad:SetAttribute("MatchCircle", circle.id)
-		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(214, 242, 232), Vector2.new(6.4, 1.8))
-		labelGui.StudsOffset = Vector3.new(0, 2.5, 0)
-		labelGui.MaxDistance = 26
+		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(214, 242, 232), Vector2.new(4.6, 1.15))
+		labelGui.StudsOffset = Vector3.new(0, 2.2, 0)
+		labelGui.MaxDistance = 8
+		labelGui:SetAttribute("UsePrompt", true)
 		labelGui.AlwaysOnTop = false
 		local light = WorldKit.pointLight(pad, Color3.fromRGB(110, 210, 190), 0.46, 10)
 		light.Shadows = false
@@ -4716,10 +4769,10 @@ function WorldKit.billboard(parent: BasePart, text: string, color: Color3, size:
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "Label"
 	-- BillboardGui scale is in studs, so labels stay in the world instead of filling the screen.
-	gui.Size = UDim2.fromScale((size and size.X) or 6, (size and size.Y) or 1.5)
-	gui.StudsOffset = Vector3.new(0, parent.Size.Y * 0.5 + 1.4, 0)
+	gui.Size = UDim2.fromScale((size and size.X) or 4, (size and size.Y) or 1.05)
+	gui.StudsOffset = Vector3.new(0, math.min(parent.Size.Y, 2.2) * 0.5 + 1.1, 0)
 	gui.AlwaysOnTop = false
-	gui.MaxDistance = 36
+	gui.MaxDistance = 12
 	gui.LightInfluence = 0
 	gui.ClipsDescendants = false
 	gui.Parent = parent
@@ -4736,8 +4789,8 @@ function WorldKit.billboard(parent: BasePart, text: string, color: Color3, size:
 	label.TextStrokeTransparency = 0.28
 	label.Parent = gui
 	local limit = Instance.new("UITextSizeConstraint")
-	limit.MaxTextSize = 26
-	limit.MinTextSize = 8
+	limit.MaxTextSize = 18
+	limit.MinTextSize = 10
 	limit.Parent = label
 	return gui
 end
@@ -5010,9 +5063,10 @@ function WorldService.buildLobby()
 		local halo = glowDisc(lobby, "ClassHalo_" .. info.id, 6.1, CFrame.new(info.x, 0.22, -40) * yaw, classGlow[info.id], 0.62)
 		local pad = glowDisc(lobby, "Class_" .. info.id, 5.1, CFrame.new(info.x, 0.34, -40) * yaw, classGlow[info.id], 0.18)
 		pad:SetAttribute("ClassId", info.id)
-		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(214, 236, 228), Vector2.new(6.8, 2.1))
-		classLabel.StudsOffset = Vector3.new(0, 3.2, 0)
-		classLabel.MaxDistance = 26
+		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(214, 236, 228), Vector2.new(4.4, 1.15))
+		classLabel.StudsOffset = Vector3.new(0, 2.4, 0)
+		classLabel.MaxDistance = 10
+		classLabel:SetAttribute("UsePrompt", true)
 		classLabel:SetAttribute("ClassId", info.id)
 		local light = WorldKit.pointLight(pad, classGlow[info.id], 0.48, 9)
 		light.Shadows = false
@@ -5023,9 +5077,9 @@ function WorldService.buildLobby()
 	local ready = WorldKit.part(lobby, "ReadyConsole", Vector3.new(2.2, 3.2, 1.2), CFrame.new(0, 1.6, -20), Color3.fromRGB(28, 32, 34), Enum.Material.Metal)
 	ready:SetAttribute("ReadyConsole", true)
 	WorldKit.surfaceText(ready, Enum.NormalId.Front, "ROOMS", Color3.fromRGB(140, 230, 170), Color3.fromRGB(8, 12, 10))
-	local readyLabel = WorldKit.billboard(ready, "Enter a circle to create a room", Color3.fromRGB(180, 255, 200), Vector2.new(7.4, 1.8))
-	readyLabel.StudsOffset = Vector3.new(0, 3.1, 0)
-	readyLabel.MaxDistance = 24
+	local readyLabel = WorldKit.billboard(ready, "Enter a circle to create a room", Color3.fromRGB(180, 255, 200), Vector2.new(5.2, 1.15))
+	readyLabel.StudsOffset = Vector3.new(0, 2.4, 0)
+	readyLabel.MaxDistance = 7
 
 	-- Readable dusk hall. SmoothPlastic fixtures avoid the Neon wash, and the lamps stay bright enough to see the room.
 	for _, x in ipairs({ -16, 0, 16 }) do
@@ -5101,6 +5155,7 @@ function WorldService.buildLobby()
 	if not dressed then
 		warn("[SUBSIDENCE 999] lobby dress failed: ", dressErr)
 	end
+	ElevatorSystem.bindDoorPieces()
 	require(script.Parent.MatchService).build(lobby)
 	for _, inst in ipairs(lobby:GetChildren()) do
 		if inst:IsA("BasePart") and (string.sub(inst.Name, 1, 11) == "MatchCircle" or string.sub(inst.Name, 1, 9) == "MatchHalo") then
@@ -5116,6 +5171,11 @@ function WorldService.setSealVisible(visible: boolean)
 	if seal and seal:IsA("BasePart") then
 		seal.Transparency = if visible then 0 else 1
 		seal.CanCollide = visible
+		for _, gui in ipairs(seal:GetChildren()) do
+			if gui:IsA("SurfaceGui") then
+				gui.Enabled = visible
+			end
+		end
 	end
 end
 
@@ -5832,7 +5892,7 @@ function HudController.start()
 	label(right, "Carry", "", UDim2.new(1, -22, 0, 18), UDim2.fromOffset(16, 50), false, 14)
 	label(right, "Class", "", UDim2.new(1, -22, 0, 18), UDim2.fromOffset(16, 72), false, 14)
 
-	local msg = label(gui, "Message", "", UDim2.new(0.7, 0, 0, 72), UDim2.new(0.15, 0, 0, 124), false, 16)
+	local msg = label(gui, "Message", "", UDim2.new(0.62, 0, 0, 36), UDim2.new(0.19, 0, 0, 118), false, 14)
 	msg.TextXAlignment = Enum.TextXAlignment.Center
 	msg.TextYAlignment = Enum.TextYAlignment.Top
 	msg.TextWrapped = true
@@ -5939,9 +5999,9 @@ function HudController.start()
 		if phone then
 			top.Size = UDim2.fromOffset(280, 92)
 			top.Position = UDim2.new(0.5, -140, 0, 6)
-			msg.Position = UDim2.new(0.05, 0, 0, 102)
-			msg.Size = UDim2.new(0.9, 0, 0, 72)
-			msg.TextSize = 15
+			msg.Position = UDim2.new(0.08, 0, 0, 100)
+			msg.Size = UDim2.new(0.84, 0, 0, 40)
+			msg.TextSize = 13
 			local pointsH = 96
 			local rigH = 120
 			left.Size = UDim2.fromOffset(210, rigH)
@@ -5985,9 +6045,9 @@ function HudController.start()
 			btnA.Position = UDim2.new(0.11, 0, 1, -104)
 			btnB.Size = UDim2.new(0.78, 0, 0, 42)
 			btnB.Position = UDim2.new(0.11, 0, 1, -52)
-			msg.Position = UDim2.new(0.16, 0, 0, topInset + 120)
-			msg.Size = UDim2.new(0.68, 0, 0, 72)
-			msg.TextSize = 16
+			msg.Position = UDim2.new(0.2, 0, 0, topInset + 116)
+			msg.Size = UDim2.new(0.6, 0, 0, 36)
+			msg.TextSize = 14
 		end
 		if room.Visible and not phone then
 			shopBtn.Position = UDim2.new(1, -176, 1, -340)
@@ -6291,6 +6351,295 @@ return IntroController
         </Item>
         <Item class="ModuleScript" referent="54">
           <Properties>
+            <string name="Name">PromptController</string>
+            <string name="Source"><![CDATA[-- Close-range use prompt. World labels stay small; the key or button appears only when the action is in range.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+
+local Locale = require(ReplicatedStorage.Shared.Locale)
+local Constants = require(ReplicatedStorage.Shared.Constants)
+
+local PromptController = {}
+
+local player = Players.LocalPlayer
+local gui: ScreenGui
+local panel: Frame
+local actionLabel: TextLabel
+local keyLabel: TextLabel
+local keyBadge: Frame
+
+local CLASS_RANGE = 6
+local LEVER_RANGE = 8
+local CIRCLE_RANGE = 8
+
+local function phase(): string
+	local state = ReplicatedStorage:FindFirstChild("RunState")
+	return tostring(state and state:GetAttribute("Phase") or "Lobby")
+end
+
+local function rootPart(): BasePart?
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if root and root:IsA("BasePart") then
+		return root
+	end
+	return nil
+end
+
+local function near(root: BasePart, position: Vector3, range: number): boolean
+	return (root.Position - position).Magnitude <= range
+end
+
+local function insideCabin(position: Vector3): boolean
+	return position.X > -6.4
+		and position.X < 6.4
+		and position.Z > -15.2
+		and position.Z < -1.2
+		and position.Y > -1
+		and position.Y < 12
+end
+
+local function touchPrompt(): boolean
+	if player.PlayerGui:FindFirstChild("TouchControls") then
+		return true
+	end
+	return UserInputService.TouchEnabled and UserInputService:GetLastInputType() == Enum.UserInputType.Touch
+end
+
+local function itemName(model: Model): string
+	local itemId = model:GetAttribute("ItemId")
+	local body = model.PrimaryPart
+	local labelGui = body and body:FindFirstChild("Label")
+	local textLabel = labelGui and labelGui:FindFirstChildOfClass("TextLabel")
+	if textLabel and textLabel.Text ~= "" then
+		return textLabel.Text
+	end
+	if typeof(itemId) == "string" then
+		return itemId
+	end
+	return model.Name
+end
+
+local function choose(): (string?, boolean)
+	local root = rootPart()
+	if not root or player:GetAttribute("Downed") == true then
+		return nil, false
+	end
+	local current = phase()
+	local world = Workspace:FindFirstChild("SubsidenceWorld")
+	if current == "Lobby" then
+		local lobby = world and world:FindFirstChild("Lobby")
+		if lobby then
+			local bestPad: BasePart? = nil
+			local bestDist = CLASS_RANGE
+			for _, pad in ipairs(lobby:GetChildren()) do
+				if pad:IsA("BasePart") and pad:GetAttribute("ClassId") then
+					local dist = (root.Position - pad.Position).Magnitude
+					if dist <= bestDist then
+						bestDist = dist
+						bestPad = pad
+					end
+				end
+			end
+			if bestPad then
+				return Locale.text("prompt.selectClass"), true
+			end
+			local roomId = tonumber(player:GetAttribute("RoomId")) or 0
+			if roomId <= 0 then
+				for _, pad in ipairs(lobby:GetChildren()) do
+					if pad:IsA("BasePart") and pad:GetAttribute("MatchCircle") then
+						local dx = root.Position.X - pad.Position.X
+						local dz = root.Position.Z - pad.Position.Z
+						if dx * dx + dz * dz <= CIRCLE_RANGE * CIRCLE_RANGE then
+							return Locale.text("prompt.walkCircle"), false
+						end
+					end
+				end
+			end
+		end
+		return nil, false
+	end
+
+	for _, other in ipairs(Players:GetPlayers()) do
+		if other ~= player and other:GetAttribute("Downed") == true then
+			local otherRoot = other.Character and other.Character:FindFirstChild("HumanoidRootPart")
+			if otherRoot and otherRoot:IsA("BasePart") and near(root, otherRoot.Position, Constants.ReviveRange) then
+				return Locale.text("prompt.revive"), true
+			end
+		end
+	end
+
+	local carrying = player:GetAttribute("Carrying")
+	if typeof(carrying) == "string" and carrying ~= "" and insideCabin(root.Position) then
+		return Locale.text("prompt.stow"), true
+	end
+
+	local rig = world and world:FindFirstChild("TheRig")
+	local cabin = rig and rig:FindFirstChild("Cabin")
+	local lever = cabin and cabin:FindFirstChild("Lever")
+	if lever and lever:IsA("BasePart") and near(root, lever.Position, LEVER_RANGE) then
+		if current == "RaidOpen" or current == "CollapseWarning" then
+			return Locale.text("world.lever"), true
+		end
+	end
+
+	if current == "RaidOpen" or current == "CollapseWarning" then
+		local floor: Instance? = nil
+		if world then
+			for _, child in ipairs(world:GetChildren()) do
+				if child:IsA("Model") and string.sub(child.Name, 1, 6) == "Floor_" then
+					floor = child
+					break
+				end
+			end
+		end
+		local column = floor and floor:FindFirstChild("SupportColumn")
+		if column and column:IsA("BasePart") and column:GetAttribute("Broken") ~= true and near(root, column.Position, Constants.InteractRange) then
+			return Locale.text("prompt.column"), true
+		end
+		if typeof(carrying) ~= "string" or carrying == "" then
+			local best: Model? = nil
+			local bestDist = Constants.PickupRange
+			if floor then
+				for _, model in ipairs(floor:GetChildren()) do
+					if model:IsA("Model") and model:GetAttribute("ItemId") and model:GetAttribute("Stowed") ~= true and (model:GetAttribute("CarriedBy") or 0) == 0 then
+						local body = model.PrimaryPart
+						if body then
+							local dist = (root.Position - body.Position).Magnitude
+							if dist < bestDist then
+								bestDist = dist
+								best = model
+							end
+						end
+					end
+				end
+			end
+			if best then
+				return Locale.text("prompt.pickup") .. "  " .. itemName(best), true
+			end
+		end
+	end
+	return nil, false
+end
+
+local function layout()
+	local camera = Workspace.CurrentCamera
+	local view = if camera then camera.ViewportSize else Vector2.new(1280, 720)
+	local phone = view.X < 900 or view.Y < 520
+	if phone then
+		panel.Size = UDim2.fromOffset(248, 36)
+		panel.Position = UDim2.new(0.5, -124, 1, -148)
+		actionLabel.TextSize = 13
+		keyLabel.TextSize = 13
+	else
+		panel.Size = UDim2.fromOffset(280, 34)
+		panel.Position = UDim2.new(0.5, -140, 1, -56)
+		actionLabel.TextSize = 14
+		keyLabel.TextSize = 14
+	end
+end
+
+function PromptController.start()
+	ReplicatedStorage:WaitForChild("RunState")
+	gui = Instance.new("ScreenGui")
+	gui.Name = "UsePrompt"
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = false
+	gui.DisplayOrder = 20
+	gui.Parent = player:WaitForChild("PlayerGui")
+	pcall(function()
+		gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
+	end)
+
+	panel = Instance.new("Frame")
+	panel.Name = "Prompt"
+	panel.BackgroundColor3 = Color3.fromRGB(12, 14, 16)
+	panel.BackgroundTransparency = 0.18
+	panel.BorderSizePixel = 0
+	panel.Visible = false
+	panel.Parent = gui
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 8)
+	corner.Parent = panel
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.fromRGB(214, 196, 150)
+	stroke.Transparency = 0.35
+	stroke.Thickness = 1
+	stroke.Parent = panel
+
+	keyBadge = Instance.new("Frame")
+	keyBadge.Name = "Key"
+	keyBadge.BackgroundColor3 = Color3.fromRGB(46, 42, 32)
+	keyBadge.BackgroundTransparency = 0.08
+	keyBadge.BorderSizePixel = 0
+	keyBadge.Size = UDim2.fromOffset(42, 24)
+	keyBadge.Position = UDim2.fromOffset(6, 5)
+	keyBadge.Parent = panel
+	local keyCorner = Instance.new("UICorner")
+	keyCorner.CornerRadius = UDim.new(0, 6)
+	keyCorner.Parent = keyBadge
+
+	keyLabel = Instance.new("TextLabel")
+	keyLabel.BackgroundTransparency = 1
+	keyLabel.Size = UDim2.fromScale(1, 1)
+	keyLabel.Font = Enum.Font.GothamBold
+	keyLabel.Text = "E"
+	keyLabel.AutoLocalize = false
+	keyLabel.TextColor3 = Color3.fromRGB(246, 232, 190)
+	keyLabel.TextSize = 14
+	keyLabel.Parent = keyBadge
+
+	actionLabel = Instance.new("TextLabel")
+	actionLabel.Name = "Action"
+	actionLabel.BackgroundTransparency = 1
+	actionLabel.Size = UDim2.new(1, -58, 1, 0)
+	actionLabel.Position = UDim2.fromOffset(52, 0)
+	actionLabel.Font = Enum.Font.GothamMedium
+	actionLabel.Text = ""
+	actionLabel.AutoLocalize = false
+	actionLabel.TextColor3 = Color3.fromRGB(236, 228, 210)
+	actionLabel.TextSize = 14
+	actionLabel.TextXAlignment = Enum.TextXAlignment.Left
+	actionLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	actionLabel.Parent = panel
+
+	layout()
+	if Workspace.CurrentCamera then
+		Workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(layout)
+	end
+
+	RunService.Heartbeat:Connect(function()
+		local text, needsKey = choose()
+		if not text then
+			panel.Visible = false
+			return
+		end
+		panel.Visible = true
+		actionLabel.Text = text
+		if needsKey then
+			keyBadge.Visible = true
+			keyLabel.Text = if touchPrompt() then Locale.text("ui.interact") else Locale.text("prompt.keyE")
+			keyBadge.Size = UDim2.fromOffset(if touchPrompt() then 52 else 28, 24)
+			actionLabel.Position = UDim2.fromOffset(if touchPrompt() then 62 else 40, 0)
+			actionLabel.Size = UDim2.new(1, if touchPrompt() then -70 else -48, 1, 0)
+		else
+			keyBadge.Visible = false
+			actionLabel.Position = UDim2.fromOffset(10, 0)
+			actionLabel.Size = UDim2.new(1, -20, 1, 0)
+		end
+		layout()
+	end)
+end
+
+return PromptController
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="55">
+          <Properties>
             <string name="Name">StoryController</string>
             <string name="Source"><![CDATA[-- Opening beat when a match starts. Skip is available on every device.
 local Players = game:GetService("Players")
@@ -6390,7 +6739,7 @@ return StoryController
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="55">
+        <Item class="ModuleScript" referent="56">
           <Properties>
             <string name="Name">TouchController</string>
             <string name="Source"><![CDATA[-- Large touch buttons for phone and iPad. Created on the first Play.
@@ -6533,7 +6882,7 @@ return TouchController
           </Properties>
         </Item>
       </Item>
-      <Item class="LocalScript" referent="56">
+      <Item class="LocalScript" referent="57">
         <Properties>
           <string name="Name">Main</string>
           <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -6551,6 +6900,7 @@ require(Controllers:WaitForChild("InputController")).start()
 require(Controllers:WaitForChild("CameraController")).start()
 require(Controllers:WaitForChild("AudioController")).start()
 require(Controllers:WaitForChild("TouchController")).start()
+require(Controllers:WaitForChild("PromptController")).start()
 require(Controllers:WaitForChild("StoryController")).start()
 
 print("[SUBSIDENCE 999] client ready")
@@ -6559,7 +6909,7 @@ print("[SUBSIDENCE 999] client ready")
       </Item>
     </Item>
   </Item>
-  <Item class="Workspace" referent="57">
+  <Item class="Workspace" referent="58">
     <Properties>
       <string name="Name">Workspace</string>
       <float name="FallenPartsDestroyHeight">-80</float>

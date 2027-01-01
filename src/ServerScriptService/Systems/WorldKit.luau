@@ -45,10 +45,10 @@ function WorldKit.billboard(parent: BasePart, text: string, color: Color3, size:
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "Label"
 	-- BillboardGui scale is in studs, so labels stay in the world instead of filling the screen.
-	gui.Size = UDim2.fromScale((size and size.X) or 6, (size and size.Y) or 1.5)
-	gui.StudsOffset = Vector3.new(0, parent.Size.Y * 0.5 + 1.4, 0)
+	gui.Size = UDim2.fromScale((size and size.X) or 4, (size and size.Y) or 1.05)
+	gui.StudsOffset = Vector3.new(0, math.min(parent.Size.Y, 2.2) * 0.5 + 1.1, 0)
 	gui.AlwaysOnTop = false
-	gui.MaxDistance = 36
+	gui.MaxDistance = 12
 	gui.LightInfluence = 0
 	gui.ClipsDescendants = false
 	gui.Parent = parent
@@ -65,8 +65,8 @@ function WorldKit.billboard(parent: BasePart, text: string, color: Color3, size:
 	label.TextStrokeTransparency = 0.28
 	label.Parent = gui
 	local limit = Instance.new("UITextSizeConstraint")
-	limit.MaxTextSize = 26
-	limit.MinTextSize = 8
+	limit.MaxTextSize = 18
+	limit.MinTextSize = 10
 	limit.Parent = label
 	return gui
 end

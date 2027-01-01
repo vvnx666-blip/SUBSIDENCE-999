@@ -342,7 +342,7 @@ function RoundDirector.onReturnLobby()
 	ThreatSystem.clear()
 	LootSystem.clear()
 	ElevatorSystem.clearCargo()
-	ElevatorSystem.openDoors(true)
+	ElevatorSystem.closeDoors(true)
 	WorldService.setSealVisible(true)
 	for _, player in ipairs(Players:GetPlayers()) do
 		player:LoadCharacter()

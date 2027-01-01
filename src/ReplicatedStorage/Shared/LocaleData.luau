@@ -156,6 +156,13 @@ LocaleData.Rows = {
 	{ "classShort.Hauler", "Hauler", "搬运工", "搬運工", "運搬役", "운반원", "Cargador", "Carregador", "Porteur", "Träger", "Грузчик", "Pengangkut", "คนขนของ", "Người khuân", "Taşıyıcı", "Tragarz", "Portatore", "ढोने वाला", "حمّال" },
 	{ "classShort.Sonar", "Scout", "侦察兵", "偵察兵", "斥候", "정찰병", "Explorador", "Batedor", "Éclaireur", "Späher", "Разведчик", "Pengintai", "หน่วยลาดตระเวน", "Trinh sát", "İzci", "Zwiadowca", "Esploratore", "स्काउट", "كشاف" },
 	{ "classShort.Medic", "Medic", "医疗兵", "醫療兵", "衛生兵", "의무병", "Médico", "Médico", "Médecin", "Sanitäter", "Медик", "Medis", "แพทย์", "Quân y", "Sıhhiyeci", "Medyk", "Medico", "मेडिक", "مسعف" },
+	{ "prompt.selectClass", "Select this character", "选择该职业", "選擇該職業", "このキャラクターを選ぶ", "이 캐릭터 선택", "Elegir este personaje", "Selecionar este personagem", "Choisir ce personnage", "Diesen Charakter wählen", "Выбрать этого персонажа", "Pilih karakter ini", "เลือกตัวละครนี้", "Chọn nhân vật này", "Bu karakteri seç", "Wybierz tę postać", "Scegli questo personaggio", "यह किरदार चुनें", "اختر هذه الشخصية" },
+	{ "prompt.walkCircle", "Walk into the circle", "走进光圈", "走進光圈", "円の中に入る", "원 안으로 들어가기", "Entra en el círculo", "Entre no círculo", "Entrez dans le cercle", "In den Kreis gehen", "Войдите в круг", "Masuk ke lingkaran", "เดินเข้าไปในวง", "Đi vào vòng", "Dairenin içine gir", "Wejdź do kręgu", "Entra nel cerchio", "वृत्त में जाएँ", "ادخل الدائرة" },
+	{ "prompt.pickup", "Pick up", "拾取", "拾取", "拾う", "줍기", "Recoger", "Pegar", "Ramasser", "Aufheben", "Подобрать", "Ambil", "เก็บ", "Nhặt", "Al", "Podnieś", "Raccogli", "उठाएँ", "التقط" },
+	{ "prompt.stow", "Stow the cargo", "存放货物", "存放貨物", "荷物を置く", "화물 보관", "Guardar la carga", "Guardar a carga", "Ranger la cargaison", "Fracht verstauen", "Убрать груз", "Simpan muatan", "เก็บสินค้า", "Cất hàng", "Yükü yerleştir", "Odłóż ładunek", "Riponi il carico", "माल रखें", "ضع الحمولة" },
+	{ "prompt.column", "Break the support column", "拆除承重柱", "拆除承重柱", "支柱を壊す", "지지 기둥 파괴", "Romper la columna", "Quebrar a coluna", "Briser la colonne", "Stützsäule brechen", "Сломать опорную колонну", "Hancurkan pilar", "ทำลายเสาค้ำ", "Phá cột chịu lực", "Taşıyıcı kolonu kır", "Złam kolumnę nośną", "Rompi la colonna", "सहायक स्तंभ तोड़ें", "اكسر العمود الداعم" },
+	{ "prompt.revive", "Revive teammate", "救起队友", "救起隊友", "仲間を起こす", "동료 소생", "Reanimar al compañero", "Reanimar o colega", "Réanimer le coéquipier", "Teammitglied wiederbeleben", "Поднять напарника", "Bangunkan rekan", "ช่วยเพื่อนร่วมทีม", "Cứu đồng đội", "Takım arkadaşını kaldır", "Ożyw sojusznika", "Rianima il compagno", "साथी को उठाएँ", "أنقذ الزميل" },
+	{ "prompt.keyE", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E" },
 }
 
 function LocaleData.entries()
