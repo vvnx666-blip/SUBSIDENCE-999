@@ -17,6 +17,8 @@ type Room = {
 	capacity: number,
 	members: { number },
 	state: string,
+	countdown: number,
+	token: number,
 }
 
 local CIRCLES = {
@@ -60,6 +62,7 @@ local function publishRoom(room: Room?)
 			player:SetAttribute("RoomCapacity", room.capacity)
 			player:SetAttribute("RoomCount", #room.members)
 			player:SetAttribute("RoomState", room.state)
+			player:SetAttribute("RoomCountdown", room.countdown)
 			player:SetAttribute("RoomNames", table.concat(names, ", "))
 		end
 	end
@@ -77,7 +80,11 @@ local function publishRoom(room: Room?)
 		local gui = pad:FindFirstChild("Label")
 		local label = gui and gui:FindFirstChildOfClass("TextLabel")
 		if label then
-			label.Text = string.format("Room %d\n%d/%d", room.id, #room.members, room.capacity)
+			if room.state == "Countdown" and room.countdown > 0 then
+				label.Text = string.format("Room %d\n%d", room.id, room.countdown)
+			else
+				label.Text = string.format("Room %d\n%d/%d", room.id, #room.members, room.capacity)
+			end
 			label.AutoLocalize = true
 		end
 	end
@@ -89,6 +96,7 @@ local function clearPlayerRoom(player: Player)
 	player:SetAttribute("RoomCapacity", 0)
 	player:SetAttribute("RoomCount", 0)
 	player:SetAttribute("RoomState", "")
+	player:SetAttribute("RoomCountdown", 0)
 	player:SetAttribute("RoomNames", "")
 end
 
@@ -106,6 +114,8 @@ local function setPadIdle(id: number)
 end
 
 local function disband(room: Room)
+	room.token += 1
+	room.countdown = 0
 	for _, userId in ipairs(room.members) do
 		local player = playerById(userId)
 		if player then
@@ -261,10 +271,12 @@ local function tryJoin(player: Player, circleId: number)
 			capacity = 2,
 			members = { player.UserId },
 			state = "Open",
+			countdown = 0,
+			token = 0,
 		}
 		rooms[circleId] = room
 		publishRoom(room)
-		Net.event("Notify"):FireClient(player, "Room created. Set the player count. Other players join by entering the same circle. You can leave before the start.")
+		Net.event("Notify"):FireClient(player, "Room created. Set the player count. Other players join by entering the same circle. Walking out does not leave. Use Leave.")
 		return
 	end
 	if room.state ~= "Open" then
@@ -281,8 +293,13 @@ end
 
 function MatchService.leave(player: Player)
 	local room = roomOf(player)
-	if not room or room.state ~= "Open" then
+	if not room or (room.state ~= "Open" and room.state ~= "Countdown") then
 		return
+	end
+	if room.state == "Countdown" and #room.members <= 1 then
+		room.state = "Open"
+		room.countdown = 0
+		room.token += 1
 	end
 	removeMember(room, player.UserId)
 	rejoinBlocked[player.UserId] = true
@@ -317,18 +334,54 @@ function MatchService.requestStart(player: Player)
 	if #room.members < 1 then
 		return
 	end
-	room.state = "Live"
+	room.state = "Countdown"
+	room.countdown = 30
+	room.token += 1
+	local token = room.token
 	publishRoom(room)
-	local crew = {}
 	for _, userId in ipairs(room.members) do
 		local member = playerById(userId)
 		if member then
-			table.insert(crew, member)
+			Net.event("Notify"):FireClient(member, "The room is ready. Descent starts in 30 seconds.")
 		end
 	end
-	if startHandler then
-		startHandler(crew)
-	end
+	task.spawn(function()
+		for remaining = 30, 1, -1 do
+			if rooms[room.id] ~= room or room.state ~= "Countdown" or room.token ~= token then
+				return
+			end
+			room.countdown = remaining
+			publishRoom(room)
+			task.wait(1)
+		end
+		if rooms[room.id] ~= room or room.state ~= "Countdown" or room.token ~= token then
+			return
+		end
+		if matchActive or GameState.phase() ~= "Lobby" then
+			room.state = "Open"
+			room.countdown = 0
+			publishRoom(room)
+			return
+		end
+		room.state = "Live"
+		room.countdown = 0
+		publishRoom(room)
+		local crew = {}
+		for _, userId in ipairs(room.members) do
+			local member = playerById(userId)
+			if member then
+				table.insert(crew, member)
+			end
+		end
+		if #crew > 0 and startHandler then
+			startHandler(crew)
+		end
+		if not matchActive and rooms[room.id] == room then
+			room.state = "Open"
+			room.countdown = 0
+			publishRoom(room)
+		end
+	end)
 end
 
 function MatchService.build(parent: Instance)
@@ -351,33 +404,25 @@ function MatchService.build(parent: Instance)
 
 	for _, circle in ipairs(CIRCLES) do
 		local yaw = CFrame.Angles(0, 0, math.rad(90))
-		local halo = WorldKit.part(parent, "MatchHalo" .. circle.id, Vector3.new(0.08, 7.1, 7.1), CFrame.new(circle.x, 0.2, circle.z) * yaw, Color3.fromRGB(78, 176, 160), Enum.Material.SmoothPlastic, {
-			CanCollide = false,
-			Transparency = 0.58,
-		})
-		halo.Shape = Enum.PartType.Cylinder
-		halo.Size = Vector3.new(0.08, 7.1, 7.1)
-		halo.CFrame = CFrame.new(circle.x, 0.2, circle.z) * yaw
-		halo.CastShadow = false
-		local pad = WorldKit.part(parent, "MatchCircle" .. circle.id, Vector3.new(0.12, 6.2, 6.2), CFrame.new(circle.x, 0.32, circle.z) * yaw, Color3.fromRGB(86, 188, 170), Enum.Material.SmoothPlastic, {
-			CanCollide = false,
-			Transparency = 0.16,
-		})
-		pad.Shape = Enum.PartType.Cylinder
-		pad.Size = Vector3.new(0.12, 6.2, 6.2)
-		pad.CFrame = CFrame.new(circle.x, 0.32, circle.z) * yaw
-		pad.Reflectance = 0
-		pad.CastShadow = false
+		local glow = Color3.fromRGB(96, 196, 176)
+		local origin = CFrame.new(circle.x, 0, circle.z)
+		local haze = WorldKit.hazeDisc(parent, "MatchHaze" .. circle.id, 8.4, origin * CFrame.new(0, 0.14, 0) * yaw, glow, 0.88)
+		local halo = WorldKit.hazeDisc(parent, "MatchHalo" .. circle.id, 7.3, origin * CFrame.new(0, 0.2, 0) * yaw, glow, 0.76)
+		local pad = WorldKit.hazeDisc(parent, "MatchCircle" .. circle.id, 6.2, origin * CFrame.new(0, 0.28, 0) * yaw, glow, 0.44)
+		local core = WorldKit.hazeDisc(parent, "MatchCore" .. circle.id, 2.8, origin * CFrame.new(0, 0.34, 0) * yaw, glow, 0.62)
+		WorldKit.hazeMist(pad, glow)
 		pad:SetAttribute("MatchCircle", circle.id)
 		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(214, 242, 232), Vector2.new(4.6, 1.15))
 		labelGui.StudsOffset = Vector3.new(0, 2.2, 0)
 		labelGui.MaxDistance = 8
 		labelGui:SetAttribute("UsePrompt", true)
 		labelGui.AlwaysOnTop = false
-		local light = WorldKit.pointLight(pad, Color3.fromRGB(110, 210, 190), 0.46, 7)
+		local light = WorldKit.pointLight(pad, Color3.fromRGB(110, 210, 190), 0.3, 7)
 		light.Shadows = false
 		pads[circle.id] = pad
-		pad:SetAttribute("FloatPhase", circle.id)
+		for _, disc in ipairs({ haze, halo, pad, core }) do
+			disc:SetAttribute("FloatPhase", circle.id)
+		end
 		halo:SetAttribute("FloatPhase", circle.id + 0.15)
 	end
 end
@@ -411,6 +456,7 @@ function MatchService.bind(onStart: ({ Player }) -> ())
 				if rejoinBlocked[player.UserId] and not onAnyCircle(root.Position) then
 					rejoinBlocked[player.UserId] = nil
 				end
+				-- Walking off a circle does not leave the room. Leave is the Leave button.
 				for _, circle in ipairs(CIRCLES) do
 					local dx = root.Position.X - circle.x
 					local dz = root.Position.Z - circle.z
@@ -424,7 +470,12 @@ function MatchService.bind(onStart: ({ Player }) -> ())
 
 	Players.PlayerRemoving:Connect(function(player)
 		local room = roomOf(player)
-		if room and room.state == "Open" then
+		if room and (room.state == "Open" or room.state == "Countdown") then
+			if room.state == "Countdown" and #room.members <= 1 then
+				room.state = "Open"
+				room.countdown = 0
+				room.token += 1
+			end
 			removeMember(room, player.UserId)
 		end
 		matchMembers[player.UserId] = nil

@@ -19,7 +19,7 @@
         <G>0.243</G>
         <B>0.235</B>
       </Color3>
-      <float name="EnvironmentDiffuseScale">0.36</float>
+      <float name="EnvironmentDiffuseScale">0.46</float>
       <float name="EnvironmentSpecularScale">0.24</float>
       <float name="ExposureCompensation">0.14</float>
       <Color3 name="FogColor">
@@ -918,6 +918,7 @@ LocaleData.Rows = {
 	{ "ui.room", "Room", "房间", "房間", "ルーム", "방", "Sala", "Sala", "Salle", "Raum", "Комната", "Ruang", "ห้อง", "Phòng", "Oda", "Pokój", "Stanza", "कमरा", "غرفة" },
 	{ "ui.start", "Start Descent", "开始下潜", "開始下潛", "降下を開始", "하강 시작", "Iniciar descenso", "Iniciar descida", "Lancer la descente", "Abstieg starten", "Начать спуск", "Mulai turun", "เริ่มการลง", "Bắt đầu đi xuống", "İnişi başlat", "Rozpocznij zejście", "Avvia la discesa", "अवरोहण शुरू करें", "بدء النزول" },
 	{ "ui.leave", "Leave Room", "离开房间", "離開房間", "ルームを退出", "방 나가기", "Salir de la sala", "Sair da sala", "Quitter la salle", "Raum verlassen", "Покинуть комнату", "Keluar ruang", "ออกจากห้อง", "Rời phòng", "Odadan ayrıl", "Opuść pokój", "Lascia la stanza", "कमरा छोड़ें", "مغادرة الغرفة" },
+	{ "ui.startsIn", "Starts in", "即将开始", "即將開始", "開始まで", "시작까지", "Empieza en", "Começa em", "Départ dans", "Start in", "Старт через", "Mulai dalam", "เริ่มใน", "Bắt đầu sau", "Başlamasına", "Start za", "Inizia tra", "शुरू होने में", "يبدأ خلال" },
 	{ "ui.close", "Close", "关闭", "關閉", "閉じる", "닫기", "Cerrar", "Fechar", "Fermer", "Schließen", "Закрыть", "Tutup", "ปิด", "Đóng", "Kapat", "Zamknij", "Chiudi", "बंद करें", "إغلاق" },
 	{ "ui.skip", "Skip", "跳过", "跳過", "スキップ", "건너뛰기", "Saltar", "Pular", "Passer", "Überspringen", "Пропустить", "Lewati", "ข้าม", "Bỏ qua", "Atla", "Pomiń", "Salta", "छोड़ें", "تخطي" },
 	{ "ui.points", "Points", "积分", "積分", "ポイント", "포인트", "Puntos", "Pontos", "Points", "Punkte", "Очки", "Poin", "แต้ม", "Điểm", "Puan", "Punkty", "Punti", "अंक", "النقاط" },
@@ -952,8 +953,9 @@ LocaleData.Rows = {
 	{ "class.Medic", "Field Medic", "战地医疗兵", "戰地醫療兵", "野戦衛生兵", "야전 의무병", "Médico de campo", "Médico de campo", "Médecin de terrain", "Feldsanitäter", "Полевой медик", "Medis lapangan", "แพทย์สนาม", "Quân y", "Sıhhiyeci", "Medyk polowy", "Medico da campo", "फील्ड मेडिक", "مسعف ميداني" },
 	{ "world.enterCircle", "Enter a circle to create a room", "走进光圈创建房间", "走進光圈建立房間", "円に入ってルーム作成", "원에 들어가 방 만들기", "Entra en un círculo para crear una sala", "Entre em um círculo para criar uma sala", "Entrez dans un cercle pour créer une salle", "Kreis betreten, um einen Raum zu erstellen", "Войдите в круг, чтобы создать комнату", "Masuk lingkaran untuk membuat ruang", "เข้าวงเพื่อสร้างห้อง", "Vào vòng để tạo phòng", "Oda kurmak için daireye gir", "Wejdź w krąg, aby utworzyć pokój", "Entra in un cerchio per creare una stanza", "कमरा बनाने के लिए वृत्त में जाएँ", "ادخل دائرة لإنشاء غرفة" },
 	{ "world.chooseClass", "Select character", "选择职业", "選擇職業", "キャラクターを選択", "캐릭터 선택", "Elegir personaje", "Escolher personagem", "Choisir un personnage", "Charakter wählen", "Выбрать персонажа", "Pilih karakter", "เลือกตัวละคร", "Chọn nhân vật", "Karakter seç", "Wybierz postać", "Scegli personaggio", "कैरेक्टर चुनें", "اختر الشخصية" },
-	{ "msg.lobby", "Choose a character, then enter a circle to form a room. The host starts the descent.", "选择职业，走进光圈组队。房主开始后进入电梯。", "選擇職業，走進光圈組隊。房主開始後進入電梯。", "キャラクターを選び、円に入ってルームを作ります。ホストが降下を開始します。", "캐릭터를 고른 뒤 원에 들어가 방을 만드세요. 방장이 하강을 시작합니다.", "Elige un personaje y entra en un círculo para formar una sala. El anfitrión inicia el descenso.", "Escolha um personagem e entre em um círculo para formar uma sala. O anfitrião inicia a descida.", "Choisissez un personnage, puis entrez dans un cercle pour former une salle. L'hôte lance la descente.", "Charakter wählen und einen Kreis betreten, um einen Raum zu bilden. Der Host startet den Abstieg.", "Выберите персонажа и войдите в круг, чтобы создать комнату. Хост начинает спуск.", "Pilih karakter, lalu masuk lingkaran untuk membuat ruang. Tuan rumah memulai penurunan.", "เลือกตัวละคร แล้วเข้าวงเพื่อตั้งห้อง หัวหน้าห้องเริ่มการลง", "Chọn nhân vật, rồi vào vòng để lập phòng. Chủ phòng bắt đầu đi xuống.", "Bir karakter seçin ve oda kurmak için daireye girin. Ev sahibi inişi başlatır.", "Wybierz postać i wejdź w krąg, aby utworzyć pokój. Gospodarz rozpoczyna zejście.", "Scegli un personaggio ed entra in un cerchio per formare una stanza. L'host avvia la discesa.", "कैरेक्टर चुनें, फिर कमरा बनाने के लिए वृत्त में जाएँ। मेज़बान अवरोहण शुरू करता है.", "اختر شخصية ثم ادخل دائرة لتكوين غرفة. يبدأ المضيف النزول." },
-	{ "msg.roomCreated", "Room created. Set the player count. Other players join by entering the same circle. You can leave before the start.", "房间已创建。设置人数。其他玩家走进同一个光圈即可加入。开始前可以离开。", "房間已建立。設定人數。其他玩家走進同一個光圈即可加入。開始前可以離開。", "ルームを作成しました。人数を設定してください。他のプレイヤーは同じ円に入ると参加できます。開始前なら退出できます。", "방이 생성되었습니다. 인원을 설정하세요. 다른 플레이어는 같은 원에 들어가면 참가합니다. 시작 전에 나갈 수 있습니다.", "Sala creada. Elige el número de jugadores. Otros entran al mismo círculo para unirse. Puedes salir antes del inicio.", "Sala criada. Defina o número de jogadores. Outros entram no mesmo círculo para participar. Você pode sair antes do início.", "Salle créée. Choisissez le nombre de joueurs. Les autres rejoignent en entrant dans le même cercle. Vous pouvez partir avant le départ.", "Raum erstellt. Spielerzahl festlegen. Andere treten bei, wenn sie denselben Kreis betreten. Vor dem Start kann man gehen.", "Комната создана. Задайте число игроков. Другие входят в тот же круг, чтобы присоединиться. До старта можно выйти.", "Ruang dibuat. Atur jumlah pemain. Pemain lain bergabung dengan masuk lingkaran yang sama. Anda bisa keluar sebelum mulai.", "สร้างห้องแล้ว ตั้งจำนวนผู้เล่น ผู้เล่นอื่นเข้าวงเดียวกันเพื่อเข้าร่วม ออกได้ก่อนเริ่ม", "Đã tạo phòng. Đặt số người chơi. Người khác vào cùng vòng để tham gia. Có thể rời trước khi bắt đầu.", "Oda kuruldu. Oyuncu sayısını seçin. Diğerleri aynı daireye girerek katılır. Başlamadan ayrılabilirsiniz.", "Pokój utworzony. Ustaw liczbę graczy. Inni dołączają, wchodząc w ten sam krąg. Przed startem można wyjść.", "Stanza creata. Imposta il numero di giocatori. Gli altri entrano nello stesso cerchio per unirsi. Puoi uscire prima dell'inizio.", "कमरा बन गया। खिलाड़ी संख्या सेट करें। अन्य उसी वृत्त में आकर जुड़ते हैं। शुरू होने से पहले निकल सकते हैं.", "تم إنشاء الغرفة. حدد عدد اللاعبين. ينضم الآخرون بدخول الدائرة نفسها. يمكن المغادرة قبل البدء." },
+	{ "msg.lobby", "Choose a character, then enter a circle to form a room. Walking out does not leave. Use Leave. The host starts a 30 second countdown.", "选择职业，走进光圈组队。走出光圈不会离开，请用离开按钮。房主开始后有 30 秒倒计时。", "選擇職業，走進光圈組隊。走出光圈不會離開，請用離開按鈕。房主開始後有 30 秒倒數。", "キャラクターを選び、円に入ってルームを作ります。円から出ても退出しません。退出は退出ボタンです。ホストが30秒のカウントダウンを始めます。", "캐릭터를 고른 뒤 원에 들어가 방을 만드세요. 원에서 나가도 방을 떠나지 않습니다. 나가기는 나가기 버튼입니다. 방장이 30초 카운트다운을 시작합니다.", "Elige un personaje y entra en un círculo para formar una sala. Salir del círculo no te saca. Usa Salir. El anfitrión inicia una cuenta de 30 segundos.", "Escolha um personagem e entre em um círculo para formar uma sala. Sair do círculo não deixa a sala. Use Sair. O anfitrião inicia uma contagem de 30 segundos.", "Choisissez un personnage, puis entrez dans un cercle pour former une salle. Sortir du cercle ne quitte pas. Utilisez Quitter. L'hôte lance un compte à rebours de 30 secondes.", "Charakter wählen und einen Kreis betreten, um einen Raum zu bilden. Den Kreis zu verlassen reicht nicht. Nutzen Sie Verlassen. Der Host startet 30 Sekunden Countdown.", "Выберите персонажа и войдите в круг, чтобы создать комнату. Выход из круга не покидает комнату. Используйте кнопку выхода. Хост запускает отсчёт 30 секунд.", "Pilih karakter, lalu masuk lingkaran untuk membuat ruang. Keluar dari lingkaran tidak meninggalkan ruang. Gunakan Keluar. Tuan rumah memulai hitungan 30 detik.", "เลือกตัวละคร แล้วเข้าวงเพื่อตั้งห้อง ออกจากวงไม่ได้ทำให้คุณออกจากห้อง ใช้ปุ่มออก หัวหน้าห้องเริ่มนับถอยหลัง 30 วินาที", "Chọn nhân vật, rồi vào vòng để lập phòng. Ra khỏi vòng không rời phòng. Dùng nút Rời. Chủ phòng bắt đầu đếm ngược 30 giây.", "Bir karakter seçin ve oda kurmak için daireye girin. Daireden çıkmak odadan ayrılmaz. Ayrıl düğmesini kullanın. Ev sahibi 30 saniyelik geri sayımı başlatır.", "Wybierz postać i wejdź w krąg, aby utworzyć pokój. Wyjście z kręgu nie opuszcza pokoju. Użyj Opuść. Gospodarz uruchamia 30-sekundowe odliczanie.", "Scegli un personaggio ed entra in un cerchio per formare una stanza. Uscire dal cerchio non fa uscire dalla stanza. Usa Lascia. L'host avvia un conto alla rovescia di 30 secondi.", "कैरेक्टर चुनें, फिर कमरा बनाने के लिए वृत्त में जाएँ। वृत्त से निकलने पर कमरा नहीं छूटता। छोड़ें बटन इस्तेमाल करें। मेज़बान 30 सेकंड की उलटी गिनती शुरू करता है।", "اختر شخصية ثم ادخل دائرة لتكوين غرفة. الخروج من الدائرة لا يغادر الغرفة. استخدم زر المغادرة. يبدأ المضيف عدًا تنازليًا لمدة 30 ثانية." },
+	{ "msg.roomCreated", "Room created. Set the player count. Other players join by entering the same circle. Walking out does not leave. Use Leave.", "房间已创建。设置人数。其他玩家走进同一个光圈即可加入。走出光圈不会离开，请用离开按钮。", "房間已建立。設定人數。其他玩家走進同一個光圈即可加入。走出光圈不會離開，請用離開按鈕。", "ルームを作成しました。人数を設定してください。他のプレイヤーは同じ円に入ると参加できます。円から出ても退出しません。退出ボタンを使ってください。", "방이 생성되었습니다. 인원을 설정하세요. 다른 플레이어는 같은 원에 들어가면 참가합니다. 원에서 나가도 떠나지 않습니다. 나가기 버튼을 사용하세요.", "Sala creada. Elige el número de jugadores. Otros entran al mismo círculo para unirse. Salir del círculo no te saca. Usa Salir.", "Sala criada. Defina o número de jogadores. Outros entram no mesmo círculo para participar. Sair do círculo não deixa a sala. Use Sair.", "Salle créée. Choisissez le nombre de joueurs. Les autres rejoignent en entrant dans le même cercle. Sortir du cercle ne quitte pas. Utilisez Quitter.", "Raum erstellt. Spielerzahl festlegen. Andere treten bei, wenn sie denselben Kreis betreten. Den Kreis zu verlassen reicht nicht. Nutzen Sie Verlassen.", "Комната создана. Задайте число игроков. Другие входят в тот же круг, чтобы присоединиться. Выход из круга не покидает комнату. Используйте кнопку выхода.", "Ruang dibuat. Atur jumlah pemain. Pemain lain bergabung dengan masuk lingkaran yang sama. Keluar dari lingkaran tidak meninggalkan ruang. Gunakan Keluar.", "สร้างห้องแล้ว ตั้งจำนวนผู้เล่น ผู้เล่นอื่นเข้าวงเดียวกันเพื่อเข้าร่วม ออกจากวงไม่ได้ทำให้คุณออกจากห้อง ใช้ปุ่มออก", "Đã tạo phòng. Đặt số người chơi. Người khác vào cùng vòng để tham gia. Ra khỏi vòng không rời phòng. Dùng nút Rời.", "Oda kuruldu. Oyuncu sayısını seçin. Diğerleri aynı daireye girerek katılır. Daireden çıkmak odadan ayrılmaz. Ayrıl düğmesini kullanın.", "Pokój utworzony. Ustaw liczbę graczy. Inni dołączają, wchodząc w ten sam krąg. Wyjście z kręgu nie opuszcza pokoju. Użyj Opuść.", "Stanza creata. Imposta il numero di giocatori. Gli altri entrano nello stesso cerchio per unirsi. Uscire dal cerchio non fa uscire dalla stanza. Usa Lascia.", "कमरा बन गया। खिलाड़ी संख्या सेट करें। अन्य उसी वृत्त में आकर जुड़ते हैं। वृत्त से निकलने पर कमरा नहीं छूटता। छोड़ें बटन इस्तेमाल करें।", "تم إنشاء الغرفة. حدد عدد اللاعبين. ينضم الآخرون بدخول الدائرة نفسها. الخروج من الدائرة لا يغادر الغرفة. استخدم زر المغادرة." },
+	{ "msg.roomCountdown", "The room is ready. Descent starts in 30 seconds.", "房间已就绪。30 秒后开始下降。", "房間已就緒。30 秒後開始下降。", "ルームの準備ができました。30秒後に降下を開始します。", "방이 준비되었습니다. 30초 후 하강을 시작합니다.", "La sala está lista. El descenso empieza en 30 segundos.", "A sala está pronta. A descida começa em 30 segundos.", "La salle est prête. La descente commence dans 30 secondes.", "Der Raum ist bereit. Der Abstieg beginnt in 30 Sekunden.", "Комната готова. Спуск начнётся через 30 секунд.", "Ruang siap. Penurunan dimulai dalam 30 detik.", "ห้องพร้อมแล้ว จะเริ่มลงใน 30 วินาที", "Phòng đã sẵn sàng. Bắt đầu đi xuống sau 30 giây.", "Oda hazır. İniş 30 saniye içinde başlar.", "Pokój jest gotowy. Zejście zacznie się za 30 sekund.", "La stanza è pronta. La discesa inizia tra 30 secondi.", "कमरा तैयार है। 30 सेकंड में उतरना शुरू होगा।", "الغرفة جاهزة. يبدأ النزول بعد 30 ثانية." },
 	{ "msg.leftRoom", "You left the room. Step off the circle before entering again.", "已离开房间。走开光圈后可以再走进去。", "已離開房間。走開光圈後可以再走進去。", "ルームを退出しました。もう一度入る前に円から出てください。", "방에서 나왔습니다. 다시 들어가기 전에 원에서 벗어나세요.", "Saliste de la sala. Aléjate del círculo antes de volver a entrar.", "Você saiu da sala. Afaste-se do círculo antes de entrar de novo.", "Vous avez quitté la salle. Sortez du cercle avant d'y revenir.", "Raum verlassen. Kreis verlassen, bevor Sie erneut eintreten.", "Вы вышли из комнаты. Сойдите с круга, прежде чем войти снова.", "Anda keluar dari ruang. Menjauh dari lingkaran sebelum masuk lagi.", "ออกจากห้องแล้ว ออกจากวงก่อนเข้าอีกครั้ง", "Bạn đã rời phòng. Ra khỏi vòng rồi mới vào lại.", "Odadan ayrıldınız. Yeniden girmeden önce daireden çıkın.", "Opuszczono pokój. Zejdź z kręgu, zanim wejdziesz ponownie.", "Hai lasciato la stanza. Esci dal cerchio prima di rientrare.", "आप कमरे से निकल गए। फिर प्रवेश करने से पहले वृत्त से हटें.", "غادرت الغرفة. ابتعد عن الدائرة قبل الدخول مرة أخرى." },
 	{ "msg.saveBlocked", "Saving is unavailable. Purchases are closed.", "存档不可用，不能购买。", "存檔不可用，不能購買。", "保存できないため、購入できません。", "저장할 수 없어 구매할 수 없습니다.", "El guardado no está disponible. Las compras están cerradas.", "O salvamento está indisponível. As compras estão fechadas.", "La sauvegarde est indisponible. Les achats sont fermés.", "Speichern ist nicht verfügbar. Käufe sind geschlossen.", "Сохранение недоступно. Покупки закрыты.", "Penyimpanan tidak tersedia. Pembelian ditutup.", "บันทึกไม่ได้ จึงซื้อไม่ได้", "Không lưu được. Không thể mua.", "Kayıt kullanılamıyor. Satın alma kapalı.", "Zapis niedostępny. Zakupy są zamknięte.", "Salvataggio non disponibile. Acquisti chiusi.", "सहेजना उपलब्ध नहीं है। खरीद बंद है.", "الحفظ غير متاح. الشراء مغلق." },
 	{ "story.1", "The cable is still warm. The tower has dropped another inch.", "缆绳还热着。大楼又往下沉了一寸。", "纜繩還熱著。大樓又往下沉了一寸。", "ケーブルはまだ熱い。塔はさらに沈んだ。", "케이블이 아직 뜨겁다. 건물이 다시 가라앉았다.", "El cable sigue caliente. La torre ha bajado otra pulgada.", "O cabo ainda está quente. A torre desceu mais uma polegada.", "Le câble est encore chaud. La tour a encore descendu.", "Das Kabel ist noch warm. Der Turm ist weiter abgesackt.", "Трос ещё горячий. Башня снова опустилась.", "Kabel masih panas. Menara turun lagi.", "สายยังร้อน อาคารทรุดลงอีก", "Cáp vẫn còn nóng. Tòa nhà lại lún xuống.", "Kablo hâlâ sıcak. Kule bir kez daha alçaldı.", "Lina jest jeszcze ciepła. Wieża znów się obniżyła.", "Il cavo è ancora caldo. La torre è scesa ancora.", "केबल अभी गर्म है। इमारत फिर नीचे धँसी।", "الكابل ما زال ساخنًا. هبط البرج مرة أخرى." },
@@ -1352,7 +1354,7 @@ function GameStateService.init()
 	state:SetAttribute("Timer", 0)
 	state:SetAttribute("Score", 0)
 	state:SetAttribute("LootValue", 0)
-	state:SetAttribute("Message", "Choose a character, then enter a circle to form a room. The host starts the descent.")
+	state:SetAttribute("Message", "Choose a character, then enter a circle to form a room. Walking out does not leave. Use Leave. The host starts a 30 second countdown.")
 	state:SetAttribute("ThreatAwake", false)
 	state:SetAttribute("ContinueVotes", 0)
 end
@@ -1849,7 +1851,7 @@ function RoundDirector.onReady(player: Player)
 	if GameState.phase() ~= "Lobby" then
 		return
 	end
-	notify("Choose a character, then enter a circle to form a room. The host starts the descent.")
+	notify("Choose a character, then enter a circle to form a room. Walking out does not leave. Use Leave. The host starts a 30 second countdown.")
 end
 
 function RoundDirector.onInteract(player: Player)
@@ -2607,7 +2609,7 @@ local WOOD = Color3.fromRGB(128, 92, 58)
 local DARK = Color3.fromRGB(48, 50, 52)
 
 local function wall(parent: Instance, name: string, size: Vector3, cf: CFrame, stained: boolean?)
-	return WorldKit.part(parent, name, size, cf, if stained then WALL_STAIN else WALL, Enum.Material.Concrete)
+	return WorldKit.part(parent, name, size, cf, if stained then WALL_STAIN else WALL, if stained then Enum.Material.Slate else Enum.Material.Plaster)
 end
 
 local function ceilingLamp(parent: Instance, x: number, z: number, dead: boolean?)
@@ -2685,9 +2687,12 @@ function FloorGenSystem.build(floorIndex: number): Model
 
 	-- Footprint: X -32..40, Z 2..98
 	-- Top sits at Y 0.6, matching the elevator floor so the doorway is walkable.
-	WorldKit.part(floor, "Carpet", Vector3.new(74, 0.4, 98), CFrame.new(4, 0.4, 50), CARPET, Enum.Material.Fabric)
+	WorldKit.part(floor, "Carpet", Vector3.new(74, 0.4, 98), CFrame.new(4, 0.4, 50), CARPET, Enum.Material.Carpet)
+	WorldKit.part(floor, "CarpetWear", Vector3.new(10, 0.04, 72), CFrame.new(4, 0.62, 50), Color3.fromRGB(74, 66, 56), Enum.Material.Mud, { CanCollide = false, Transparency = 0.42 })
+	WorldKit.part(floor, "CarpetPatch", Vector3.new(8, 0.03, 6), CFrame.new(-16, 0.63, 28), Color3.fromRGB(68, 60, 50), Enum.Material.Mud, { CanCollide = false, Transparency = 0.4 })
+	WorldKit.part(floor, "CarpetPatch", Vector3.new(7, 0.03, 5), CFrame.new(22, 0.63, 58), Color3.fromRGB(64, 58, 48), Enum.Material.Ground, { CanCollide = false, Transparency = 0.45 })
 	WorldKit.part(floor, "Threshold", Vector3.new(12, 0.4, 4.2), CFrame.new(0, 0.4, 0.4), Color3.fromRGB(88, 90, 92), Enum.Material.DiamondPlate)
-	WorldKit.part(floor, "Ceil", Vector3.new(74, 0.4, 98), CFrame.new(4, 13.0, 50), CEILING, Enum.Material.Concrete)
+	WorldKit.part(floor, "Ceil", Vector3.new(74, 0.4, 98), CFrame.new(4, 13.0, 50), CEILING, Enum.Material.Limestone)
 
 	-- Outer shell
 	wall(floor, "West", Vector3.new(1, 13, 98), CFrame.new(-33, 6.5, 50), true)
@@ -3343,6 +3348,8 @@ type Room = {
 	capacity: number,
 	members: { number },
 	state: string,
+	countdown: number,
+	token: number,
 }
 
 local CIRCLES = {
@@ -3386,6 +3393,7 @@ local function publishRoom(room: Room?)
 			player:SetAttribute("RoomCapacity", room.capacity)
 			player:SetAttribute("RoomCount", #room.members)
 			player:SetAttribute("RoomState", room.state)
+			player:SetAttribute("RoomCountdown", room.countdown)
 			player:SetAttribute("RoomNames", table.concat(names, ", "))
 		end
 	end
@@ -3403,7 +3411,11 @@ local function publishRoom(room: Room?)
 		local gui = pad:FindFirstChild("Label")
 		local label = gui and gui:FindFirstChildOfClass("TextLabel")
 		if label then
-			label.Text = string.format("Room %d\n%d/%d", room.id, #room.members, room.capacity)
+			if room.state == "Countdown" and room.countdown > 0 then
+				label.Text = string.format("Room %d\n%d", room.id, room.countdown)
+			else
+				label.Text = string.format("Room %d\n%d/%d", room.id, #room.members, room.capacity)
+			end
 			label.AutoLocalize = true
 		end
 	end
@@ -3415,6 +3427,7 @@ local function clearPlayerRoom(player: Player)
 	player:SetAttribute("RoomCapacity", 0)
 	player:SetAttribute("RoomCount", 0)
 	player:SetAttribute("RoomState", "")
+	player:SetAttribute("RoomCountdown", 0)
 	player:SetAttribute("RoomNames", "")
 end
 
@@ -3432,6 +3445,8 @@ local function setPadIdle(id: number)
 end
 
 local function disband(room: Room)
+	room.token += 1
+	room.countdown = 0
 	for _, userId in ipairs(room.members) do
 		local player = playerById(userId)
 		if player then
@@ -3587,10 +3602,12 @@ local function tryJoin(player: Player, circleId: number)
 			capacity = 2,
 			members = { player.UserId },
 			state = "Open",
+			countdown = 0,
+			token = 0,
 		}
 		rooms[circleId] = room
 		publishRoom(room)
-		Net.event("Notify"):FireClient(player, "Room created. Set the player count. Other players join by entering the same circle. You can leave before the start.")
+		Net.event("Notify"):FireClient(player, "Room created. Set the player count. Other players join by entering the same circle. Walking out does not leave. Use Leave.")
 		return
 	end
 	if room.state ~= "Open" then
@@ -3607,8 +3624,13 @@ end
 
 function MatchService.leave(player: Player)
 	local room = roomOf(player)
-	if not room or room.state ~= "Open" then
+	if not room or (room.state ~= "Open" and room.state ~= "Countdown") then
 		return
+	end
+	if room.state == "Countdown" and #room.members <= 1 then
+		room.state = "Open"
+		room.countdown = 0
+		room.token += 1
 	end
 	removeMember(room, player.UserId)
 	rejoinBlocked[player.UserId] = true
@@ -3643,18 +3665,54 @@ function MatchService.requestStart(player: Player)
 	if #room.members < 1 then
 		return
 	end
-	room.state = "Live"
+	room.state = "Countdown"
+	room.countdown = 30
+	room.token += 1
+	local token = room.token
 	publishRoom(room)
-	local crew = {}
 	for _, userId in ipairs(room.members) do
 		local member = playerById(userId)
 		if member then
-			table.insert(crew, member)
+			Net.event("Notify"):FireClient(member, "The room is ready. Descent starts in 30 seconds.")
 		end
 	end
-	if startHandler then
-		startHandler(crew)
-	end
+	task.spawn(function()
+		for remaining = 30, 1, -1 do
+			if rooms[room.id] ~= room or room.state ~= "Countdown" or room.token ~= token then
+				return
+			end
+			room.countdown = remaining
+			publishRoom(room)
+			task.wait(1)
+		end
+		if rooms[room.id] ~= room or room.state ~= "Countdown" or room.token ~= token then
+			return
+		end
+		if matchActive or GameState.phase() ~= "Lobby" then
+			room.state = "Open"
+			room.countdown = 0
+			publishRoom(room)
+			return
+		end
+		room.state = "Live"
+		room.countdown = 0
+		publishRoom(room)
+		local crew = {}
+		for _, userId in ipairs(room.members) do
+			local member = playerById(userId)
+			if member then
+				table.insert(crew, member)
+			end
+		end
+		if #crew > 0 and startHandler then
+			startHandler(crew)
+		end
+		if not matchActive and rooms[room.id] == room then
+			room.state = "Open"
+			room.countdown = 0
+			publishRoom(room)
+		end
+	end)
 end
 
 function MatchService.build(parent: Instance)
@@ -3677,33 +3735,25 @@ function MatchService.build(parent: Instance)
 
 	for _, circle in ipairs(CIRCLES) do
 		local yaw = CFrame.Angles(0, 0, math.rad(90))
-		local halo = WorldKit.part(parent, "MatchHalo" .. circle.id, Vector3.new(0.08, 7.1, 7.1), CFrame.new(circle.x, 0.2, circle.z) * yaw, Color3.fromRGB(78, 176, 160), Enum.Material.SmoothPlastic, {
-			CanCollide = false,
-			Transparency = 0.58,
-		})
-		halo.Shape = Enum.PartType.Cylinder
-		halo.Size = Vector3.new(0.08, 7.1, 7.1)
-		halo.CFrame = CFrame.new(circle.x, 0.2, circle.z) * yaw
-		halo.CastShadow = false
-		local pad = WorldKit.part(parent, "MatchCircle" .. circle.id, Vector3.new(0.12, 6.2, 6.2), CFrame.new(circle.x, 0.32, circle.z) * yaw, Color3.fromRGB(86, 188, 170), Enum.Material.SmoothPlastic, {
-			CanCollide = false,
-			Transparency = 0.16,
-		})
-		pad.Shape = Enum.PartType.Cylinder
-		pad.Size = Vector3.new(0.12, 6.2, 6.2)
-		pad.CFrame = CFrame.new(circle.x, 0.32, circle.z) * yaw
-		pad.Reflectance = 0
-		pad.CastShadow = false
+		local glow = Color3.fromRGB(96, 196, 176)
+		local origin = CFrame.new(circle.x, 0, circle.z)
+		local haze = WorldKit.hazeDisc(parent, "MatchHaze" .. circle.id, 8.4, origin * CFrame.new(0, 0.14, 0) * yaw, glow, 0.88)
+		local halo = WorldKit.hazeDisc(parent, "MatchHalo" .. circle.id, 7.3, origin * CFrame.new(0, 0.2, 0) * yaw, glow, 0.76)
+		local pad = WorldKit.hazeDisc(parent, "MatchCircle" .. circle.id, 6.2, origin * CFrame.new(0, 0.28, 0) * yaw, glow, 0.44)
+		local core = WorldKit.hazeDisc(parent, "MatchCore" .. circle.id, 2.8, origin * CFrame.new(0, 0.34, 0) * yaw, glow, 0.62)
+		WorldKit.hazeMist(pad, glow)
 		pad:SetAttribute("MatchCircle", circle.id)
 		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(214, 242, 232), Vector2.new(4.6, 1.15))
 		labelGui.StudsOffset = Vector3.new(0, 2.2, 0)
 		labelGui.MaxDistance = 8
 		labelGui:SetAttribute("UsePrompt", true)
 		labelGui.AlwaysOnTop = false
-		local light = WorldKit.pointLight(pad, Color3.fromRGB(110, 210, 190), 0.46, 7)
+		local light = WorldKit.pointLight(pad, Color3.fromRGB(110, 210, 190), 0.3, 7)
 		light.Shadows = false
 		pads[circle.id] = pad
-		pad:SetAttribute("FloatPhase", circle.id)
+		for _, disc in ipairs({ haze, halo, pad, core }) do
+			disc:SetAttribute("FloatPhase", circle.id)
+		end
 		halo:SetAttribute("FloatPhase", circle.id + 0.15)
 	end
 end
@@ -3737,6 +3787,7 @@ function MatchService.bind(onStart: ({ Player }) -> ())
 				if rejoinBlocked[player.UserId] and not onAnyCircle(root.Position) then
 					rejoinBlocked[player.UserId] = nil
 				end
+				-- Walking off a circle does not leave the room. Leave is the Leave button.
 				for _, circle in ipairs(CIRCLES) do
 					local dx = root.Position.X - circle.x
 					local dz = root.Position.Z - circle.z
@@ -3750,7 +3801,12 @@ function MatchService.bind(onStart: ({ Player }) -> ())
 
 	Players.PlayerRemoving:Connect(function(player)
 		local room = roomOf(player)
-		if room and room.state == "Open" then
+		if room and (room.state == "Open" or room.state == "Countdown") then
+			if room.state == "Countdown" and #room.members <= 1 then
+				room.state = "Open"
+				room.countdown = 0
+				room.token += 1
+			end
 			removeMember(room, player.UserId)
 		end
 		matchMembers[player.UserId] = nil
@@ -4342,13 +4398,13 @@ function SetDress.lobby(lobby: Model)
 	end
 	for x = -21, 21, 6 do
 		for z = -45, -23, 6 do
-			trim(lobby, "CeilTile", Vector3.new(5.4, 0.08, 5.4), CFrame.new(x, 15.55, z), Color3.fromRGB(168, 164, 154), Enum.Material.Concrete)
+			trim(lobby, "CeilTile", Vector3.new(5.4, 0.08, 5.4), CFrame.new(x, 15.55, z), Color3.fromRGB(158, 152, 140), Enum.Material.Limestone)
 		end
 	end
 
 	for _, x in ipairs({ -27.3, 27.3 }) do
 		for z = -48, -22, 8 do
-			trim(lobby, "WallPanel", Vector3.new(0.12, 8, 7.2), CFrame.new(x, 6.2, z), Color3.fromRGB(118, 108, 96), Enum.Material.Concrete)
+			trim(lobby, "WallPanel", Vector3.new(0.12, 8, 7.2), CFrame.new(x, 6.2, z), Color3.fromRGB(112, 102, 90), Enum.Material.Plaster)
 		end
 		trim(lobby, "Baseboard", Vector3.new(0.2, 0.45, 34), CFrame.new(x, 0.28, -34), Color3.fromRGB(62, 52, 44), Enum.Material.Wood)
 		trim(lobby, "Wainscot", Vector3.new(0.14, 2.2, 32), CFrame.new(x, 1.4, -34), Color3.fromRGB(92, 74, 56), Enum.Material.WoodPlanks)
@@ -4380,7 +4436,7 @@ function SetDress.lobby(lobby: Model)
 	trim(lobby, "DeadPlant", Vector3.new(0.2, 1.6, 0.2), CFrame.new(-22, 1.7, -24), Color3.fromRGB(62, 70, 48), Enum.Material.Grass)
 
 	local board = WorldKit.part(lobby, "Notice", Vector3.new(4.5, 2.6, 0.12), CFrame.new(18, 7.2, -51.2), Color3.fromRGB(54, 48, 40), Enum.Material.Wood)
-	WorldKit.surfaceText(board, Enum.NormalId.Front, "Room circles\nEnter a circle to create a room", Color3.fromRGB(220, 200, 150), Color3.fromRGB(36, 32, 28))
+	WorldKit.surfaceText(board, Enum.NormalId.Front, "Room circles\nEnter a circle to create a room\nLeave only with Leave", Color3.fromRGB(220, 200, 150), Color3.fromRGB(36, 32, 28))
 	local locked = WorldKit.part(lobby, "LockedSign", Vector3.new(5.2, 1.1, 0.12), CFrame.new(-18, 8.4, -51.2), Color3.fromRGB(36, 32, 28), Enum.Material.Metal)
 	WorldKit.surfaceText(locked, Enum.NormalId.Front, "Floors 4 and deeper remain closed", Color3.fromRGB(210, 170, 120), Color3.fromRGB(24, 22, 20))
 
@@ -4406,6 +4462,13 @@ function SetDress.lobby(lobby: Model)
 	trim(lobby, "PlanterLeaf", Vector3.new(0.22, 1.8, 0.22), CFrame.new(22, 1.9, -46), Color3.fromRGB(58, 68, 46), Enum.Material.Grass)
 	trim(lobby, "FloorBorder", Vector3.new(52, 0.05, 0.28), CFrame.new(0, 0.06, -18.4), Color3.fromRGB(48, 42, 36), Enum.Material.Slate)
 	trim(lobby, "FloorBorder", Vector3.new(52, 0.05, 0.28), CFrame.new(0, 0.06, -50.4), Color3.fromRGB(48, 42, 36), Enum.Material.Slate)
+	trim(lobby, "FloorScuff", Vector3.new(7.5, 0.03, 3.2), CFrame.new(-10, 0.05, -26), Color3.fromRGB(78, 70, 60), Enum.Material.Mud)
+	trim(lobby, "FloorScuff", Vector3.new(5.4, 0.03, 4.1), CFrame.new(11, 0.05, -38), Color3.fromRGB(72, 66, 56), Enum.Material.Ground)
+	trim(lobby, "FloorScuff", Vector3.new(6.2, 0.03, 2.4), CFrame.new(2, 0.05, -44), Color3.fromRGB(80, 72, 62), Enum.Material.Mud)
+	trim(lobby, "WallStain", Vector3.new(0.08, 3.4, 4.6), CFrame.new(-27.35, 4.2, -46), Color3.fromRGB(86, 74, 60), Enum.Material.Mud)
+	trim(lobby, "WallStain", Vector3.new(0.08, 2.8, 3.8), CFrame.new(27.35, 5.1, -28), Color3.fromRGB(82, 70, 58), Enum.Material.Slate)
+	trim(lobby, "CeilStain", Vector3.new(4.2, 0.04, 3.1), CFrame.new(-12, 15.48, -40), Color3.fromRGB(78, 74, 66), Enum.Material.Mud)
+	trim(lobby, "CeilStain", Vector3.new(3.4, 0.04, 2.6), CFrame.new(14, 15.48, -30), Color3.fromRGB(74, 70, 64), Enum.Material.Ground)
 end
 
 function SetDress.elevator(rig: Model, cabin: Model)
@@ -4470,7 +4533,7 @@ function SetDress.floor(floor: Model)
 	for x = -24, 32, 8 do
 		for z = 12, 88, 8 do
 			if not (x > -6 and x < 6) then
-				trim(floor, "CeilTile", Vector3.new(7.2, 0.06, 7.2), CFrame.new(x, 12.62, z), Color3.fromRGB(176, 170, 158), Enum.Material.Concrete)
+				trim(floor, "CeilTile", Vector3.new(7.2, 0.06, 7.2), CFrame.new(x, 12.62, z), Color3.fromRGB(168, 162, 148), Enum.Material.Limestone)
 			end
 		end
 	end
@@ -4478,8 +4541,8 @@ function SetDress.floor(floor: Model)
 	trim(floor, "CorrBaseL", Vector3.new(0.16, 0.4, 54), CFrame.new(-4.9, top + 0.22, 44), Color3.fromRGB(72, 58, 46), Enum.Material.Wood)
 	trim(floor, "CorrBaseR", Vector3.new(0.16, 0.4, 54), CFrame.new(4.9, top + 0.22, 44), Color3.fromRGB(72, 58, 46), Enum.Material.Wood)
 	for z = 20, 68, 12 do
-		trim(floor, "CorrPanel", Vector3.new(0.08, 4.5, 5), CFrame.new(-4.95, 4.6, z), Color3.fromRGB(150, 140, 124), Enum.Material.Concrete)
-		trim(floor, "CorrPanel", Vector3.new(0.08, 4.5, 5), CFrame.new(4.95, 4.6, z), Color3.fromRGB(146, 134, 118), Enum.Material.Concrete)
+		trim(floor, "CorrPanel", Vector3.new(0.08, 4.5, 5), CFrame.new(-4.95, 4.6, z), Color3.fromRGB(146, 136, 120), Enum.Material.Plaster)
+		trim(floor, "CorrPanel", Vector3.new(0.08, 4.5, 5), CFrame.new(4.95, 4.6, z), Color3.fromRGB(140, 128, 112), Enum.Material.Plaster)
 		trim(floor, "WainscotL", Vector3.new(0.1, 2.1, 5), CFrame.new(-4.92, top + 1.15, z), Color3.fromRGB(96, 78, 58), Enum.Material.WoodPlanks)
 		trim(floor, "WainscotR", Vector3.new(0.1, 2.1, 5), CFrame.new(4.92, top + 1.15, z), Color3.fromRGB(92, 74, 54), Enum.Material.WoodPlanks)
 	end
@@ -4532,6 +4595,9 @@ function SetDress.floor(floor: Model)
 		trim(floor, "DoorJamb", Vector3.new(0.22, 7.2, 0.22), CFrame.new(spec.x, top + 3.6, spec.z + 1.5), Color3.fromRGB(78, 62, 46), Enum.Material.Wood)
 		trim(floor, "DoorHead", Vector3.new(0.22, 0.22, 3.3), CFrame.new(spec.x, top + 7.2, spec.z), Color3.fromRGB(78, 62, 46), Enum.Material.Wood)
 	end
+	trim(floor, "WallWear", Vector3.new(0.06, 2.6, 8), CFrame.new(-32.4, 3.4, 34), Color3.fromRGB(92, 78, 62), Enum.Material.Mud)
+	trim(floor, "WallWear", Vector3.new(0.06, 3.1, 6.4), CFrame.new(40.4, 4.2, 62), Color3.fromRGB(88, 74, 58), Enum.Material.Slate)
+	trim(floor, "CeilWear", Vector3.new(5.2, 0.04, 3.6), CFrame.new(0, 12.78, 44), Color3.fromRGB(96, 90, 80), Enum.Material.Mud)
 end
 
 return SetDress
@@ -4744,25 +4810,56 @@ return ThreatSystem
           <string name="Name">WorldKit</string>
           <string name="Source"><![CDATA[local WorldKit = {}
 
+local WORN: { [Enum.Material]: boolean } = {
+	[Enum.Material.Concrete] = true,
+	[Enum.Material.Pavement] = true,
+	[Enum.Material.Sandstone] = true,
+	[Enum.Material.Slate] = true,
+	[Enum.Material.Limestone] = true,
+	[Enum.Material.Brick] = true,
+	[Enum.Material.Plaster] = true,
+	[Enum.Material.Fabric] = true,
+	[Enum.Material.Carpet] = true,
+	[Enum.Material.Wood] = true,
+	[Enum.Material.WoodPlanks] = true,
+	[Enum.Material.Mud] = true,
+	[Enum.Material.Ground] = true,
+}
+
+local function wornColor(color: Color3, key: string): Color3
+	local n = 0
+	for i = 1, #key do
+		n += string.byte(key, i)
+	end
+	local d = ((n % 11) - 5) / 255
+	return Color3.new(math.clamp(color.R + d, 0, 1), math.clamp(color.G + d * 0.92, 0, 1), math.clamp(color.B + d * 0.84, 0, 1))
+end
+
 function WorldKit.part(parent: Instance, name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material, extra: { [string]: any }?): Part
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
 	p.Size = size
 	p.CFrame = cf
-	p.Color = color
+	p.Color = if WORN[material] then wornColor(color, name .. tostring(math.floor(cf.Position.X)) .. tostring(math.floor(cf.Position.Z))) else color
 	p.Material = material
 	p.TopSurface = Enum.SurfaceType.Smooth
 	p.BottomSurface = Enum.SurfaceType.Smooth
 	p.CastShadow = true
 	if material == Enum.Material.Metal or material == Enum.Material.DiamondPlate or material == Enum.Material.Foil then
-		p.Reflectance = 0.12
+		p.Reflectance = 0.16
 	elseif material == Enum.Material.Glass then
 		p.Reflectance = 0.08
-	elseif material == Enum.Material.Marble or material == Enum.Material.Limestone then
-		p.Reflectance = 0.03
+	elseif material == Enum.Material.Marble then
+		p.Reflectance = 0.06
+	elseif material == Enum.Material.Limestone or material == Enum.Material.Slate then
+		p.Reflectance = 0.04
 	elseif material == Enum.Material.CorrodedMetal then
-		p.Reflectance = 0.05
+		p.Reflectance = 0.08
+	elseif material == Enum.Material.Wood or material == Enum.Material.WoodPlanks then
+		p.Reflectance = 0.04
+	elseif material == Enum.Material.Concrete or material == Enum.Material.Pavement or material == Enum.Material.Sandstone or material == Enum.Material.Brick then
+		p.Reflectance = 0.02
 	end
 	if extra then
 		for key, value in pairs(extra) do
@@ -4771,6 +4868,50 @@ function WorldKit.part(parent: Instance, name: string, size: Vector3, cf: CFrame
 	end
 	p.Parent = parent
 	return p
+end
+
+function WorldKit.hazeDisc(parent: Instance, name: string, diameter: number, cf: CFrame, color: Color3, transparency: number): Part
+	local disc = WorldKit.part(parent, name, Vector3.new(0.08, diameter, diameter), cf, color, Enum.Material.Neon, {
+		CanCollide = false,
+		Transparency = transparency,
+	})
+	disc.Shape = Enum.PartType.Cylinder
+	disc.Size = Vector3.new(0.08, diameter, diameter)
+	disc.CFrame = cf
+	disc.CastShadow = false
+	disc.Reflectance = 0
+	return disc
+end
+
+function WorldKit.hazeMist(parent: BasePart, color: Color3)
+	local mist = Instance.new("ParticleEmitter")
+	mist.Name = "Haze"
+	mist.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	mist.Enabled = true
+	mist.Rate = 5
+	mist.Lifetime = NumberRange.new(1.6, 2.4)
+	mist.Speed = NumberRange.new(0.15, 0.4)
+	mist.SpreadAngle = Vector2.new(180, 180)
+	mist.EmissionDirection = Enum.NormalId.Top
+	mist.Rotation = NumberRange.new(0, 360)
+	mist.RotSpeed = NumberRange.new(-12, 12)
+	mist.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1.1),
+		NumberSequenceKeypoint.new(0.45, 2.1),
+		NumberSequenceKeypoint.new(1, 2.6),
+	})
+	mist.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.62),
+		NumberSequenceKeypoint.new(0.6, 0.78),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	mist.Color = ColorSequence.new(color)
+	mist.LightEmission = 0.85
+	mist.LightInfluence = 0
+	mist.ZOffset = 0.4
+	mist.Acceleration = Vector3.new(0, 0.25, 0)
+	mist.Parent = parent
+	return mist
 end
 
 function WorldKit.wedge(parent: Instance, name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material): WedgePart
@@ -4922,16 +5063,20 @@ local function rememberFloat(part: BasePart, phase: number)
 	table.insert(floaters, { part = part, base = part.CFrame, phase = phase })
 end
 
-local function glowDisc(parent: Instance, name: string, diameter: number, cf: CFrame, color: Color3, transparency: number): BasePart
-	local disc = WorldKit.part(parent, name, Vector3.new(0.12, diameter, diameter), cf, color, Enum.Material.SmoothPlastic, {
-		CanCollide = false,
-		Transparency = transparency,
-	})
-	disc.Shape = Enum.PartType.Cylinder
-	disc.Size = Vector3.new(0.12, diameter, diameter)
-	disc.CFrame = cf
-	disc.CastShadow = false
-	return disc
+local function hazeCircle(parent: Instance, prefix: string, diameter: number, origin: CFrame, color: Color3, phase: number): BasePart
+	local yaw = CFrame.Angles(0, 0, math.rad(90))
+	local haze = WorldKit.hazeDisc(parent, prefix .. "Haze", diameter * 1.34, origin * CFrame.new(0, 0.14, 0) * yaw, color, 0.88)
+	local halo = WorldKit.hazeDisc(parent, prefix .. "Halo", diameter * 1.16, origin * CFrame.new(0, 0.2, 0) * yaw, color, 0.76)
+	local pad = WorldKit.hazeDisc(parent, prefix, diameter, origin * CFrame.new(0, 0.28, 0) * yaw, color, 0.46)
+	local core = WorldKit.hazeDisc(parent, prefix .. "Core", diameter * 0.48, origin * CFrame.new(0, 0.34, 0) * yaw, color, 0.64)
+	WorldKit.hazeMist(pad, color)
+	for _, disc in ipairs({ haze, pad, core }) do
+		disc:SetAttribute("FloatPhase", phase)
+		rememberFloat(disc, phase)
+	end
+	halo:SetAttribute("FloatPhase", phase + 0.12)
+	rememberFloat(halo, phase + 0.12)
+	return pad
 end
 
 function WorldService.folder(): Folder
@@ -4962,7 +5107,7 @@ local function lighting()
 	Lighting.ColorShift_Top = Color3.fromRGB(58, 62, 60)
 	-- Cool teal in the shadows. Emergency lamps supply the warm contrast.
 	Lighting.ColorShift_Bottom = Color3.fromRGB(10, 28, 30)
-	Lighting.EnvironmentDiffuseScale = 0.36
+	Lighting.EnvironmentDiffuseScale = 0.46
 	-- Specular stays below the previous 0.72 so lobby stone and avatars do not wash white.
 	Lighting.EnvironmentSpecularScale = 0.24
 	Lighting.FogColor = Color3.fromRGB(32, 46, 48)
@@ -5070,16 +5215,16 @@ function WorldService.buildLobby()
 	local wall = Color3.fromRGB(148, 136, 118)
 	local trim = Color3.fromRGB(86, 70, 48)
 
-	local lobbyFloor = WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(108, 98, 86), Enum.Material.Limestone)
-	lobbyFloor.Reflectance = 0.02
+	local lobbyFloor = WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(104, 96, 84), Enum.Material.Pavement)
+	lobbyFloor.Reflectance = 0.04
 	WorldKit.part(lobby, "FloorInlay", Vector3.new(18, 0.06, 22), CFrame.new(0, 0.04, -32), Color3.fromRGB(72, 64, 56), Enum.Material.Slate, { CanCollide = false })
 	-- Step from the lobby up to the cabin floor.
 	WorldKit.part(lobby, "CabApron", Vector3.new(12, 0.6, 2.4), CFrame.new(0, 0.3, -15.6), Color3.fromRGB(96, 98, 100), Enum.Material.DiamondPlate)
 	WorldKit.part(lobby, "FloorWear", Vector3.new(18, 0.04, 22), CFrame.new(0, 0.03, -28), Color3.fromRGB(96, 90, 82), Enum.Material.Concrete, { CanCollide = false })
-	WorldKit.part(lobby, "Ceiling", Vector3.new(56, 1, 36), CFrame.new(0, 16.5, -34), Color3.fromRGB(86, 84, 80), Enum.Material.Concrete)
-	WorldKit.part(lobby, "Back", Vector3.new(56, 17, 1), CFrame.new(0, 8, -52), wall, Enum.Material.Concrete)
-	WorldKit.part(lobby, "Left", Vector3.new(1, 17, 36), CFrame.new(-28, 8, -34), wall, Enum.Material.Concrete)
-	WorldKit.part(lobby, "Right", Vector3.new(1, 17, 36), CFrame.new(28, 8, -34), wall, Enum.Material.Concrete)
+	WorldKit.part(lobby, "Ceiling", Vector3.new(56, 1, 36), CFrame.new(0, 16.5, -34), Color3.fromRGB(92, 88, 82), Enum.Material.Limestone)
+	WorldKit.part(lobby, "Back", Vector3.new(56, 17, 1), CFrame.new(0, 8, -52), wall, Enum.Material.Plaster)
+	WorldKit.part(lobby, "Left", Vector3.new(1, 17, 36), CFrame.new(-28, 8, -34), wall, Enum.Material.Sandstone)
+	WorldKit.part(lobby, "Right", Vector3.new(1, 17, 36), CFrame.new(28, 8, -34), wall, Enum.Material.Brick)
 	-- Opening toward elevator
 	WorldKit.part(lobby, "FrontL", Vector3.new(20, 17, 1), CFrame.new(-18, 8, -16.2), wall, Enum.Material.Concrete)
 	WorldKit.part(lobby, "FrontR", Vector3.new(20, 17, 1), CFrame.new(18, 8, -16.2), wall, Enum.Material.Concrete)
@@ -5117,19 +5262,15 @@ function WorldService.buildLobby()
 		Medic = Color3.fromRGB(176, 96, 96),
 	}
 	for index, info in ipairs(classes) do
-		local yaw = CFrame.Angles(0, 0, math.rad(90))
-		local halo = glowDisc(lobby, "ClassHalo_" .. info.id, 6.1, CFrame.new(info.x, 0.22, -40) * yaw, classGlow[info.id], 0.62)
-		local pad = glowDisc(lobby, "Class_" .. info.id, 5.1, CFrame.new(info.x, 0.34, -40) * yaw, classGlow[info.id], 0.18)
+		local pad = hazeCircle(lobby, "Class_" .. info.id, 5.1, CFrame.new(info.x, 0, -40), classGlow[info.id], index * 0.7)
 		pad:SetAttribute("ClassId", info.id)
 		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(214, 236, 228), Vector2.new(4.4, 1.15))
 		classLabel.StudsOffset = Vector3.new(0, 2.4, 0)
 		classLabel.MaxDistance = 10
 		classLabel:SetAttribute("UsePrompt", true)
 		classLabel:SetAttribute("ClassId", info.id)
-		local light = WorldKit.pointLight(pad, classGlow[info.id], 0.42, 6)
+		local light = WorldKit.pointLight(pad, classGlow[info.id], 0.28, 6)
 		light.Shadows = false
-		rememberFloat(halo, index * 0.7)
-		rememberFloat(pad, index * 0.7)
 	end
 
 	local ready = WorldKit.part(lobby, "ReadyConsole", Vector3.new(2.2, 3.2, 1.2), CFrame.new(0, 1.6, -20), Color3.fromRGB(28, 32, 34), Enum.Material.Metal)
@@ -5225,7 +5366,7 @@ function WorldService.buildLobby()
 	ElevatorSystem.bindDoorPieces()
 	require(script.Parent.MatchService).build(lobby)
 	for _, inst in ipairs(lobby:GetChildren()) do
-		if inst:IsA("BasePart") and (string.sub(inst.Name, 1, 11) == "MatchCircle" or string.sub(inst.Name, 1, 9) == "MatchHalo") then
+		if inst:IsA("BasePart") and inst:GetAttribute("FloatPhase") ~= nil and string.sub(inst.Name, 1, 5) == "Match" then
 			rememberFloat(inst, tonumber(inst:GetAttribute("FloatPhase")) or 0)
 		end
 	end
@@ -5969,23 +6110,23 @@ function HudController.start()
 
 	local shopBtn = button(gui, "ShopOpen", Locale.source("ui.shop"), UDim2.fromOffset(156, 42), UDim2.new(1, -176, 1, -176), Color3.fromRGB(42, 52, 48))
 
-	local room = panel(gui, "Room", UDim2.fromOffset(340, 268), UDim2.new(1, -360, 1, -284))
+	local room = panel(gui, "Room", UDim2.fromOffset(340, 292), UDim2.new(1, -360, 1, -308))
 	setShown(room, false)
 	label(room, "Head", Locale.source("ui.room"), UDim2.new(1, -24, 0, 22), UDim2.fromOffset(16, 2), true, 18).TextXAlignment = Enum.TextXAlignment.Center
-	local roomBody = label(room, "Body", "", UDim2.new(1, -24, 0, 44), UDim2.fromOffset(16, 30), false, 14)
+	local roomBody = label(room, "Body", "", UDim2.new(1, -24, 0, 64), UDim2.fromOffset(16, 28), false, 14)
 	roomBody.TextXAlignment = Enum.TextXAlignment.Center
 	roomBody.AutoLocalize = false
-	local capLabel = label(room, "Cap", Locale.source("ui.capacity"), UDim2.new(1, 0, 0, 16), UDim2.fromOffset(0, 76), false, 13)
+	local capLabel = label(room, "Cap", Locale.source("ui.capacity"), UDim2.new(1, 0, 0, 16), UDim2.fromOffset(0, 94), false, 13)
 	capLabel.TextXAlignment = Enum.TextXAlignment.Center
 	for i = 1, 4 do
-		local cap = button(room, "Cap" .. i, tostring(i), UDim2.fromOffset(58, 36), UDim2.fromOffset((i - 1) * 74, 98), Color3.fromRGB(36, 48, 46))
+		local cap = button(room, "Cap" .. i, tostring(i), UDim2.fromOffset(58, 36), UDim2.fromOffset((i - 1) * 74, 114), Color3.fromRGB(36, 48, 46))
 		cap.AutoLocalize = false
 		cap.Activated:Connect(function()
 			Net.event("RoomCapacity"):FireServer(i)
 		end)
 	end
-	local startBtn = button(room, "Start", Locale.source("ui.start"), UDim2.new(1, 0, 0, 40), UDim2.fromOffset(0, 148), Color3.fromRGB(46, 78, 62))
-	local leaveBtn = button(room, "Leave", Locale.source("ui.leave"), UDim2.new(1, 0, 0, 38), UDim2.fromOffset(0, 196), Color3.fromRGB(72, 42, 38))
+	local startBtn = button(room, "Start", Locale.source("ui.start"), UDim2.new(1, 0, 0, 40), UDim2.fromOffset(0, 164), Color3.fromRGB(46, 78, 62))
+	local leaveBtn = button(room, "Leave", Locale.source("ui.leave"), UDim2.new(1, 0, 0, 38), UDim2.fromOffset(0, 214), Color3.fromRGB(72, 42, 38))
 	startBtn.Activated:Connect(function()
 		Net.event("RoomStart"):FireServer()
 	end)
@@ -6204,15 +6345,20 @@ function HudController.start()
 		if roomOpen then
 			local host = player:GetAttribute("RoomHost") == true
 			room.Head.Text = Locale.text("ui.room") .. " " .. tostring(roomId)
-			room.Body.Text = string.format("%s\n%d / %d", tostring(player:GetAttribute("RoomNames") or ""), tonumber(player:GetAttribute("RoomCount")) or 0, tonumber(player:GetAttribute("RoomCapacity")) or 0)
-			startBtn.Visible = host
+			local countdown = tonumber(player:GetAttribute("RoomCountdown")) or 0
+			local roster = string.format("%s\n%d / %d", tostring(player:GetAttribute("RoomNames") or ""), tonumber(player:GetAttribute("RoomCount")) or 0, tonumber(player:GetAttribute("RoomCapacity")) or 0)
+			if countdown > 0 then
+				roster ..= "\n" .. Locale.text("ui.startsIn") .. " " .. tostring(countdown)
+			end
+			room.Body.Text = roster
+			startBtn.Visible = host and countdown <= 0
 			for i = 1, 4 do
 				local cap = room:FindFirstChild("Cap" .. i)
 				if cap and cap:IsA("GuiObject") then
-					cap.Visible = host
+					cap.Visible = host and countdown <= 0
 				end
 			end
-			capLabel.Visible = host
+			capLabel.Visible = host and countdown <= 0
 		end
 		if not inLobby then
 			setShown(shop, false)
@@ -6272,7 +6418,7 @@ function HudController.start()
 	end
 
 	state.AttributeChanged:Connect(refresh)
-	for _, attr in ipairs({ "Carrying", "ClassId", "Points", "OwnedClasses", "ProfileSaved", "ProfileNote", "RoomId", "RoomHost", "RoomCapacity", "RoomCount", "RoomNames", "RoomState" }) do
+	for _, attr in ipairs({ "Carrying", "ClassId", "Points", "OwnedClasses", "ProfileSaved", "ProfileNote", "RoomId", "RoomHost", "RoomCapacity", "RoomCount", "RoomNames", "RoomState", "RoomCountdown" }) do
 		player:GetAttributeChangedSignal(attr):Connect(refresh)
 	end
 	refresh()

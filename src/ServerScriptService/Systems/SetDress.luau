@@ -27,13 +27,13 @@ function SetDress.lobby(lobby: Model)
 	end
 	for x = -21, 21, 6 do
 		for z = -45, -23, 6 do
-			trim(lobby, "CeilTile", Vector3.new(5.4, 0.08, 5.4), CFrame.new(x, 15.55, z), Color3.fromRGB(168, 164, 154), Enum.Material.Concrete)
+			trim(lobby, "CeilTile", Vector3.new(5.4, 0.08, 5.4), CFrame.new(x, 15.55, z), Color3.fromRGB(158, 152, 140), Enum.Material.Limestone)
 		end
 	end
 
 	for _, x in ipairs({ -27.3, 27.3 }) do
 		for z = -48, -22, 8 do
-			trim(lobby, "WallPanel", Vector3.new(0.12, 8, 7.2), CFrame.new(x, 6.2, z), Color3.fromRGB(118, 108, 96), Enum.Material.Concrete)
+			trim(lobby, "WallPanel", Vector3.new(0.12, 8, 7.2), CFrame.new(x, 6.2, z), Color3.fromRGB(112, 102, 90), Enum.Material.Plaster)
 		end
 		trim(lobby, "Baseboard", Vector3.new(0.2, 0.45, 34), CFrame.new(x, 0.28, -34), Color3.fromRGB(62, 52, 44), Enum.Material.Wood)
 		trim(lobby, "Wainscot", Vector3.new(0.14, 2.2, 32), CFrame.new(x, 1.4, -34), Color3.fromRGB(92, 74, 56), Enum.Material.WoodPlanks)
@@ -65,7 +65,7 @@ function SetDress.lobby(lobby: Model)
 	trim(lobby, "DeadPlant", Vector3.new(0.2, 1.6, 0.2), CFrame.new(-22, 1.7, -24), Color3.fromRGB(62, 70, 48), Enum.Material.Grass)
 
 	local board = WorldKit.part(lobby, "Notice", Vector3.new(4.5, 2.6, 0.12), CFrame.new(18, 7.2, -51.2), Color3.fromRGB(54, 48, 40), Enum.Material.Wood)
-	WorldKit.surfaceText(board, Enum.NormalId.Front, "Room circles\nEnter a circle to create a room", Color3.fromRGB(220, 200, 150), Color3.fromRGB(36, 32, 28))
+	WorldKit.surfaceText(board, Enum.NormalId.Front, "Room circles\nEnter a circle to create a room\nLeave only with Leave", Color3.fromRGB(220, 200, 150), Color3.fromRGB(36, 32, 28))
 	local locked = WorldKit.part(lobby, "LockedSign", Vector3.new(5.2, 1.1, 0.12), CFrame.new(-18, 8.4, -51.2), Color3.fromRGB(36, 32, 28), Enum.Material.Metal)
 	WorldKit.surfaceText(locked, Enum.NormalId.Front, "Floors 4 and deeper remain closed", Color3.fromRGB(210, 170, 120), Color3.fromRGB(24, 22, 20))
 
@@ -91,6 +91,13 @@ function SetDress.lobby(lobby: Model)
 	trim(lobby, "PlanterLeaf", Vector3.new(0.22, 1.8, 0.22), CFrame.new(22, 1.9, -46), Color3.fromRGB(58, 68, 46), Enum.Material.Grass)
 	trim(lobby, "FloorBorder", Vector3.new(52, 0.05, 0.28), CFrame.new(0, 0.06, -18.4), Color3.fromRGB(48, 42, 36), Enum.Material.Slate)
 	trim(lobby, "FloorBorder", Vector3.new(52, 0.05, 0.28), CFrame.new(0, 0.06, -50.4), Color3.fromRGB(48, 42, 36), Enum.Material.Slate)
+	trim(lobby, "FloorScuff", Vector3.new(7.5, 0.03, 3.2), CFrame.new(-10, 0.05, -26), Color3.fromRGB(78, 70, 60), Enum.Material.Mud)
+	trim(lobby, "FloorScuff", Vector3.new(5.4, 0.03, 4.1), CFrame.new(11, 0.05, -38), Color3.fromRGB(72, 66, 56), Enum.Material.Ground)
+	trim(lobby, "FloorScuff", Vector3.new(6.2, 0.03, 2.4), CFrame.new(2, 0.05, -44), Color3.fromRGB(80, 72, 62), Enum.Material.Mud)
+	trim(lobby, "WallStain", Vector3.new(0.08, 3.4, 4.6), CFrame.new(-27.35, 4.2, -46), Color3.fromRGB(86, 74, 60), Enum.Material.Mud)
+	trim(lobby, "WallStain", Vector3.new(0.08, 2.8, 3.8), CFrame.new(27.35, 5.1, -28), Color3.fromRGB(82, 70, 58), Enum.Material.Slate)
+	trim(lobby, "CeilStain", Vector3.new(4.2, 0.04, 3.1), CFrame.new(-12, 15.48, -40), Color3.fromRGB(78, 74, 66), Enum.Material.Mud)
+	trim(lobby, "CeilStain", Vector3.new(3.4, 0.04, 2.6), CFrame.new(14, 15.48, -30), Color3.fromRGB(74, 70, 64), Enum.Material.Ground)
 end
 
 function SetDress.elevator(rig: Model, cabin: Model)
@@ -155,7 +162,7 @@ function SetDress.floor(floor: Model)
 	for x = -24, 32, 8 do
 		for z = 12, 88, 8 do
 			if not (x > -6 and x < 6) then
-				trim(floor, "CeilTile", Vector3.new(7.2, 0.06, 7.2), CFrame.new(x, 12.62, z), Color3.fromRGB(176, 170, 158), Enum.Material.Concrete)
+				trim(floor, "CeilTile", Vector3.new(7.2, 0.06, 7.2), CFrame.new(x, 12.62, z), Color3.fromRGB(168, 162, 148), Enum.Material.Limestone)
 			end
 		end
 	end
@@ -163,8 +170,8 @@ function SetDress.floor(floor: Model)
 	trim(floor, "CorrBaseL", Vector3.new(0.16, 0.4, 54), CFrame.new(-4.9, top + 0.22, 44), Color3.fromRGB(72, 58, 46), Enum.Material.Wood)
 	trim(floor, "CorrBaseR", Vector3.new(0.16, 0.4, 54), CFrame.new(4.9, top + 0.22, 44), Color3.fromRGB(72, 58, 46), Enum.Material.Wood)
 	for z = 20, 68, 12 do
-		trim(floor, "CorrPanel", Vector3.new(0.08, 4.5, 5), CFrame.new(-4.95, 4.6, z), Color3.fromRGB(150, 140, 124), Enum.Material.Concrete)
-		trim(floor, "CorrPanel", Vector3.new(0.08, 4.5, 5), CFrame.new(4.95, 4.6, z), Color3.fromRGB(146, 134, 118), Enum.Material.Concrete)
+		trim(floor, "CorrPanel", Vector3.new(0.08, 4.5, 5), CFrame.new(-4.95, 4.6, z), Color3.fromRGB(146, 136, 120), Enum.Material.Plaster)
+		trim(floor, "CorrPanel", Vector3.new(0.08, 4.5, 5), CFrame.new(4.95, 4.6, z), Color3.fromRGB(140, 128, 112), Enum.Material.Plaster)
 		trim(floor, "WainscotL", Vector3.new(0.1, 2.1, 5), CFrame.new(-4.92, top + 1.15, z), Color3.fromRGB(96, 78, 58), Enum.Material.WoodPlanks)
 		trim(floor, "WainscotR", Vector3.new(0.1, 2.1, 5), CFrame.new(4.92, top + 1.15, z), Color3.fromRGB(92, 74, 54), Enum.Material.WoodPlanks)
 	end
@@ -217,6 +224,9 @@ function SetDress.floor(floor: Model)
 		trim(floor, "DoorJamb", Vector3.new(0.22, 7.2, 0.22), CFrame.new(spec.x, top + 3.6, spec.z + 1.5), Color3.fromRGB(78, 62, 46), Enum.Material.Wood)
 		trim(floor, "DoorHead", Vector3.new(0.22, 0.22, 3.3), CFrame.new(spec.x, top + 7.2, spec.z), Color3.fromRGB(78, 62, 46), Enum.Material.Wood)
 	end
+	trim(floor, "WallWear", Vector3.new(0.06, 2.6, 8), CFrame.new(-32.4, 3.4, 34), Color3.fromRGB(92, 78, 62), Enum.Material.Mud)
+	trim(floor, "WallWear", Vector3.new(0.06, 3.1, 6.4), CFrame.new(40.4, 4.2, 62), Color3.fromRGB(88, 74, 58), Enum.Material.Slate)
+	trim(floor, "CeilWear", Vector3.new(5.2, 0.04, 3.6), CFrame.new(0, 12.78, 44), Color3.fromRGB(96, 90, 80), Enum.Material.Mud)
 end
 
 return SetDress

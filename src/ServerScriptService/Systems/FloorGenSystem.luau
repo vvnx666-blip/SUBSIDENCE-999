@@ -16,7 +16,7 @@ local WOOD = Color3.fromRGB(128, 92, 58)
 local DARK = Color3.fromRGB(48, 50, 52)
 
 local function wall(parent: Instance, name: string, size: Vector3, cf: CFrame, stained: boolean?)
-	return WorldKit.part(parent, name, size, cf, if stained then WALL_STAIN else WALL, Enum.Material.Concrete)
+	return WorldKit.part(parent, name, size, cf, if stained then WALL_STAIN else WALL, if stained then Enum.Material.Slate else Enum.Material.Plaster)
 end
 
 local function ceilingLamp(parent: Instance, x: number, z: number, dead: boolean?)
@@ -94,9 +94,12 @@ function FloorGenSystem.build(floorIndex: number): Model
 
 	-- Footprint: X -32..40, Z 2..98
 	-- Top sits at Y 0.6, matching the elevator floor so the doorway is walkable.
-	WorldKit.part(floor, "Carpet", Vector3.new(74, 0.4, 98), CFrame.new(4, 0.4, 50), CARPET, Enum.Material.Fabric)
+	WorldKit.part(floor, "Carpet", Vector3.new(74, 0.4, 98), CFrame.new(4, 0.4, 50), CARPET, Enum.Material.Carpet)
+	WorldKit.part(floor, "CarpetWear", Vector3.new(10, 0.04, 72), CFrame.new(4, 0.62, 50), Color3.fromRGB(74, 66, 56), Enum.Material.Mud, { CanCollide = false, Transparency = 0.42 })
+	WorldKit.part(floor, "CarpetPatch", Vector3.new(8, 0.03, 6), CFrame.new(-16, 0.63, 28), Color3.fromRGB(68, 60, 50), Enum.Material.Mud, { CanCollide = false, Transparency = 0.4 })
+	WorldKit.part(floor, "CarpetPatch", Vector3.new(7, 0.03, 5), CFrame.new(22, 0.63, 58), Color3.fromRGB(64, 58, 48), Enum.Material.Ground, { CanCollide = false, Transparency = 0.45 })
 	WorldKit.part(floor, "Threshold", Vector3.new(12, 0.4, 4.2), CFrame.new(0, 0.4, 0.4), Color3.fromRGB(88, 90, 92), Enum.Material.DiamondPlate)
-	WorldKit.part(floor, "Ceil", Vector3.new(74, 0.4, 98), CFrame.new(4, 13.0, 50), CEILING, Enum.Material.Concrete)
+	WorldKit.part(floor, "Ceil", Vector3.new(74, 0.4, 98), CFrame.new(4, 13.0, 50), CEILING, Enum.Material.Limestone)
 
 	-- Outer shell
 	wall(floor, "West", Vector3.new(1, 13, 98), CFrame.new(-33, 6.5, 50), true)

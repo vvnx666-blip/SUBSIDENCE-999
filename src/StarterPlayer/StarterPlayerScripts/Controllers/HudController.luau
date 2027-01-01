@@ -316,23 +316,23 @@ function HudController.start()
 
 	local shopBtn = button(gui, "ShopOpen", Locale.source("ui.shop"), UDim2.fromOffset(156, 42), UDim2.new(1, -176, 1, -176), Color3.fromRGB(42, 52, 48))
 
-	local room = panel(gui, "Room", UDim2.fromOffset(340, 268), UDim2.new(1, -360, 1, -284))
+	local room = panel(gui, "Room", UDim2.fromOffset(340, 292), UDim2.new(1, -360, 1, -308))
 	setShown(room, false)
 	label(room, "Head", Locale.source("ui.room"), UDim2.new(1, -24, 0, 22), UDim2.fromOffset(16, 2), true, 18).TextXAlignment = Enum.TextXAlignment.Center
-	local roomBody = label(room, "Body", "", UDim2.new(1, -24, 0, 44), UDim2.fromOffset(16, 30), false, 14)
+	local roomBody = label(room, "Body", "", UDim2.new(1, -24, 0, 64), UDim2.fromOffset(16, 28), false, 14)
 	roomBody.TextXAlignment = Enum.TextXAlignment.Center
 	roomBody.AutoLocalize = false
-	local capLabel = label(room, "Cap", Locale.source("ui.capacity"), UDim2.new(1, 0, 0, 16), UDim2.fromOffset(0, 76), false, 13)
+	local capLabel = label(room, "Cap", Locale.source("ui.capacity"), UDim2.new(1, 0, 0, 16), UDim2.fromOffset(0, 94), false, 13)
 	capLabel.TextXAlignment = Enum.TextXAlignment.Center
 	for i = 1, 4 do
-		local cap = button(room, "Cap" .. i, tostring(i), UDim2.fromOffset(58, 36), UDim2.fromOffset((i - 1) * 74, 98), Color3.fromRGB(36, 48, 46))
+		local cap = button(room, "Cap" .. i, tostring(i), UDim2.fromOffset(58, 36), UDim2.fromOffset((i - 1) * 74, 114), Color3.fromRGB(36, 48, 46))
 		cap.AutoLocalize = false
 		cap.Activated:Connect(function()
 			Net.event("RoomCapacity"):FireServer(i)
 		end)
 	end
-	local startBtn = button(room, "Start", Locale.source("ui.start"), UDim2.new(1, 0, 0, 40), UDim2.fromOffset(0, 148), Color3.fromRGB(46, 78, 62))
-	local leaveBtn = button(room, "Leave", Locale.source("ui.leave"), UDim2.new(1, 0, 0, 38), UDim2.fromOffset(0, 196), Color3.fromRGB(72, 42, 38))
+	local startBtn = button(room, "Start", Locale.source("ui.start"), UDim2.new(1, 0, 0, 40), UDim2.fromOffset(0, 164), Color3.fromRGB(46, 78, 62))
+	local leaveBtn = button(room, "Leave", Locale.source("ui.leave"), UDim2.new(1, 0, 0, 38), UDim2.fromOffset(0, 214), Color3.fromRGB(72, 42, 38))
 	startBtn.Activated:Connect(function()
 		Net.event("RoomStart"):FireServer()
 	end)
@@ -551,15 +551,20 @@ function HudController.start()
 		if roomOpen then
 			local host = player:GetAttribute("RoomHost") == true
 			room.Head.Text = Locale.text("ui.room") .. " " .. tostring(roomId)
-			room.Body.Text = string.format("%s\n%d / %d", tostring(player:GetAttribute("RoomNames") or ""), tonumber(player:GetAttribute("RoomCount")) or 0, tonumber(player:GetAttribute("RoomCapacity")) or 0)
-			startBtn.Visible = host
+			local countdown = tonumber(player:GetAttribute("RoomCountdown")) or 0
+			local roster = string.format("%s\n%d / %d", tostring(player:GetAttribute("RoomNames") or ""), tonumber(player:GetAttribute("RoomCount")) or 0, tonumber(player:GetAttribute("RoomCapacity")) or 0)
+			if countdown > 0 then
+				roster ..= "\n" .. Locale.text("ui.startsIn") .. " " .. tostring(countdown)
+			end
+			room.Body.Text = roster
+			startBtn.Visible = host and countdown <= 0
 			for i = 1, 4 do
 				local cap = room:FindFirstChild("Cap" .. i)
 				if cap and cap:IsA("GuiObject") then
-					cap.Visible = host
+					cap.Visible = host and countdown <= 0
 				end
 			end
-			capLabel.Visible = host
+			capLabel.Visible = host and countdown <= 0
 		end
 		if not inLobby then
 			setShown(shop, false)
@@ -619,7 +624,7 @@ function HudController.start()
 	end
 
 	state.AttributeChanged:Connect(refresh)
-	for _, attr in ipairs({ "Carrying", "ClassId", "Points", "OwnedClasses", "ProfileSaved", "ProfileNote", "RoomId", "RoomHost", "RoomCapacity", "RoomCount", "RoomNames", "RoomState" }) do
+	for _, attr in ipairs({ "Carrying", "ClassId", "Points", "OwnedClasses", "ProfileSaved", "ProfileNote", "RoomId", "RoomHost", "RoomCapacity", "RoomCount", "RoomNames", "RoomState", "RoomCountdown" }) do
 		player:GetAttributeChangedSignal(attr):Connect(refresh)
 	end
 	refresh()

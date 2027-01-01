@@ -13,16 +13,20 @@ local function rememberFloat(part: BasePart, phase: number)
 	table.insert(floaters, { part = part, base = part.CFrame, phase = phase })
 end
 
-local function glowDisc(parent: Instance, name: string, diameter: number, cf: CFrame, color: Color3, transparency: number): BasePart
-	local disc = WorldKit.part(parent, name, Vector3.new(0.12, diameter, diameter), cf, color, Enum.Material.SmoothPlastic, {
-		CanCollide = false,
-		Transparency = transparency,
-	})
-	disc.Shape = Enum.PartType.Cylinder
-	disc.Size = Vector3.new(0.12, diameter, diameter)
-	disc.CFrame = cf
-	disc.CastShadow = false
-	return disc
+local function hazeCircle(parent: Instance, prefix: string, diameter: number, origin: CFrame, color: Color3, phase: number): BasePart
+	local yaw = CFrame.Angles(0, 0, math.rad(90))
+	local haze = WorldKit.hazeDisc(parent, prefix .. "Haze", diameter * 1.34, origin * CFrame.new(0, 0.14, 0) * yaw, color, 0.88)
+	local halo = WorldKit.hazeDisc(parent, prefix .. "Halo", diameter * 1.16, origin * CFrame.new(0, 0.2, 0) * yaw, color, 0.76)
+	local pad = WorldKit.hazeDisc(parent, prefix, diameter, origin * CFrame.new(0, 0.28, 0) * yaw, color, 0.46)
+	local core = WorldKit.hazeDisc(parent, prefix .. "Core", diameter * 0.48, origin * CFrame.new(0, 0.34, 0) * yaw, color, 0.64)
+	WorldKit.hazeMist(pad, color)
+	for _, disc in ipairs({ haze, pad, core }) do
+		disc:SetAttribute("FloatPhase", phase)
+		rememberFloat(disc, phase)
+	end
+	halo:SetAttribute("FloatPhase", phase + 0.12)
+	rememberFloat(halo, phase + 0.12)
+	return pad
 end
 
 function WorldService.folder(): Folder
@@ -53,7 +57,7 @@ local function lighting()
 	Lighting.ColorShift_Top = Color3.fromRGB(58, 62, 60)
 	-- Cool teal in the shadows. Emergency lamps supply the warm contrast.
 	Lighting.ColorShift_Bottom = Color3.fromRGB(10, 28, 30)
-	Lighting.EnvironmentDiffuseScale = 0.36
+	Lighting.EnvironmentDiffuseScale = 0.46
 	-- Specular stays below the previous 0.72 so lobby stone and avatars do not wash white.
 	Lighting.EnvironmentSpecularScale = 0.24
 	Lighting.FogColor = Color3.fromRGB(32, 46, 48)
@@ -161,16 +165,16 @@ function WorldService.buildLobby()
 	local wall = Color3.fromRGB(148, 136, 118)
 	local trim = Color3.fromRGB(86, 70, 48)
 
-	local lobbyFloor = WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(108, 98, 86), Enum.Material.Limestone)
-	lobbyFloor.Reflectance = 0.02
+	local lobbyFloor = WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(104, 96, 84), Enum.Material.Pavement)
+	lobbyFloor.Reflectance = 0.04
 	WorldKit.part(lobby, "FloorInlay", Vector3.new(18, 0.06, 22), CFrame.new(0, 0.04, -32), Color3.fromRGB(72, 64, 56), Enum.Material.Slate, { CanCollide = false })
 	-- Step from the lobby up to the cabin floor.
 	WorldKit.part(lobby, "CabApron", Vector3.new(12, 0.6, 2.4), CFrame.new(0, 0.3, -15.6), Color3.fromRGB(96, 98, 100), Enum.Material.DiamondPlate)
 	WorldKit.part(lobby, "FloorWear", Vector3.new(18, 0.04, 22), CFrame.new(0, 0.03, -28), Color3.fromRGB(96, 90, 82), Enum.Material.Concrete, { CanCollide = false })
-	WorldKit.part(lobby, "Ceiling", Vector3.new(56, 1, 36), CFrame.new(0, 16.5, -34), Color3.fromRGB(86, 84, 80), Enum.Material.Concrete)
-	WorldKit.part(lobby, "Back", Vector3.new(56, 17, 1), CFrame.new(0, 8, -52), wall, Enum.Material.Concrete)
-	WorldKit.part(lobby, "Left", Vector3.new(1, 17, 36), CFrame.new(-28, 8, -34), wall, Enum.Material.Concrete)
-	WorldKit.part(lobby, "Right", Vector3.new(1, 17, 36), CFrame.new(28, 8, -34), wall, Enum.Material.Concrete)
+	WorldKit.part(lobby, "Ceiling", Vector3.new(56, 1, 36), CFrame.new(0, 16.5, -34), Color3.fromRGB(92, 88, 82), Enum.Material.Limestone)
+	WorldKit.part(lobby, "Back", Vector3.new(56, 17, 1), CFrame.new(0, 8, -52), wall, Enum.Material.Plaster)
+	WorldKit.part(lobby, "Left", Vector3.new(1, 17, 36), CFrame.new(-28, 8, -34), wall, Enum.Material.Sandstone)
+	WorldKit.part(lobby, "Right", Vector3.new(1, 17, 36), CFrame.new(28, 8, -34), wall, Enum.Material.Brick)
 	-- Opening toward elevator
 	WorldKit.part(lobby, "FrontL", Vector3.new(20, 17, 1), CFrame.new(-18, 8, -16.2), wall, Enum.Material.Concrete)
 	WorldKit.part(lobby, "FrontR", Vector3.new(20, 17, 1), CFrame.new(18, 8, -16.2), wall, Enum.Material.Concrete)
@@ -208,19 +212,15 @@ function WorldService.buildLobby()
 		Medic = Color3.fromRGB(176, 96, 96),
 	}
 	for index, info in ipairs(classes) do
-		local yaw = CFrame.Angles(0, 0, math.rad(90))
-		local halo = glowDisc(lobby, "ClassHalo_" .. info.id, 6.1, CFrame.new(info.x, 0.22, -40) * yaw, classGlow[info.id], 0.62)
-		local pad = glowDisc(lobby, "Class_" .. info.id, 5.1, CFrame.new(info.x, 0.34, -40) * yaw, classGlow[info.id], 0.18)
+		local pad = hazeCircle(lobby, "Class_" .. info.id, 5.1, CFrame.new(info.x, 0, -40), classGlow[info.id], index * 0.7)
 		pad:SetAttribute("ClassId", info.id)
 		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(214, 236, 228), Vector2.new(4.4, 1.15))
 		classLabel.StudsOffset = Vector3.new(0, 2.4, 0)
 		classLabel.MaxDistance = 10
 		classLabel:SetAttribute("UsePrompt", true)
 		classLabel:SetAttribute("ClassId", info.id)
-		local light = WorldKit.pointLight(pad, classGlow[info.id], 0.42, 6)
+		local light = WorldKit.pointLight(pad, classGlow[info.id], 0.28, 6)
 		light.Shadows = false
-		rememberFloat(halo, index * 0.7)
-		rememberFloat(pad, index * 0.7)
 	end
 
 	local ready = WorldKit.part(lobby, "ReadyConsole", Vector3.new(2.2, 3.2, 1.2), CFrame.new(0, 1.6, -20), Color3.fromRGB(28, 32, 34), Enum.Material.Metal)
@@ -316,7 +316,7 @@ function WorldService.buildLobby()
 	ElevatorSystem.bindDoorPieces()
 	require(script.Parent.MatchService).build(lobby)
 	for _, inst in ipairs(lobby:GetChildren()) do
-		if inst:IsA("BasePart") and (string.sub(inst.Name, 1, 11) == "MatchCircle" or string.sub(inst.Name, 1, 9) == "MatchHalo") then
+		if inst:IsA("BasePart") and inst:GetAttribute("FloatPhase") ~= nil and string.sub(inst.Name, 1, 5) == "Match" then
 			rememberFloat(inst, tonumber(inst:GetAttribute("FloatPhase")) or 0)
 		end
 	end

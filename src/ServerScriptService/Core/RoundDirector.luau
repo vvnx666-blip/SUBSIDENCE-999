@@ -243,7 +243,7 @@ function RoundDirector.onReady(player: Player)
 	if GameState.phase() ~= "Lobby" then
 		return
 	end
-	notify("Choose a character, then enter a circle to form a room. The host starts the descent.")
+	notify("Choose a character, then enter a circle to form a room. Walking out does not leave. Use Leave. The host starts a 30 second countdown.")
 end
 
 function RoundDirector.onInteract(player: Player)

@@ -45,7 +45,7 @@
         "OutdoorAmbient": [0.204, 0.259, 0.267],
         "ColorShift_Top": [0.227, 0.243, 0.235],
         "ColorShift_Bottom": [0.039, 0.11, 0.118],
-        "EnvironmentDiffuseScale": 0.36,
+        "EnvironmentDiffuseScale": 0.46,
         "EnvironmentSpecularScale": 0.24,
         "GlobalShadows": true,
         "ShadowSoftness": 0.18,
