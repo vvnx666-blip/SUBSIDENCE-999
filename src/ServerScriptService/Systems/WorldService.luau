@@ -1,0 +1,181 @@
+local Lighting = game:GetService("Lighting")
+local Workspace = game:GetService("Workspace")
+
+local WorldKit = require(script.Parent.WorldKit)
+local ElevatorSystem = require(script.Parent.ElevatorSystem)
+
+local WorldService = {}
+
+local world: Folder
+
+function WorldService.folder(): Folder
+	return world
+end
+
+local function lighting()
+	Lighting.Technology = Enum.Technology.Future
+	Lighting.Brightness = 1.15
+	Lighting.ClockTime = 19.6
+	Lighting.Ambient = Color3.fromRGB(18, 20, 24)
+	Lighting.OutdoorAmbient = Color3.fromRGB(28, 32, 38)
+	Lighting.FogColor = Color3.fromRGB(42, 46, 50)
+	Lighting.FogStart = 18
+	Lighting.FogEnd = 140
+	Lighting.GlobalShadows = true
+
+	if not Lighting:FindFirstChildOfClass("Atmosphere") then
+		local atmosphere = Instance.new("Atmosphere")
+		atmosphere.Density = 0.44
+		atmosphere.Haze = 1.9
+		atmosphere.Color = Color3.fromRGB(108, 116, 124)
+		atmosphere.Decay = Color3.fromRGB(70, 76, 84)
+		atmosphere.Parent = Lighting
+	end
+end
+
+function WorldService.applyRaidMood(collapsing: boolean)
+	if collapsing then
+		Lighting.FogColor = Color3.fromRGB(58, 28, 24)
+		Lighting.Ambient = Color3.fromRGB(28, 12, 12)
+	else
+		Lighting.FogColor = Color3.fromRGB(36, 40, 44)
+		Lighting.Ambient = Color3.fromRGB(16, 18, 20)
+	end
+end
+
+function WorldService.buildLobby()
+	world = Instance.new("Folder")
+	world.Name = "SubsidenceWorld"
+	world.Parent = Workspace
+
+	lighting()
+
+	-- Clear default baseplate if present.
+	local base = Workspace:FindFirstChild("Baseplate")
+	if base then
+		base:Destroy()
+	end
+
+	local lobby = Instance.new("Model")
+	lobby.Name = "Lobby"
+	lobby.Parent = world
+
+	local stone = Color3.fromRGB(38, 40, 44)
+	local wall = Color3.fromRGB(52, 50, 48)
+	local trim = Color3.fromRGB(86, 70, 48)
+
+	WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), stone, Enum.Material.Slate)
+	WorldKit.part(lobby, "Ceiling", Vector3.new(56, 1, 36), CFrame.new(0, 16.5, -34), Color3.fromRGB(24, 25, 27), Enum.Material.Concrete)
+	WorldKit.part(lobby, "Back", Vector3.new(56, 17, 1), CFrame.new(0, 8, -52), wall, Enum.Material.Concrete)
+	WorldKit.part(lobby, "Left", Vector3.new(1, 17, 36), CFrame.new(-28, 8, -34), wall, Enum.Material.Concrete)
+	WorldKit.part(lobby, "Right", Vector3.new(1, 17, 36), CFrame.new(28, 8, -34), wall, Enum.Material.Concrete)
+	-- Opening toward elevator
+	WorldKit.part(lobby, "FrontL", Vector3.new(20, 17, 1), CFrame.new(-18, 8, -16.2), wall, Enum.Material.Concrete)
+	WorldKit.part(lobby, "FrontR", Vector3.new(20, 17, 1), CFrame.new(18, 8, -16.2), wall, Enum.Material.Concrete)
+	WorldKit.part(lobby, "FrontHeader", Vector3.new(16, 5, 1), CFrame.new(0, 14.5, -16.2), wall, Enum.Material.Concrete)
+
+	-- Reception desk
+	WorldKit.part(lobby, "Desk", Vector3.new(10, 2.4, 2.4), CFrame.new(-14, 1.2, -30), Color3.fromRGB(46, 38, 32), Enum.Material.Wood)
+	WorldKit.part(lobby, "DeskTop", Vector3.new(10.4, 0.2, 2.7), CFrame.new(-14, 2.5, -30), Color3.fromRGB(28, 28, 30), Enum.Material.Marble)
+
+	local sign = WorldKit.part(lobby, "TitleSign", Vector3.new(18, 3.2, 0.3), CFrame.new(0, 12.2, -51.3), Color3.fromRGB(12, 12, 14), Enum.Material.SmoothPlastic)
+	WorldKit.surfaceText(sign, Enum.NormalId.Front, "沉降大楼  999", Color3.fromRGB(230, 210, 160), Color3.fromRGB(10, 10, 12))
+	local sub = WorldKit.part(lobby, "SubSign", Vector3.new(14, 1.1, 0.2), CFrame.new(0, 10.1, -51.3), Color3.fromRGB(12, 12, 14), Enum.Material.SmoothPlastic)
+	WorldKit.surfaceText(sub, Enum.NormalId.Front, "SUBSIDENCE  ·  THE RIG", Color3.fromRGB(120, 190, 180), Color3.fromRGB(10, 10, 12))
+
+	-- Windows with night city hint
+	for i = -2, 2 do
+		local glass = WorldKit.part(lobby, "Window", Vector3.new(4.2, 5.5, 0.2), CFrame.new(i * 6.5, 8.2, -51.4), Color3.fromRGB(40, 55, 70), Enum.Material.Glass, { Transparency = 0.45 })
+		WorldKit.pointLight(glass, Color3.fromRGB(80, 110, 140), 0.4, 10)
+	end
+
+	-- Class pads
+	local classes = {
+		{ id = "Engineer", x = -16, label = "结构工程师" },
+		{ id = "Hauler", x = -8, label = "重装搬运工" },
+		{ id = "Sonar", x = 8, label = "声呐侦察兵" },
+		{ id = "Medic", x = 16, label = "战地医疗兵" },
+	}
+	for _, info in ipairs(classes) do
+		local pad = WorldKit.part(lobby, "Class_" .. info.id, Vector3.new(5, 0.25, 5), CFrame.new(info.x, 0.15, -40), Color3.fromRGB(32, 48, 52), Enum.Material.Metal)
+		pad:SetAttribute("ClassId", info.id)
+		WorldKit.billboard(pad, info.label .. "\nE 选择", Color3.fromRGB(180, 220, 210), Vector2.new(150, 48))
+		WorldKit.pointLight(pad, Color3.fromRGB(70, 140, 130), 0.5, 8)
+	end
+
+	local ready = WorldKit.part(lobby, "ReadyConsole", Vector3.new(2.2, 3.2, 1.2), CFrame.new(0, 1.6, -20), Color3.fromRGB(28, 32, 34), Enum.Material.Metal)
+	ready:SetAttribute("ReadyConsole", true)
+	WorldKit.surfaceText(ready, Enum.NormalId.Front, "READY", Color3.fromRGB(140, 230, 170), Color3.fromRGB(8, 12, 10))
+	WorldKit.billboard(ready, "E  准备下潜", Color3.fromRGB(180, 255, 200), Vector2.new(160, 32))
+
+	-- Lobby lights
+	for _, x in ipairs({ -16, 0, 16 }) do
+		local fixture = WorldKit.part(lobby, "LobbyLamp", Vector3.new(4, 0.2, 0.5), CFrame.new(x, 15.8, -34), Color3.fromRGB(210, 200, 170), Enum.Material.Neon)
+		fixture:SetAttribute("Flicker", true)
+		WorldKit.pointLight(fixture, Color3.fromRGB(220, 205, 170), 1.1, 22)
+	end
+
+	-- Rain sheets outside back windows
+	local rainAnchor = WorldKit.part(lobby, "RainAnchor", Vector3.new(1, 1, 1), CFrame.new(0, 14, -54), Color3.new(1, 1, 1), Enum.Material.SmoothPlastic, { Transparency = 1, CanCollide = false })
+	local rain = Instance.new("ParticleEmitter")
+	rain.Rate = 80
+	rain.Lifetime = NumberRange.new(0.7, 1.1)
+	rain.Speed = NumberRange.new(18, 24)
+	rain.SpreadAngle = Vector2.new(8, 8)
+	rain.EmissionDirection = Enum.NormalId.Bottom
+	rain.Size = NumberSequence.new(0.06)
+	rain.Transparency = NumberSequence.new(0.35)
+	rain.Color = ColorSequence.new(Color3.fromRGB(170, 185, 200))
+	rain.Parent = rainAnchor
+
+	local spawn = Instance.new("SpawnLocation")
+	spawn.Name = "LobbySpawn"
+	spawn.Anchored = true
+	spawn.Duration = 0
+	spawn.Neutral = true
+	spawn.Size = Vector3.new(8, 1, 8)
+	spawn.CFrame = CFrame.new(0, 0.5, -34)
+	spawn.Transparency = 1
+	spawn.CanCollide = false
+	spawn.Parent = lobby
+
+	-- Void catch
+	WorldKit.part(world, "KillCatch", Vector3.new(200, 1, 200), CFrame.new(0, -20, 20), Color3.new(0, 0, 0), Enum.Material.SmoothPlastic, { Transparency = 1 })
+
+	ElevatorSystem.build(world)
+
+	-- Sealed landing beyond doors until a floor is generated
+	local seal = WorldKit.part(world, "ShaftSeal", Vector3.new(18, 14, 1), CFrame.new(0, 7, 1.2), Color3.fromRGB(18, 18, 20), Enum.Material.Concrete)
+	seal:SetAttribute("ShaftSeal", true)
+
+	return world
+end
+
+function WorldService.setSealVisible(visible: boolean)
+	local seal = world and world:FindFirstChild("ShaftSeal")
+	if seal and seal:IsA("BasePart") then
+		seal.Transparency = if visible then 0 else 1
+		seal.CanCollide = visible
+	end
+end
+
+function WorldService.flickerStep()
+	if not world then
+		return
+	end
+	for _, inst in ipairs(world:GetDescendants()) do
+		if inst:IsA("BasePart") and inst:GetAttribute("Flicker") == true then
+			local light = inst:FindFirstChildOfClass("PointLight") or inst:FindFirstChildOfClass("SpotLight")
+			if light and math.random() < 0.08 then
+				light.Enabled = not light.Enabled
+				task.delay(0.05 + math.random() * 0.12, function()
+					if light.Parent then
+						light.Enabled = true
+					end
+				end)
+			end
+		end
+	end
+end
+
+return WorldService

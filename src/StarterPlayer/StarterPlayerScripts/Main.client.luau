@@ -1,0 +1,13 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+ReplicatedStorage:WaitForChild("Shared")
+ReplicatedStorage:WaitForChild("Net")
+ReplicatedStorage:WaitForChild("RunState")
+
+local Controllers = script.Parent:WaitForChild("Controllers")
+require(Controllers:WaitForChild("HudController")).start()
+require(Controllers:WaitForChild("InputController")).start()
+require(Controllers:WaitForChild("CameraController")).start()
+require(Controllers:WaitForChild("AudioController")).start()
+
+print("[SUBSIDENCE 999] client ready")

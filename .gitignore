@@ -1,0 +1,15 @@
+# Rojo / Roblox
+*.rbxl
+*.rbxm
+*.rbxmx
+# Keep the built place so Studio can open the slice without Rojo.
+!build/*.rbxlx
+sourcemap.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tooling
+/tools/bin/
+*.log

@@ -1,0 +1,54 @@
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Net = require(ReplicatedStorage.Shared.Net)
+local GameState = require(script.Parent.Core.GameStateService)
+local Security = require(script.Parent.Core.Security)
+local RoundDirector = require(script.Parent.Core.RoundDirector)
+local WorldService = require(script.Parent.Systems.WorldService)
+local ElevatorSystem = require(script.Parent.Systems.ElevatorSystem)
+local PlayerService = require(script.Parent.Systems.PlayerService)
+local KarmaSystem = require(script.Parent.Systems.KarmaSystem)
+local LootSystem = require(script.Parent.Systems.LootSystem)
+
+Net.serverInit()
+GameState.init()
+WorldService.buildLobby()
+RoundDirector.bind()
+
+local function hook(player: Player)
+	PlayerService.setupPlayer(player)
+	KarmaSystem.ensure(player)
+	player.CharacterAdded:Connect(function(character)
+		PlayerService.onCharacter(player, character)
+	end)
+	if player.Character then
+		PlayerService.onCharacter(player, player.Character)
+	end
+end
+
+Players.PlayerAdded:Connect(hook)
+for _, player in ipairs(Players:GetPlayers()) do
+	hook(player)
+end
+
+Players.PlayerRemoving:Connect(function(player)
+	LootSystem.forgetPlayer(player)
+	Security.clear(player)
+end)
+
+local flickerAcc = 0
+RunService.Heartbeat:Connect(function(dt)
+	local phase = GameState.phase()
+	local descending = phase == "Descent"
+	ElevatorSystem.tick(dt, descending)
+	PlayerService.tickSpeeds()
+	flickerAcc += dt
+	if flickerAcc > 0.18 then
+		flickerAcc = 0
+		WorldService.flickerStep()
+	end
+end)
+
+print("[SUBSIDENCE 999] server ready")

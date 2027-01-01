@@ -1,0 +1,9 @@
+CC0 textures in assets/textures are from ambientCG (https://ambientcg.com):
+Concrete034, PaintedMetal006, Metal032, Carpet008, WoodFloor051.
+ambientCG releases these maps under Creative Commons CC0.
+They are source files for Blender and for a later Roblox MaterialVariant upload.
+The playable place uses Roblox built-in materials at runtime, because SurfaceAppearance and MaterialVariant need uploaded asset IDs that this machine cannot create.
+
+Hero meshes in assets/meshes were authored in Blender for this project.
+They are not imported into the place automatically. Studio mesh import needs the user to upload each FBX.
+The playable floor uses part-built versions of the same props so the slice can be opened without that upload.

@@ -1,0 +1,106 @@
+local WorldKit = {}
+
+function WorldKit.part(parent: Instance, name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material, extra: { [string]: any }?): Part
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Anchored = true
+	p.Size = size
+	p.CFrame = cf
+	p.Color = color
+	p.Material = material
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.CastShadow = true
+	if extra then
+		for key, value in pairs(extra) do
+			(p :: any)[key] = value
+		end
+	end
+	p.Parent = parent
+	return p
+end
+
+function WorldKit.wedge(parent: Instance, name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material): WedgePart
+	local p = Instance.new("WedgePart")
+	p.Name = name
+	p.Anchored = true
+	p.Size = size
+	p.CFrame = cf
+	p.Color = color
+	p.Material = material
+	p.Parent = parent
+	return p
+end
+
+function WorldKit.billboard(parent: BasePart, text: string, color: Color3, size: Vector2?)
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "Label"
+	gui.Size = UDim2.fromOffset((size and size.X) or 160, (size and size.Y) or 36)
+	gui.StudsOffset = Vector3.new(0, parent.Size.Y * 0.5 + 1.2, 0)
+	gui.AlwaysOnTop = false
+	gui.MaxDistance = 42
+	gui.Parent = parent
+	local label = Instance.new("TextLabel")
+	label.BackgroundTransparency = 1
+	label.Size = UDim2.fromScale(1, 1)
+	label.FontFace = Font.new("rbxasset://fonts/families/SourceHanSansCN.json", Enum.FontWeight.Bold)
+	label.Text = text
+	label.TextColor3 = color
+	label.TextScaled = true
+	label.TextStrokeTransparency = 0.4
+	label.Parent = gui
+	return gui
+end
+
+function WorldKit.surfaceText(part: BasePart, face: Enum.NormalId, text: string, color: Color3, bg: Color3?)
+	local gui = Instance.new("SurfaceGui")
+	gui.Face = face
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = 25
+	gui.Parent = part
+	local label = Instance.new("TextLabel")
+	label.BackgroundColor3 = bg or Color3.fromRGB(12, 14, 16)
+	label.BackgroundTransparency = if bg then 0.15 else 1
+	label.Size = UDim2.fromScale(1, 1)
+	label.FontFace = Font.new("rbxasset://fonts/families/SourceHanSansCN.json", Enum.FontWeight.Bold)
+	label.Text = text
+	label.TextColor3 = color
+	label.TextScaled = true
+	label.Parent = gui
+	return gui
+end
+
+function WorldKit.pointLight(parent: BasePart, color: Color3, brightness: number, range: number): PointLight
+	local light = Instance.new("PointLight")
+	light.Color = color
+	light.Brightness = brightness
+	light.Range = range
+	light.Shadows = true
+	light.Parent = parent
+	return light
+end
+
+function WorldKit.spot(parent: BasePart, face: Enum.NormalId, color: Color3, brightness: number, range: number, angle: number): SpotLight
+	local light = Instance.new("SpotLight")
+	light.Face = face
+	light.Color = color
+	light.Brightness = brightness
+	light.Range = range
+	light.Angle = angle
+	light.Shadows = true
+	light.Parent = parent
+	return light
+end
+
+function WorldKit.sound(parent: Instance, id: string, volume: number, looped: boolean, speed: number?): Sound
+	local sound = Instance.new("Sound")
+	sound.SoundId = id
+	sound.Volume = volume
+	sound.Looped = looped
+	sound.PlaybackSpeed = speed or 1
+	sound.RollOffMaxDistance = 80
+	sound.Parent = parent
+	return sound
+end
+
+return WorldKit

@@ -1,0 +1,107 @@
+{
+  "name": "Subsidence999",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Configs": {
+        "$path": "src/ReplicatedStorage/Configs"
+      },
+      "Shared": {
+        "$path": "src/ReplicatedStorage/Shared"
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "$path": "src/ServerScriptService"
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "$properties": {
+        "CharacterWalkSpeed": 14,
+        "CharacterJumpPower": 42,
+        "CameraMaxZoomDistance": 16,
+        "CameraMinZoomDistance": 6,
+        "EnableMouseLockOption": true,
+        "LoadCharacterAppearance": true
+      },
+      "StarterPlayerScripts": {
+        "$path": "src/StarterPlayer/StarterPlayerScripts"
+      }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Technology": "Future",
+        "Brightness": 1.4,
+        "ClockTime": 19.4,
+        "GeographicLatitude": 18,
+        "Ambient": [0.07, 0.08, 0.09],
+        "OutdoorAmbient": [0.12, 0.13, 0.15],
+        "ColorShift_Top": [0.18, 0.2, 0.22],
+        "ColorShift_Bottom": [0.04, 0.04, 0.05],
+        "EnvironmentDiffuseScale": 0.35,
+        "EnvironmentSpecularScale": 0.55,
+        "GlobalShadows": true,
+        "ShadowSoftness": 0.35,
+        "ExposureCompensation": 0.05
+      },
+      "Atmosphere": {
+        "$className": "Atmosphere",
+        "$properties": {
+          "Density": 0.42,
+          "Offset": 0.15,
+          "Color": [0.42, 0.46, 0.5],
+          "Decay": [0.28, 0.3, 0.34],
+          "Glare": 0.12,
+          "Haze": 1.8
+        }
+      },
+      "ColorCorrection": {
+        "$className": "ColorCorrectionEffect",
+        "$properties": {
+          "Brightness": -0.02,
+          "Contrast": 0.12,
+          "Saturation": -0.08,
+          "TintColor": [0.86, 0.9, 0.94]
+        }
+      },
+      "Bloom": {
+        "$className": "BloomEffect",
+        "$properties": {
+          "Intensity": 0.45,
+          "Size": 18,
+          "Threshold": 1.1
+        }
+      },
+      "SunRays": {
+        "$className": "SunRaysEffect",
+        "$properties": {
+          "Intensity": 0.04,
+          "Spread": 0.6
+        }
+      }
+    },
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": {
+        "StreamingEnabled": false,
+        "FallenPartsDestroyHeight": -80
+      }
+    },
+    "Players": {
+      "$className": "Players",
+      "$properties": {
+        "RespawnTime": 3,
+        "CharacterAutoLoads": true
+      }
+    },
+    "SoundService": {
+      "$className": "SoundService",
+      "$properties": {
+        "RespectFilteringEnabled": true,
+        "AmbientReverb": "Hallway"
+      }
+    }
+  }
+}
