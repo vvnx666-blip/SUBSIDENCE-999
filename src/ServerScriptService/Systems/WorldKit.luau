@@ -53,6 +53,7 @@ function WorldKit.billboard(parent: BasePart, text: string, color: Color3, size:
 	label.Size = UDim2.fromScale(1, 1)
 	label.FontFace = Font.new("rbxasset://fonts/families/SourceHanSansCN.json", Enum.FontWeight.Bold)
 	label.Text = text
+	label.AutoLocalize = string.find(text, "SUBSIDENCE", 1, true) == nil and text ~= "THE RIG"
 	label.TextColor3 = color
 	label.TextScaled = true
 	label.TextStrokeTransparency = 0.4
@@ -72,6 +73,7 @@ function WorldKit.surfaceText(part: BasePart, face: Enum.NormalId, text: string,
 	label.Size = UDim2.fromScale(1, 1)
 	label.FontFace = Font.new("rbxasset://fonts/families/SourceHanSansCN.json", Enum.FontWeight.Bold)
 	label.Text = text
+	label.AutoLocalize = string.find(text, "SUBSIDENCE", 1, true) == nil and text ~= "THE RIG"
 	label.TextColor3 = color
 	label.TextScaled = true
 	label.Parent = gui

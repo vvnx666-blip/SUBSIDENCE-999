@@ -87,7 +87,7 @@ function LootSystem.spawn(itemId: string, position: Vector3): Model?
 	dressLoot(model, body, item.id)
 	local glow = WorldKit.pointLight(body, colorOf(item), 0.28, 5)
 	glow.Shadows = false
-	local label = WorldKit.billboard(body, item.nameZh .. "  " .. tostring(item.weight) .. "kg", Color3.fromRGB(230, 220, 190), Vector2.new(150, 28))
+	local label = WorldKit.billboard(body, item.name, Color3.fromRGB(230, 220, 190), Vector2.new(150, 28))
 	label.MaxDistance = 16
 	label.AlwaysOnTop = false
 	model.PrimaryPart = body
@@ -268,7 +268,7 @@ function LootSystem.tryStow(player: Player): boolean
 	if item and item.kind == "Supply" then
 		if item.powerRestore then
 			ElevatorSystem.restorePower(item.powerRestore)
-			GameState.set("Message", player.DisplayName .. " 接入了电梯电瓶。")
+			GameState.set("Message", player.DisplayName .. " connected the elevator battery.")
 		end
 		if item.heal then
 			local humanoid = Security.humanoid(player)
@@ -289,7 +289,7 @@ function LootSystem.tryStow(player: Player): boolean
 	end
 
 	ElevatorSystem.stow(carried)
-	GameState.set("Message", player.DisplayName .. " 把物资固定进货舱。")
+	GameState.set("Message", player.DisplayName .. " secured the cargo in the hold.")
 	return true
 end
 

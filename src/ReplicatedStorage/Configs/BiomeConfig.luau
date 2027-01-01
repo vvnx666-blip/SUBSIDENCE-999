@@ -1,4 +1,4 @@
--- Full biome table. Only AbandonedOffice is playable in today's slice.
+-- Full biome table. Only AbandonedOffice is open in the current public release.
 local BiomeConfig = {
 	ActiveId = "AbandonedOffice",
 	Biomes = {

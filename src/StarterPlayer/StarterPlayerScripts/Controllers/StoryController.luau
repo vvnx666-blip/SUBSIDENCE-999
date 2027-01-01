@@ -3,14 +3,11 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
+local Locale = require(ReplicatedStorage.Shared.Locale)
+
 local StoryController = {}
 
-local BEATS = {
-	"缆绳还热着。大楼又往下沉了一寸。",
-	"The Rig 是唯一还能回去的路。",
-	"这一层是废弃写字楼。物资要搬回货舱才算数。",
-	"警报响起之前，回到电梯。",
-}
+local BEATS = { "story.1", "story.2", "story.3", "story.4" }
 
 function StoryController.start()
 	local player = Players.LocalPlayer
@@ -38,17 +35,21 @@ function StoryController.start()
 	line.TextColor3 = Color3.fromRGB(232, 220, 190)
 	line.TextScaled = true
 	line.Text = ""
+	line.AutoLocalize = true
 	line.Parent = veil
 
 	local skip = Instance.new("TextButton")
-	skip.Size = UDim2.fromOffset(148, 48)
-	skip.Position = UDim2.new(0.5, -74, 0.78, 0)
+	skip.Size = UDim2.fromOffset(160, 52)
+	skip.Position = UDim2.new(0.5, -80, 0.78, 0)
 	skip.BackgroundColor3 = Color3.fromRGB(28, 32, 34)
-	skip.BackgroundTransparency = 0.15
-	skip.Text = "跳过"
+	skip.BackgroundTransparency = 0.1
+	skip.Text = Locale.text("ui.skip")
+	skip.AutoLocalize = true
 	skip.TextColor3 = Color3.fromRGB(236, 230, 214)
 	skip.Font = Enum.Font.GothamBold
 	skip.TextScaled = true
+	skip.AutoButtonColor = true
+	skip.Active = true
 	skip.Parent = veil
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, 12)
@@ -59,19 +60,20 @@ function StoryController.start()
 		token += 1
 		gui.Enabled = false
 	end
-	skip.MouseButton1Click:Connect(hide)
+	skip.Activated:Connect(hide)
 
 	local function play()
 		token += 1
 		local mine = token
 		gui.Enabled = true
+		skip.Text = Locale.text("ui.skip")
 		task.spawn(function()
-			for _, text in ipairs(BEATS) do
+			for _, key in ipairs(BEATS) do
 				if mine ~= token then
 					return
 				end
 				line.TextTransparency = 1
-				line.Text = text
+				line.Text = Locale.text(key)
 				TweenService:Create(line, TweenInfo.new(0.35), { TextTransparency = 0 }):Play()
 				task.wait(1.7)
 			end

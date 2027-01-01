@@ -34,7 +34,7 @@ local function attachFlashlight(character: Model)
 	light.Face = Enum.NormalId.Front
 	light.Angle = 55
 	light.Range = 38
-	light.Brightness = 2.4
+	light.Brightness = 1.6
 	light.Color = Color3.fromRGB(230, 226, 200)
 	light.Shadows = true
 	light.Enabled = false
@@ -51,7 +51,7 @@ function PlayerService.onCharacter(player: Player, character: Model)
 	player:SetAttribute("Downed", false)
 	attachFlashlight(character)
 	humanoid.Died:Connect(function()
-		-- Slice uses downed instead of instant removal during raids.
+		-- Raids use downed state instead of instant removal.
 	end)
 end
 
@@ -99,11 +99,11 @@ function PlayerService.down(player: Player)
 		humanoid.PlatformStand = true
 		humanoid.Health = 1
 	end
-	GameState.set("Message", player.DisplayName .. " 倒下了。靠近后按 E 拉起。")
+	GameState.set("Message", player.DisplayName .. " is down. Move close and use the interact control.")
 	task.delay(Constants.DownedSeconds, function()
 		if player:GetAttribute("Downed") == true then
 			player:SetAttribute("Eliminated", true)
-			GameState.set("Message", player.DisplayName .. " 没能撑过这一层。")
+			GameState.set("Message", player.DisplayName .. " did not survive this floor.")
 		end
 	end)
 end
@@ -122,7 +122,7 @@ function PlayerService.revive(medic: Player, target: Player): boolean
 		humanoid.Health = Constants.ReviveHealth
 	end
 	PlayerService.refreshSpeed(target)
-	GameState.set("Message", medic.DisplayName .. " 拉起了 " .. target.DisplayName)
+	GameState.set("Message", medic.DisplayName .. " revived " .. target.DisplayName)
 	return true
 end
 

@@ -110,7 +110,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	wall(floor, "VestL", Vector3.new(1, 13, 14), CFrame.new(-10, 6.5, 9))
 	wall(floor, "VestR", Vector3.new(1, 13, 14), CFrame.new(10, 6.5, 9), true)
 	local exitSign = WorldKit.part(floor, "ExitSign", Vector3.new(2.6, 0.7, 0.12), CFrame.new(0, 10.2, 15.4), Color3.fromRGB(28, 46, 36), Enum.Material.Metal, { CanCollide = false })
-	WorldKit.surfaceText(exitSign, Enum.NormalId.Front, "出口", Color3.fromRGB(150, 196, 164), Color3.fromRGB(18, 32, 24))
+	WorldKit.surfaceText(exitSign, Enum.NormalId.Front, "EXIT", Color3.fromRGB(150, 196, 164), Color3.fromRGB(18, 32, 24))
 	ceilingLamp(floor, 0, 8, false)
 
 	-- Main corridor Z 16-72, X -5..5, walls
@@ -199,7 +199,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	local column = WorldKit.part(floor, "SupportColumn", Vector3.new(2.2, 12.4, 2.2), CFrame.new(34, 6.3, 86), Color3.fromRGB(120, 112, 100), Enum.Material.Concrete)
 	column:SetAttribute("SupportColumn", true)
 	column:SetAttribute("Broken", false)
-	WorldKit.billboard(column, "承重柱  交互拆除", Color3.fromRGB(255, 170, 90), Vector2.new(170, 32))
+	WorldKit.billboard(column, "Support column", Color3.fromRGB(255, 170, 90), Vector2.new(170, 32))
 	WorldKit.pointLight(column, Color3.fromRGB(180, 90, 40), 0.45, 10)
 	ceilingLamp(floor, 34, 86, false)
 
@@ -220,7 +220,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 		{ id = "binder", x = 30, z = 38 },
 		{ id = "copper", x = 34, z = 92 },
 	}
-	-- Deeper demo floors swap a few high-value spots.
+	-- Deeper open floors swap a few high-value spots.
 	if floorIndex >= 2 then
 		markers[5].id = "drive"
 		markers[7].id = "blade"
@@ -274,7 +274,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 			Transparency = 1,
 			CanCollide = false,
 		})
-		local light = WorldKit.pointLight(fill, Color3.fromRGB(206, 210, 196), 0.7, 22)
+		local light = WorldKit.pointLight(fill, Color3.fromRGB(206, 210, 196), 0.45, 20)
 		light.Shadows = false
 	end
 

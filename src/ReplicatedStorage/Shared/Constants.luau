@@ -1,4 +1,4 @@
--- Shared tunables for the playable slice and the full-game framework.
+-- Shared tunables for the public release and the full-game framework.
 local Constants = {
 	GameName = "SUBSIDENCE 999",
 	GameNameZh = "沉降大楼：999层深渊",
@@ -6,10 +6,10 @@ local Constants = {
 	MaxPlayers = 4,
 	MinPlayersToStart = 1,
 
-	-- Full game: 10 exits per 99-floor sector. Demo uses a short budget.
+	-- Full game: 10 exits per 99-floor sector. The public release currently opens 3 exits and floors 1-3.
 	FullExitsPerSector = 10,
-	DemoExits = 3,
-	DemoMaxFloor = 3,
+	OpenExits = 3,
+	OpenMaxFloor = 3,
 	SectorSize = 99,
 	CheckpointEvery = 100,
 

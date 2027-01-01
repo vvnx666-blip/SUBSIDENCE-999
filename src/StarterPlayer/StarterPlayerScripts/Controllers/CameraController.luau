@@ -5,12 +5,39 @@ local UserInputService = game:GetService("UserInputService")
 
 local CameraController = {}
 
+local function pullCamera(origin: Vector3, desired: Vector3, ignore: { Instance }): Vector3
+	local delta = desired - origin
+	local distance = delta.Magnitude
+	if distance < 0.2 then
+		return desired
+	end
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = ignore
+	local direction = delta.Unit * distance
+	local hit = nil
+	local ok, sphereHit = pcall(function()
+		return workspace:Spherecast(origin, 0.55, direction, params)
+	end)
+	if ok then
+		hit = sphereHit
+	end
+	if not hit then
+		hit = workspace:Raycast(origin, direction, params)
+	end
+	if hit then
+		local safe = math.max(1.4, hit.Distance - 0.7)
+		return origin + delta.Unit * safe
+	end
+	return desired
+end
+
 function CameraController.start()
 	local player = Players.LocalPlayer
 	local state = ReplicatedStorage:WaitForChild("RunState")
 	player.CameraMode = Enum.CameraMode.Classic
-	player.CameraMinZoomDistance = 4
-	player.CameraMaxZoomDistance = 12
+	player.CameraMinZoomDistance = 6
+	player.CameraMaxZoomDistance = 10
 
 	local bob = 0
 	RunService:BindToRenderStep("SubsidenceCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
@@ -46,26 +73,20 @@ function CameraController.start()
 			shake = 0.11
 		end
 		local t = os.clock()
-		local offset = CFrame.new(1.35 + sway * 0.35, 0.35 + lift, 0)
+		-- Small shoulder offset so the camera stays inside narrow corridors.
+		local offset = CFrame.new(0.55 + sway * 0.2, 0.25 + lift, 0)
 			* CFrame.Angles(0, 0, math.rad(sway * 1.4))
 		if shake > 0 then
 			offset *= CFrame.new(math.sin(t * 21) * shake, math.cos(t * 17) * shake * 0.7, 0)
 		end
 		local shifted = camera.CFrame * offset
-		if root and root:IsA("BasePart") then
-			local origin = root.Position + Vector3.new(0, 1.4, 0)
-			local delta = shifted.Position - origin
-			local distance = delta.Magnitude
-			if distance > 0.2 then
-				local params = RaycastParams.new()
-				params.FilterType = Enum.RaycastFilterType.Exclude
-				params.FilterDescendantsInstances = { character }
-				local hit = workspace:Raycast(origin, delta.Unit * distance, params)
-				if hit then
-					local safe = math.max(1.2, hit.Distance - 0.35)
-					shifted = CFrame.new(origin + delta.Unit * safe) * (shifted - shifted.Position)
-				end
-			end
+		if root and root:IsA("BasePart") and character then
+			local origin = root.Position + Vector3.new(0, 1.5, 0)
+			local ignore = { character }
+			local safePos = pullCamera(origin, shifted.Position, ignore)
+			-- A second cast catches a camera that is already inside a wall.
+			safePos = pullCamera(origin, safePos, ignore)
+			shifted = CFrame.new(safePos) * (shifted - shifted.Position)
 		end
 		camera.CFrame = shifted
 	end)

@@ -107,15 +107,15 @@ function ElevatorSystem.build(parent: Instance)
 	WorldKit.part(cabin, "RailL", Vector3.new(0.18, 0.18, 12), CFrame.new(-6.4, 3.4, -8), Color3.fromRGB(150, 140, 110), Enum.Material.Metal)
 	WorldKit.part(cabin, "RailR", Vector3.new(0.18, 0.18, 12), CFrame.new(6.4, 3.4, -8), Color3.fromRGB(150, 140, 110), Enum.Material.Metal)
 	cargoPad = WorldKit.part(cabin, "CargoPad", Vector3.new(8, 0.12, 5), CFrame.new(0, 0.66, -11.2), Color3.fromRGB(70, 58, 28), Enum.Material.DiamondPlate)
-	WorldKit.surfaceText(cargoPad, Enum.NormalId.Top, "CARGO  固定区", Color3.fromRGB(230, 200, 90))
+	WorldKit.surfaceText(cargoPad, Enum.NormalId.Top, "CARGO", Color3.fromRGB(230, 200, 90))
 
 	lever = WorldKit.part(cabin, "Lever", Vector3.new(0.4, 1.6, 0.4), CFrame.new(5.6, 3.6, -13.6), Color3.fromRGB(180, 48, 36), Enum.Material.Metal)
 	WorldKit.part(cabin, "Panel", Vector3.new(1.6, 2.4, 0.2), CFrame.new(5.6, 5.4, -14.9), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
-	WorldKit.billboard(lever, "交互  拉闸", Color3.fromRGB(255, 210, 120), Vector2.new(120, 28))
+	WorldKit.billboard(lever, "Pull the lever", Color3.fromRGB(255, 210, 120), Vector2.new(140, 28))
 
 	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(236, 240, 220), Enum.Material.Neon)
-	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 3.2, 24)
-	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(226, 230, 210), 2.6, 22, 90)
+	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 1.8, 22)
+	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(226, 230, 210), 1.5, 20, 86)
 	lamp:SetAttribute("Flicker", true)
 
 	local status = WorldKit.part(cabin, "StatusPlate", Vector3.new(4.6, 1.4, 0.12), CFrame.new(-4.4, 7.2, -15.05), Color3.fromRGB(10, 12, 14), Enum.Material.Metal)
@@ -304,7 +304,7 @@ function ElevatorSystem.spendDescentPower()
 	if Rules.isOverweight(loadKg) then
 		local cableHealth = tonumber(GameState.getAttr("Cable")) or 100
 		GameState.set("Cable", Rules.clamp(cableHealth - 6, 0, 100))
-		GameState.set("Message", "超重下潜：缆绳发出刺耳的金属声。")
+		GameState.set("Message", "Overweight descent: the cable is screaming.")
 	end
 end
 

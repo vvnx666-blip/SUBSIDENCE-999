@@ -1,5 +1,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Locale = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Locale"))
 
+Locale.bindClient()
 ReplicatedStorage:WaitForChild("Shared")
 ReplicatedStorage:WaitForChild("Net")
 ReplicatedStorage:WaitForChild("RunState")

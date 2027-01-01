@@ -51,8 +51,8 @@ function Rules.shouldWarn(stability: number, noise: number, raidElapsed: number)
 		or raidElapsed >= Constants.RaidSoftSeconds
 end
 
-function Rules.demoFloorCap(): number
-	return Constants.DemoMaxFloor
+function Rules.openFloorCap(): number
+	return Constants.OpenMaxFloor
 end
 
 return Rules

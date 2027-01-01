@@ -1,9 +1,10 @@
--- On-screen controls for phone and iPad. Created on first Play, including when touch is detected after scripts start.
+-- Large touch buttons for phone and iPad. Created on the first Play.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local Net = require(ReplicatedStorage.Shared.Net)
+local Locale = require(ReplicatedStorage.Shared.Locale)
 
 local TouchController = {}
 
@@ -13,31 +14,33 @@ local function wantsTouch(): boolean
 	if UserInputService.TouchEnabled then
 		return true
 	end
-	local last = UserInputService:GetLastInputType()
-	return last == Enum.UserInputType.Touch
+	return UserInputService:GetLastInputType() == Enum.UserInputType.Touch
 end
 
-local function makeButton(parent: Instance, name: string, text: string, position: UDim2): TextButton
+local function makeButton(parent: Instance, name: string, key: string, position: UDim2): TextButton
 	local button = Instance.new("TextButton")
 	button.Name = name
-	button.Size = UDim2.fromOffset(72, 72)
+	button.Size = UDim2.fromOffset(96, 96)
 	button.Position = position
 	button.AnchorPoint = Vector2.new(1, 1)
-	button.BackgroundColor3 = Color3.fromRGB(18, 20, 22)
-	button.BackgroundTransparency = 0.32
-	button.Text = text
-	button.TextColor3 = Color3.fromRGB(236, 230, 214)
+	button.BackgroundColor3 = Color3.fromRGB(28, 34, 36)
+	button.BackgroundTransparency = 0.12
+	button.Text = Locale.text(key)
+	button.AutoLocalize = true
+	button.TextColor3 = Color3.fromRGB(246, 240, 226)
 	button.FontFace = Font.fromEnum(Enum.Font.GothamBold)
-	button.TextSize = 16
-	button.TextScaled = false
+	button.TextSize = 18
 	button.AutoButtonColor = true
+	button.Active = true
+	button.Selectable = true
 	button.Parent = parent
 	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(1, 0)
+	corner.CornerRadius = UDim.new(0, 22)
 	corner.Parent = button
 	local stroke = Instance.new("UIStroke")
-	stroke.Color = Color3.fromRGB(214, 196, 150)
-	stroke.Transparency = 0.4
+	stroke.Color = Color3.fromRGB(226, 206, 150)
+	stroke.Thickness = 2
+	stroke.Transparency = 0.15
 	stroke.Parent = button
 	return button
 end
@@ -52,16 +55,16 @@ local function build()
 	gui.Name = "TouchControls"
 	gui.ResetOnSpawn = false
 	gui.IgnoreGuiInset = false
-	gui.DisplayOrder = 20
+	gui.DisplayOrder = 40
 	gui.Parent = player:WaitForChild("PlayerGui")
 	pcall(function()
 		gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	end)
 
-	local interact = makeButton(gui, "Interact", "交互", UDim2.new(1, -18, 1, -18))
-	local drop = makeButton(gui, "Drop", "放下", UDim2.new(1, -98, 1, -18))
-	local flash = makeButton(gui, "Flash", "手电", UDim2.new(1, -18, 1, -98))
-	local sprint = makeButton(gui, "Sprint", "冲刺", UDim2.new(1, -98, 1, -98))
+	local interact = makeButton(gui, "Interact", "ui.interact", UDim2.new(1, -16, 1, -16))
+	local drop = makeButton(gui, "Drop", "ui.drop", UDim2.new(1, -124, 1, -16))
+	local flash = makeButton(gui, "Flash", "ui.flash", UDim2.new(1, -16, 1, -124))
+	local sprint = makeButton(gui, "Sprint", "ui.sprint", UDim2.new(1, -124, 1, -124))
 
 	interact.Activated:Connect(function()
 		Net.event("Interact"):FireServer()
@@ -73,16 +76,15 @@ local function build()
 	flash.Activated:Connect(function()
 		flashlight = not flashlight
 		Net.event("SetFlashlight"):FireServer(flashlight)
-		flash.BackgroundTransparency = if flashlight then 0.08 else 0.32
+		flash.BackgroundColor3 = if flashlight then Color3.fromRGB(72, 92, 70) else Color3.fromRGB(28, 34, 36)
 	end)
-	sprint.MouseButton1Down:Connect(function()
-		Net.event("SetSprint"):FireServer(true)
-	end)
-	sprint.MouseButton1Up:Connect(function()
-		Net.event("SetSprint"):FireServer(false)
+	sprint.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+			Net.event("SetSprint"):FireServer(true)
+		end
 	end)
 	sprint.InputEnded:Connect(function(input)
-		if input.UserInputType == Enum.UserInputType.Touch then
+		if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
 			Net.event("SetSprint"):FireServer(false)
 		end
 	end)
@@ -92,11 +94,9 @@ function TouchController.start()
 	local player = Players.LocalPlayer
 	player:WaitForChild("PlayerGui")
 	build()
-	UserInputService.LastInputTypeChanged:Connect(function()
-		build()
-	end)
+	UserInputService.LastInputTypeChanged:Connect(build)
 	task.spawn(function()
-		for _ = 1, 20 do
+		for _ = 1, 24 do
 			if started then
 				return
 			end
@@ -104,12 +104,7 @@ function TouchController.start()
 			task.wait(0.25)
 		end
 	end)
-	if player.Character then
-		build()
-	end
-	player.CharacterAdded:Connect(function()
-		build()
-	end)
+	player.CharacterAdded:Connect(build)
 end
 
 return TouchController

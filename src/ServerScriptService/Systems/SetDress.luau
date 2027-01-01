@@ -65,9 +65,9 @@ function SetDress.lobby(lobby: Model)
 	trim(lobby, "DeadPlant", Vector3.new(0.2, 1.6, 0.2), CFrame.new(-22, 1.7, -24), Color3.fromRGB(62, 70, 48), Enum.Material.Grass)
 
 	local board = WorldKit.part(lobby, "Notice", Vector3.new(4.5, 2.6, 0.12), CFrame.new(18, 7.2, -51.2), Color3.fromRGB(54, 48, 40), Enum.Material.Wood)
-	WorldKit.surfaceText(board, Enum.NormalId.Front, "组队光圈\n走进圆圈创建房间", Color3.fromRGB(220, 200, 150), Color3.fromRGB(36, 32, 28))
+	WorldKit.surfaceText(board, Enum.NormalId.Front, "Room circles\nEnter a circle to create a room", Color3.fromRGB(220, 200, 150), Color3.fromRGB(36, 32, 28))
 	local locked = WorldKit.part(lobby, "LockedSign", Vector3.new(5.2, 1.1, 0.12), CFrame.new(-18, 8.4, -51.2), Color3.fromRGB(36, 32, 28), Enum.Material.Metal)
-	WorldKit.surfaceText(locked, Enum.NormalId.Front, "4层以上  未开放", Color3.fromRGB(210, 170, 120), Color3.fromRGB(24, 22, 20))
+	WorldKit.surfaceText(locked, Enum.NormalId.Front, "Floors 4 and deeper remain closed", Color3.fromRGB(210, 170, 120), Color3.fromRGB(24, 22, 20))
 
 	trim(lobby, "Guide", Vector3.new(2.2, 0.04, 10), CFrame.new(0, 0.04, -22), Color3.fromRGB(148, 122, 54), Enum.Material.DiamondPlate)
 	WorldKit.part(lobby, "LobbyRubble", Vector3.new(1.6, 0.4, 1.2), CFrame.new(-6, 0.28, -47), Color3.fromRGB(120, 114, 104), Enum.Material.Slate, { CanCollide = false })
@@ -81,10 +81,16 @@ function SetDress.lobby(lobby: Model)
 	WorldKit.part(lobby, "QueuePost", Vector3.new(0.18, 2.2, 0.18), CFrame.new(3.2, 1.2, -20), Color3.fromRGB(150, 132, 72), Enum.Material.Metal)
 	trim(lobby, "QueueRope", Vector3.new(6.2, 0.08, 0.08), CFrame.new(0, 2.1, -20), Color3.fromRGB(120, 36, 32), Enum.Material.Fabric)
 	local directory = WorldKit.part(lobby, "Directory", Vector3.new(3.4, 4.6, 0.16), CFrame.new(24.5, 5.2, -34), Color3.fromRGB(32, 34, 36), Enum.Material.Metal)
-	WorldKit.surfaceText(directory, Enum.NormalId.Left, "楼层索引\n01 办公\n02 封闭\n03 封闭", Color3.fromRGB(214, 200, 160), Color3.fromRGB(20, 22, 24))
+	WorldKit.surfaceText(directory, Enum.NormalId.Left, "Floor index\n01 Office\n02 Closed\n03 Closed", Color3.fromRGB(214, 200, 160), Color3.fromRGB(20, 22, 24))
 	for _, x in ipairs({ -10, 10 }) do
 		trim(lobby, "Sconce", Vector3.new(0.3, 0.8, 0.18), CFrame.new(x, 8.4, -16.6), Color3.fromRGB(168, 148, 96), Enum.Material.Metal)
 	end
+	trim(lobby, "TitleFrame", Vector3.new(19.2, 4.6, 0.18), CFrame.new(0, 11.2, -51.45), Color3.fromRGB(78, 62, 42), Enum.Material.Metal)
+	trim(lobby, "DeskPlaque", Vector3.new(4.2, 0.45, 0.08), CFrame.new(-14, 2.85, -28.75), Color3.fromRGB(168, 142, 72), Enum.Material.Metal)
+	WorldKit.part(lobby, "Planter", Vector3.new(1.6, 1.1, 1.6), CFrame.new(22, 0.6, -46), Color3.fromRGB(70, 58, 46), Enum.Material.Concrete)
+	trim(lobby, "PlanterLeaf", Vector3.new(0.22, 1.8, 0.22), CFrame.new(22, 1.9, -46), Color3.fromRGB(58, 68, 46), Enum.Material.Grass)
+	trim(lobby, "FloorBorder", Vector3.new(52, 0.05, 0.28), CFrame.new(0, 0.06, -18.4), Color3.fromRGB(48, 42, 36), Enum.Material.Marble)
+	trim(lobby, "FloorBorder", Vector3.new(52, 0.05, 0.28), CFrame.new(0, 0.06, -50.4), Color3.fromRGB(48, 42, 36), Enum.Material.Marble)
 end
 
 function SetDress.elevator(rig: Model, cabin: Model)
@@ -180,15 +186,15 @@ function SetDress.floor(floor: Model)
 
 	WorldKit.part(floor, "Bookshelf", Vector3.new(4.2, 5.2, 0.8), CFrame.new(16, 3.1, 68.8), Color3.fromRGB(96, 68, 44), Enum.Material.Wood)
 	local plate = WorldKit.part(floor, "NamePlate", Vector3.new(1.8, 0.4, 0.08), CFrame.new(16, 2.4, 60.8), Color3.fromRGB(168, 142, 72), Enum.Material.Metal, { CanCollide = false })
-	WorldKit.surfaceText(plate, Enum.NormalId.Front, "经理室", Color3.fromRGB(40, 32, 20), Color3.fromRGB(168, 142, 72))
+	WorldKit.surfaceText(plate, Enum.NormalId.Front, "Manager", Color3.fromRGB(40, 32, 20), Color3.fromRGB(168, 142, 72))
 
 	trim(floor, "FloorCable", Vector3.new(0.18, 0.08, 10), CFrame.new(2, top + 0.06, 84), Color3.fromRGB(28, 28, 30), Enum.Material.SmoothPlastic)
 	WorldKit.part(floor, "ServerCart", Vector3.new(1.6, 1.5, 1.1), CFrame.new(12, top + 0.75, 86), Color3.fromRGB(42, 44, 46), Enum.Material.Metal)
 
 	local sign = WorldKit.part(floor, "FloorSign", Vector3.new(3.2, 0.8, 0.1), CFrame.new(0, 9.2, 16.2), Color3.fromRGB(36, 40, 38), Enum.Material.Metal, { CanCollide = false })
-	WorldKit.surfaceText(sign, Enum.NormalId.Front, "办公层  01", Color3.fromRGB(180, 210, 190), Color3.fromRGB(24, 28, 26))
+	WorldKit.surfaceText(sign, Enum.NormalId.Front, "Office Floor  01", Color3.fromRGB(180, 210, 190), Color3.fromRGB(24, 28, 26))
 	local exit = WorldKit.part(floor, "ExitPlate", Vector3.new(2.6, 0.55, 0.08), CFrame.new(0, 8.4, 2.3), Color3.fromRGB(28, 48, 36), Enum.Material.Metal, { CanCollide = false })
-	WorldKit.surfaceText(exit, Enum.NormalId.Front, "电梯出口", Color3.fromRGB(160, 220, 170), Color3.fromRGB(16, 28, 22))
+	WorldKit.surfaceText(exit, Enum.NormalId.Front, "Elevator Exit", Color3.fromRGB(160, 220, 170), Color3.fromRGB(16, 28, 22))
 
 	for _, pos in ipairs({ Vector3.new(3, 0, 42), Vector3.new(-8, 0, 62), Vector3.new(32, 0, 88) }) do
 		WorldKit.part(floor, "Rubble", Vector3.new(1.8, 0.45, 1.3), CFrame.new(pos + Vector3.new(0, top + 0.22, 0)) * CFrame.Angles(0, 0.5, 0.08), Color3.fromRGB(124, 116, 104), Enum.Material.Concrete, { CanCollide = false })

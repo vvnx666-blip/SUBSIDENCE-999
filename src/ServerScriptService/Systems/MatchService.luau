@@ -60,11 +60,11 @@ local function publishRoom(room: Room?)
 			player:SetAttribute("RoomCapacity", room.capacity)
 			player:SetAttribute("RoomCount", #room.members)
 			player:SetAttribute("RoomState", room.state)
-			player:SetAttribute("RoomNames", table.concat(names, "、"))
+			player:SetAttribute("RoomNames", table.concat(names, ", "))
 		end
 	end
 	-- Second pass so every member sees the full name list.
-	local joined = table.concat(names, "、")
+	local joined = table.concat(names, ", ")
 	for _, userId in ipairs(room.members) do
 		local player = playerById(userId)
 		if player then
@@ -77,7 +77,8 @@ local function publishRoom(room: Room?)
 		local gui = pad:FindFirstChild("Label")
 		local label = gui and gui:FindFirstChildOfClass("TextLabel")
 		if label then
-			label.Text = string.format("房间 %d\n%d/%d", room.id, #room.members, room.capacity)
+			label.Text = string.format("Room %d\n%d/%d", room.id, #room.members, room.capacity)
+			label.AutoLocalize = true
 		end
 	end
 end
@@ -99,7 +100,8 @@ local function setPadIdle(id: number)
 	local gui = pad:FindFirstChild("Label")
 	local label = gui and gui:FindFirstChildOfClass("TextLabel")
 	if label then
-		label.Text = "走进光圈\n创建房间"
+		label.Text = "Enter a circle to create a room"
+		label.AutoLocalize = true
 	end
 end
 
@@ -262,19 +264,19 @@ local function tryJoin(player: Player, circleId: number)
 		}
 		rooms[circleId] = room
 		publishRoom(room)
-		Net.event("Notify"):FireClient(player, "已创建房间。选择人数，朋友走进同一个光圈即可加入。开始前可以离开。")
+		Net.event("Notify"):FireClient(player, "Room created. Set the player count. Other players join by entering the same circle. You can leave before the start.")
 		return
 	end
 	if room.state ~= "Open" then
 		return
 	end
 	if #room.members >= room.capacity then
-		Net.event("Notify"):FireClient(player, "这个房间已满。")
+		Net.event("Notify"):FireClient(player, "This room is full.")
 		return
 	end
 	table.insert(room.members, player.UserId)
 	publishRoom(room)
-	Net.event("Notify"):FireClient(player, "已加入房间 " .. tostring(circleId))
+	Net.event("Notify"):FireClient(player, "Joined room " .. tostring(circleId))
 end
 
 function MatchService.leave(player: Player)
@@ -284,7 +286,7 @@ function MatchService.leave(player: Player)
 	end
 	removeMember(room, player.UserId)
 	rejoinBlocked[player.UserId] = true
-	Net.event("Notify"):FireClient(player, "已离开房间。走开光圈后可以再走进去。")
+	Net.event("Notify"):FireClient(player, "You left the room. Step off the circle before entering again.")
 end
 
 function MatchService.setCapacity(player: Player, capacity: number)
@@ -296,7 +298,7 @@ function MatchService.setCapacity(player: Player, capacity: number)
 		return
 	end
 	if capacity < #room.members then
-		Net.event("Notify"):FireClient(player, "人数不能少于已在房间里的玩家。")
+		Net.event("Notify"):FireClient(player, "Player count cannot be lower than the players already in the room.")
 		return
 	end
 	room.capacity = capacity
@@ -309,7 +311,7 @@ function MatchService.requestStart(player: Player)
 		return
 	end
 	if matchActive or GameState.phase() ~= "Lobby" then
-		Net.event("Notify"):FireClient(player, "电梯正在执行另一场下潜。")
+		Net.event("Notify"):FireClient(player, "The elevator is already running another descent.")
 		return
 	end
 	if #room.members < 1 then
@@ -356,7 +358,7 @@ function MatchService.build(parent: Instance)
 		pad.Size = Vector3.new(0.18, 6.2, 6.2)
 		pad.CFrame = CFrame.new(circle.x, 0.12, circle.z) * CFrame.Angles(0, 0, math.rad(90))
 		pad:SetAttribute("MatchCircle", circle.id)
-		local labelGui = WorldKit.billboard(pad, "走进光圈\n创建房间", Color3.fromRGB(190, 230, 220), Vector2.new(120, 36))
+		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(190, 230, 220), Vector2.new(150, 36))
 		labelGui.StudsOffset = Vector3.new(0, 2.4, 0)
 		labelGui.MaxDistance = 28
 		labelGui.AlwaysOnTop = false

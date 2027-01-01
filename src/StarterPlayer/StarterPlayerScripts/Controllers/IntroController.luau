@@ -1,5 +1,8 @@
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+
+local Locale = require(ReplicatedStorage.Shared.Locale)
 
 local IntroController = {}
 
@@ -24,6 +27,7 @@ function IntroController.start()
 	title.Position = UDim2.new(0, 0, 0.42, 0)
 	title.FontFace = Font.fromEnum(Enum.Font.GothamBold)
 	title.Text = "SUBSIDENCE 999"
+	title.AutoLocalize = false
 	title.TextColor3 = Color3.fromRGB(226, 210, 168)
 	title.TextScaled = true
 	title.Parent = veil
@@ -33,20 +37,24 @@ function IntroController.start()
 	sub.Size = UDim2.new(1, 0, 0, 24)
 	sub.Position = UDim2.new(0, 0, 0.5, 0)
 	sub.FontFace = Font.fromEnum(Enum.Font.Gotham)
-	sub.Text = "沉降大楼"
+	sub.Text = "THE RIG"
+	sub.AutoLocalize = false
 	sub.TextColor3 = Color3.fromRGB(150, 176, 170)
 	sub.TextScaled = true
 	sub.Parent = veil
 
 	local skip = Instance.new("TextButton")
-	skip.Size = UDim2.fromOffset(140, 46)
-	skip.Position = UDim2.new(0.5, -70, 0.72, 0)
+	skip.Size = UDim2.fromOffset(160, 52)
+	skip.Position = UDim2.new(0.5, -80, 0.72, 0)
 	skip.BackgroundColor3 = Color3.fromRGB(24, 26, 28)
-	skip.BackgroundTransparency = 0.2
-	skip.Text = "跳过"
+	skip.BackgroundTransparency = 0.12
+	skip.Text = Locale.text("ui.skip")
+	skip.AutoLocalize = true
 	skip.TextColor3 = Color3.fromRGB(230, 224, 210)
 	skip.Font = Enum.Font.GothamBold
 	skip.TextScaled = true
+	skip.AutoButtonColor = true
+	skip.Active = true
 	skip.Parent = veil
 
 	local closed = false
@@ -62,7 +70,7 @@ function IntroController.start()
 			gui:Destroy()
 		end)
 	end
-	skip.MouseButton1Click:Connect(close)
+	skip.Activated:Connect(close)
 	task.delay(1.6, close)
 end
 

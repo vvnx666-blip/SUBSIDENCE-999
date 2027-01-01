@@ -92,11 +92,11 @@ local function finish(outcome: string, message: string)
 	end
 	local note = message
 	if failedAny and not savedAny then
-		note ..= " 积分没有写入存档。"
+		note ..= " Points were not written to the save."
 	elseif failedAny then
-		note ..= " 有人的积分没有写入存档。"
+		note ..= " Some players' points were not written to the save."
 	elseif savedAny then
-		note ..= string.format(" 每人获得 %d 积分。", payout)
+		note ..= string.format(" Each player received %d points.", payout)
 	end
 	GameState.setPhase("Results", note)
 	busy = false
@@ -105,13 +105,13 @@ end
 local function runFloor()
 	local floor = (tonumber(GameState.getAttr("Floor")) or 0) + 1
 	GameState.set("Floor", floor)
-	GameState.setPhase("Descent", "电梯下潜中。抓紧扶手。")
+	GameState.setPhase("Descent", "The elevator is descending. Hold the rail.")
 	ElevatorSystem.closeDoors(false)
 	ElevatorSystem.spendDescentPower()
 	task.wait(Constants.DescentSeconds)
 
 	if (tonumber(GameState.getAttr("Cable")) or 0) <= 0 then
-		finish("Failed", "缆绳断裂。本次下潜失败。")
+		finish("Failed", "The cable snapped. This descent failed.")
 		return
 	end
 
@@ -139,13 +139,13 @@ local function runFloor()
 			if ElevatorSystem.allLivingInside(crew()) and anyoneAlive() then
 				break
 			end
-			finish("Failed", "倒计时归零，舱门切断。有人没能回来。")
+			finish("Failed", "The countdown reached zero and the doors cut off. Someone did not return.")
 			FloorGenSystem.clear()
 			return
 		end
 
 		if not anyoneAlive() then
-			finish("Failed", "全队失联。大楼继续沉降。")
+			finish("Failed", "The crew is lost. The tower keeps sinking.")
 			FloorGenSystem.clear()
 			return
 		end
@@ -162,7 +162,7 @@ local function runFloor()
 			if ElevatorSystem.allLivingInside(livingCrew) then
 				break
 			else
-				notify("还有人在楼层里。全员回到电梯才能拉闸。")
+				notify("Someone is still on the floor. Everyone must return to the elevator before the lever can be pulled.")
 			end
 		end
 		task.wait(0.2)
@@ -178,12 +178,12 @@ local function runFloor()
 	local nextFloor = (tonumber(GameState.getAttr("Floor")) or 0)
 	local exitsLeft = tonumber(GameState.getAttr("ExitsLeft")) or 0
 	if nextFloor >= RoundConfig.MaxFloor or exitsLeft <= 0 then
-		finish("Victory", "本航段撤离完成。物资已结算。")
+		finish("Victory", "This run is extracted. Cargo has been settled.")
 		return
 	end
 
 	-- Interfloor
-	GameState.setPhase("Interfloor", "层间整备。选择继续下潜，或结束本次航段。")
+	GameState.setPhase("Interfloor", "Between floors. Continue the descent, or end this run.")
 	table.clear(continueVotes)
 	local classPatch = 0
 	for _, player in ipairs(crew()) do
@@ -212,7 +212,7 @@ local function runFloor()
 		end
 		if GameState.getAttr("EndRunRequested") == true then
 			GameState.set("EndRunRequested", false)
-			finish("Extracted", "你们结束了这次下潜。")
+			finish("Extracted", "You ended this descent.")
 			return
 		end
 		task.wait(0.2)
@@ -243,7 +243,7 @@ function RoundDirector.onReady(player: Player)
 	if GameState.phase() ~= "Lobby" then
 		return
 	end
-	notify("走进大厅光圈创建或加入房间，由房主开始下潜。")
+	notify("Choose a character, then enter a circle to form a room. The host starts the descent.")
 end
 
 function RoundDirector.onInteract(player: Player)
@@ -264,11 +264,11 @@ function RoundDirector.onInteract(player: Player)
 				if pad:IsA("BasePart") and pad:GetAttribute("ClassId") and Security.near(player, pad.Position, 6) then
 					local id = tostring(pad:GetAttribute("ClassId"))
 					if not ProfileService.owns(player, id) then
-						notify(ClassConfig.get(id).nameZh .. " 需要 " .. tostring(EconomyConfig.priceOf(id)) .. " 积分。打开职业商店购买。")
+						notify(ClassConfig.get(id).name .. " costs " .. tostring(EconomyConfig.priceOf(id)) .. " points. Open the character shop to buy this character.")
 						return
 					end
 					player:SetAttribute("ClassId", id)
-					notify(player.DisplayName .. " 选择了 " .. ClassConfig.get(id).nameZh)
+					notify(player.DisplayName .. " selected " .. ClassConfig.get(id).name)
 					return
 				end
 			end
@@ -294,7 +294,7 @@ function RoundDirector.onInteract(player: Player)
 						end
 					end
 				end)
-				notify("正在拉起队友…")
+				notify("Reviving a teammate...")
 				return
 			end
 		end
@@ -363,7 +363,7 @@ function RoundDirector.bind()
 			if ProfileService.owns(player, classId) then
 				player:SetAttribute("ClassId", classId)
 			else
-				notify("还没有这个职业。")
+				notify("You do not own this character yet.")
 			end
 		end
 	end)

@@ -42,7 +42,7 @@ local function lighting()
 	Lighting.FogEnd = 96
 	Lighting.GlobalShadows = true
 	Lighting.ShadowSoftness = 0.28
-	Lighting.ExposureCompensation = 0.12
+	Lighting.ExposureCompensation = 0
 
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
 	atmosphere.Density = 0.48
@@ -60,9 +60,9 @@ local function lighting()
 	grade.TintColor = Color3.fromRGB(214, 224, 232)
 
 	local bloom = ensureEffect("BloomEffect", "SoftBloom") :: BloomEffect
-	bloom.Intensity = 0.55
-	bloom.Size = 22
-	bloom.Threshold = 0.95
+	bloom.Intensity = 0.22
+	bloom.Size = 18
+	bloom.Threshold = 1.35
 
 	local dof = ensureEffect("DepthOfFieldEffect", "NearDepth") :: DepthOfFieldEffect
 	dof.FarIntensity = 0.12
@@ -92,7 +92,7 @@ function WorldService.applyRaidMood(collapsing: boolean)
 		Lighting.FogStart = 8
 		Lighting.FogEnd = 96
 		Lighting.Ambient = Color3.fromRGB(46, 48, 52)
-		Lighting.ExposureCompensation = 0.12
+		Lighting.ExposureCompensation = 0
 		if grade and grade:IsA("ColorCorrectionEffect") then
 			grade.TintColor = Color3.fromRGB(214, 224, 232)
 			grade.Contrast = 0.16
@@ -146,9 +146,11 @@ function WorldService.buildLobby()
 	WorldKit.part(lobby, "DeskTop", Vector3.new(10.4, 0.2, 2.7), CFrame.new(-14, 2.5, -30), Color3.fromRGB(28, 28, 30), Enum.Material.Marble)
 
 	local sign = WorldKit.part(lobby, "TitleSign", Vector3.new(18, 3.2, 0.3), CFrame.new(0, 12.2, -51.3), Color3.fromRGB(12, 12, 14), Enum.Material.SmoothPlastic)
-	WorldKit.surfaceText(sign, Enum.NormalId.Front, "沉降大楼  999", Color3.fromRGB(230, 210, 160), Color3.fromRGB(10, 10, 12))
+	local titleGui = WorldKit.surfaceText(sign, Enum.NormalId.Front, "SUBSIDENCE 999", Color3.fromRGB(230, 210, 160), Color3.fromRGB(10, 10, 12))
+	titleGui.AutoLocalize = false
 	local sub = WorldKit.part(lobby, "SubSign", Vector3.new(14, 1.1, 0.2), CFrame.new(0, 10.1, -51.3), Color3.fromRGB(12, 12, 14), Enum.Material.SmoothPlastic)
-	WorldKit.surfaceText(sub, Enum.NormalId.Front, "SUBSIDENCE  ·  THE RIG", Color3.fromRGB(120, 190, 180), Color3.fromRGB(10, 10, 12))
+	local subGui = WorldKit.surfaceText(sub, Enum.NormalId.Front, "SUBSIDENCE  ·  THE RIG", Color3.fromRGB(120, 190, 180), Color3.fromRGB(10, 10, 12))
+	subGui.AutoLocalize = false
 
 	-- Windows with night city hint
 	for i = -2, 2 do
@@ -158,15 +160,15 @@ function WorldService.buildLobby()
 
 	-- Class pads
 	local classes = {
-		{ id = "Engineer", x = -16, label = "结构工程师" },
-		{ id = "Hauler", x = -8, label = "重装搬运工" },
-		{ id = "Sonar", x = 8, label = "声呐侦察兵" },
-		{ id = "Medic", x = 16, label = "战地医疗兵" },
+		{ id = "Engineer", x = -16, label = "Structural Engineer" },
+		{ id = "Hauler", x = -8, label = "Heavy Hauler" },
+		{ id = "Sonar", x = 8, label = "Sonar Scout" },
+		{ id = "Medic", x = 16, label = "Field Medic" },
 	}
 	for _, info in ipairs(classes) do
 		local pad = WorldKit.part(lobby, "Class_" .. info.id, Vector3.new(5, 0.25, 5), CFrame.new(info.x, 0.15, -40), Color3.fromRGB(32, 48, 52), Enum.Material.Metal)
 		pad:SetAttribute("ClassId", info.id)
-		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(180, 220, 210), Vector2.new(130, 28))
+		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(180, 220, 210), Vector2.new(150, 28))
 		classLabel.StudsOffset = Vector3.new(0, 3.4, 0)
 		classLabel.MaxDistance = 16
 		WorldKit.pointLight(pad, Color3.fromRGB(70, 140, 130), 0.5, 8)
@@ -174,15 +176,15 @@ function WorldService.buildLobby()
 
 	local ready = WorldKit.part(lobby, "ReadyConsole", Vector3.new(2.2, 3.2, 1.2), CFrame.new(0, 1.6, -20), Color3.fromRGB(28, 32, 34), Enum.Material.Metal)
 	ready:SetAttribute("ReadyConsole", true)
-	WorldKit.surfaceText(ready, Enum.NormalId.Front, "组队", Color3.fromRGB(140, 230, 170), Color3.fromRGB(8, 12, 10))
-	WorldKit.billboard(ready, "走进光圈组队", Color3.fromRGB(180, 255, 200), Vector2.new(160, 32))
+	WorldKit.surfaceText(ready, Enum.NormalId.Front, "ROOMS", Color3.fromRGB(140, 230, 170), Color3.fromRGB(8, 12, 10))
+	WorldKit.billboard(ready, "Enter a circle to create a room", Color3.fromRGB(180, 255, 200), Vector2.new(180, 32))
 
 	-- Lobby lights
 	for _, x in ipairs({ -16, 0, 16 }) do
 		local fixture = WorldKit.part(lobby, "LobbyLamp", Vector3.new(5.2, 0.28, 0.7), CFrame.new(x, 15.6, -34), Color3.fromRGB(232, 224, 196), Enum.Material.Neon)
 		fixture:SetAttribute("Flicker", true)
-		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), 2.4, 32)
-		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), 2.2, 28, 80)
+		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), 1.35, 30)
+		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), 1.15, 26, 78)
 	end
 
 	-- Rain sheets outside back windows
@@ -217,7 +219,7 @@ function WorldService.buildLobby()
 	-- Sealed landing beyond doors until a floor is generated
 	local seal = WorldKit.part(world, "ShaftSeal", Vector3.new(18, 14, 1), CFrame.new(0, 7, 1.2), Color3.fromRGB(28, 30, 32), Enum.Material.Metal)
 	seal:SetAttribute("ShaftSeal", true)
-	WorldKit.surfaceText(seal, Enum.NormalId.Front, "下层封闭", Color3.fromRGB(196, 168, 110), Color3.fromRGB(16, 16, 18))
+	WorldKit.surfaceText(seal, Enum.NormalId.Front, "LOWER FLOORS CLOSED", Color3.fromRGB(196, 168, 110), Color3.fromRGB(16, 16, 18))
 
 	local hum = WorldKit.sound(seal, "rbxasset://sounds/bass.wav", 0.22, true, 0.38)
 	hum.RollOffMaxDistance = 70

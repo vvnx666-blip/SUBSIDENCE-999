@@ -121,7 +121,7 @@ local function strike(player: Player)
 		firstHit[player.UserId] = true
 		PlayerService.hurt(player, Constants.FirstHitDamage, true)
 		LootSystem.drop(player)
-		GameState.set("Message", "夜班职员抓住了你。冲刺甩开，跑回电梯。")
+		GameState.set("Message", "The night clerk caught you. Sprint free and run back to the elevator.")
 		if root and model and model.PrimaryPart then
 			local away = root.Position - model.PrimaryPart.Position
 			if away.Magnitude > 0.1 then
@@ -139,7 +139,7 @@ function ThreatSystem.wake()
 	end
 	awake = true
 	GameState.set("ThreatAwake", true)
-	GameState.set("Message", "楼板在响。夜班职员醒了。")
+	GameState.set("Message", "The floor is creaking. The night clerk is awake.")
 	for _, part in ipairs(model:GetDescendants()) do
 		if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then
 			part.Transparency = 0

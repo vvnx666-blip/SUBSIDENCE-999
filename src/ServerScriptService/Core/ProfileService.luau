@@ -96,7 +96,7 @@ function ProfileService.load(player: Player)
 		profile.loaded = true
 		profile.saved = false
 		publish(player, profile)
-		player:SetAttribute("ProfileNote", "存档不可用。积分和购买已关闭，免费职业仍可使用。")
+		player:SetAttribute("ProfileNote", "Saving is unavailable. Points and purchases are closed. Free characters can still be used.")
 		return
 	end
 	if raw == nil then
@@ -107,7 +107,7 @@ function ProfileService.load(player: Player)
 		profile.saved = saved
 		if not saved then
 			profile.points = 0
-			player:SetAttribute("ProfileNote", "新存档未能写入。购买已关闭。")
+			player:SetAttribute("ProfileNote", "The new save could not be written. Purchases are closed.")
 		else
 			player:SetAttribute("ProfileNote", "")
 		end
@@ -125,24 +125,24 @@ end
 function ProfileService.purchase(player: Player, classId: string): (boolean, string)
 	local info = ClassConfig.Classes[classId]
 	if not info then
-		return false, "没有这个职业。"
+		return false, "That character is not available."
 	end
 	local profile = ProfileService.get(player)
 	if not profile.loaded then
-		return false, "存档还在读取。"
+		return false, "The save is still loading."
 	end
 	if not profile.saved then
-		return false, "存档不可用，购买没有完成。"
+		return false, "Saving is unavailable. The purchase did not complete."
 	end
 	if profile.owned[classId] then
-		return false, "已经拥有这个职业。"
+		return false, "You already own this character."
 	end
 	local price = EconomyConfig.priceOf(classId)
 	if price <= 0 then
-		return false, "这个职业不出售。"
+		return false, "This character is not for sale."
 	end
 	if profile.points < price then
-		return false, "积分不足。"
+		return false, "Not enough points."
 	end
 
 	local nextProfile = sanitize(payloadOf(profile))
@@ -151,12 +151,12 @@ function ProfileService.purchase(player: Player, classId: string): (boolean, str
 	nextProfile.loaded = true
 	local saved = DataStoreService.save(player.UserId, payloadOf(nextProfile))
 	if not saved then
-		return false, "存档写入失败，购买没有完成，积分未扣除。"
+		return false, "The save failed. The purchase did not complete and points were not deducted."
 	end
 	nextProfile.saved = true
 	profiles[player.UserId] = nextProfile
 	publish(player, nextProfile)
-	return true, "已购买 " .. info.nameZh
+	return true, "Purchased " .. info.name
 end
 
 function ProfileService.award(player: Player, amount: number): boolean
@@ -165,7 +165,7 @@ function ProfileService.award(player: Player, amount: number): boolean
 	end
 	local profile = ProfileService.get(player)
 	if not profile.saved then
-		player:SetAttribute("ProfileNote", "本局积分未能写入存档。")
+		player:SetAttribute("ProfileNote", "This run's points were not written to the save.")
 		return false
 	end
 	local nextProfile = sanitize(payloadOf(profile))
@@ -173,7 +173,7 @@ function ProfileService.award(player: Player, amount: number): boolean
 	nextProfile.loaded = true
 	local saved = DataStoreService.save(player.UserId, payloadOf(nextProfile))
 	if not saved then
-		player:SetAttribute("ProfileNote", "本局积分未能写入存档。")
+		player:SetAttribute("ProfileNote", "This run's points were not written to the save.")
 		return false
 	end
 	nextProfile.saved = true

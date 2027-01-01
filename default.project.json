@@ -49,7 +49,7 @@
         "EnvironmentSpecularScale": 0.72,
         "GlobalShadows": true,
         "ShadowSoftness": 0.28,
-        "ExposureCompensation": 0.12,
+        "ExposureCompensation": 0,
         "FogColor": [0.14, 0.16, 0.17],
         "FogStart": 8,
         "FogEnd": 96
@@ -77,9 +77,9 @@
       "Bloom": {
         "$className": "BloomEffect",
         "$properties": {
-          "Intensity": 0.45,
+          "Intensity": 0.22,
           "Size": 18,
-          "Threshold": 1.1
+          "Threshold": 1.35
         }
       },
       "SunRays": {
