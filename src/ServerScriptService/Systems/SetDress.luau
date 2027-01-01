@@ -116,7 +116,7 @@ function SetDress.elevator(rig: Model, cabin: Model)
 		local door = rig:FindFirstChild(doorName)
 		if door and door:IsA("BasePart") then
 			door.Material = Enum.Material.DiamondPlate
-			door.Color = Color3.fromRGB(124, 118, 108)
+			door.Color = Color3.fromRGB(156, 148, 132)
 			for i = -1, 1 do
 				local rib = trim(rig, doorName .. "Rib", Vector3.new(5.4, 0.12, 0.08), door.CFrame * CFrame.new(0, i * 2.2, 0.22), Color3.fromRGB(78, 82, 86), Enum.Material.Metal)
 				weldTo(door, rib)

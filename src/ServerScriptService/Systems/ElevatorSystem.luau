@@ -118,8 +118,8 @@ function ElevatorSystem.build(parent: Instance)
 	leverLabel:SetAttribute("UsePrompt", true)
 
 	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(214, 218, 200), Enum.Material.SmoothPlastic)
-	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 0.95, 20)
-	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(226, 230, 210), 0.72, 18, 76)
+	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 0.7, 16)
+	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(226, 230, 210), 0.38, 14, 64)
 	lamp:SetAttribute("Flicker", true)
 
 	local status = WorldKit.part(cabin, "StatusPlate", Vector3.new(4.6, 1.4, 0.12), CFrame.new(-4.4, 7.2, -15.05), Color3.fromRGB(10, 12, 14), Enum.Material.Metal)
@@ -129,8 +129,15 @@ function ElevatorSystem.build(parent: Instance)
 	WorldKit.part(rig, "CableClamp", Vector3.new(1.6, 0.6, 1.6), CFrame.new(0, 12.1, -8), rust, Enum.Material.CorrodedMetal)
 
 	-- Shaft dressing behind / above
-	WorldKit.part(rig, "ShaftL", Vector3.new(1, 40, 18), CFrame.new(-9.2, 16, -8), Color3.fromRGB(32, 33, 35), Enum.Material.Concrete)
-	WorldKit.part(rig, "ShaftR", Vector3.new(1, 40, 18), CFrame.new(9.2, 16, -8), Color3.fromRGB(32, 33, 35), Enum.Material.Concrete)
+	-- Shaft walls sit outside the parked doors so an open leaf stays visible from the floor.
+	WorldKit.part(rig, "ShaftL", Vector3.new(1, 40, 18), CFrame.new(-13.05, 16, -8), Color3.fromRGB(32, 33, 35), Enum.Material.Concrete)
+	WorldKit.part(rig, "ShaftR", Vector3.new(1, 40, 18), CFrame.new(13.05, 16, -8), Color3.fromRGB(32, 33, 35), Enum.Material.Concrete)
+	local doorGlow = WorldKit.part(cabin, "DoorFill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(0, 7.2, -2.4), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
+		Transparency = 1,
+		CanCollide = false,
+	})
+	local doorLight = WorldKit.pointLight(doorGlow, Color3.fromRGB(214, 206, 186), 0.7, 14)
+	doorLight.Shadows = false
 
 	local hum = WorldKit.sound(cargoPad, "rbxasset://sounds/bass.wav", 0.055, true, 0.45)
 	hum:Play()
@@ -207,8 +214,8 @@ function ElevatorSystem.openDoors(instant: boolean?)
 	rightDoor.Transparency = 0
 	leftDoor.CanCollide = false
 	rightDoor.CanCollide = false
-	tweenDoor(leftDoor, CFrame.new(-8.4, 5.05, -0.55), instant == true)
-	tweenDoor(rightDoor, CFrame.new(8.4, 5.05, -0.55), instant == true)
+	tweenDoor(leftDoor, CFrame.new(-9.15, 5.05, -0.55), instant == true)
+	tweenDoor(rightDoor, CFrame.new(9.15, 5.05, -0.55), instant == true)
 	local snd = WorldKit.sound(leftDoor, "rbxasset://sounds/switch.wav", 0.5, false, 0.7)
 	snd:Play()
 end

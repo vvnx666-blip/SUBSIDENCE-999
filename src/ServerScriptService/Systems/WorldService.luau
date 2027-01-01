@@ -73,7 +73,7 @@ local function lighting()
 
 	local grade = ensureEffect("ColorCorrectionEffect", "Grade") :: ColorCorrectionEffect
 	grade.Brightness = -0.01
-	grade.Contrast = 0.18
+	grade.Contrast = 0.1
 	grade.Saturation = -0.04
 	grade.TintColor = Color3.fromRGB(214, 224, 232)
 	local legacyGrade = Lighting:FindFirstChild("ColorCorrection")
@@ -121,7 +121,7 @@ function WorldService.applyRaidMood(collapsing: boolean)
 		Lighting.ExposureCompensation = 0.14
 		if grade and grade:IsA("ColorCorrectionEffect") then
 			grade.TintColor = Color3.fromRGB(214, 224, 232)
-			grade.Contrast = 0.18
+			grade.Contrast = 0.1
 		end
 	end
 end
@@ -223,20 +223,20 @@ function WorldService.buildLobby()
 	readyLabel.StudsOffset = Vector3.new(0, 2.4, 0)
 	readyLabel.MaxDistance = 7
 
-	-- Readable dusk hall. Overhead lamps stay below the level that clips the avatar to white.
-	-- Fill lights keep the walls, discs, and floor readable. Bloom and exposure stay on the current picture.
+	-- Keep the hall lit from the sides. The center lamp and spawn fill stay low so hair and clothing keep their color.
 	for _, x in ipairs({ -16, 0, 16 }) do
 		local fixture = WorldKit.part(lobby, "LobbyLamp", Vector3.new(5.2, 0.28, 0.7), CFrame.new(x, 15.6, -34), Color3.fromRGB(214, 204, 176), Enum.Material.SmoothPlastic)
 		fixture:SetAttribute("Flicker", true)
-		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), 0.52, 20)
-		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), 0.28, 18, 54)
+		local center = x == 0
+		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), if center then 0.22 else 0.46, if center then 14 else 20)
+		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), if center then 0.1 else 0.2, if center then 12 else 16, 48)
 	end
-	for _, pos in ipairs({ Vector3.new(-10, 7, -30), Vector3.new(10, 7, -30), Vector3.new(0, 6, -42) }) do
+	for _, pos in ipairs({ Vector3.new(-16, 7, -28), Vector3.new(16, 7, -28), Vector3.new(-14, 6, -44), Vector3.new(14, 6, -44) }) do
 		local fill = WorldKit.part(lobby, "LobbyFill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(pos), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
 			Transparency = 1,
 			CanCollide = false,
 		})
-		local light = WorldKit.pointLight(fill, Color3.fromRGB(214, 206, 186), 0.4, 22)
+		local light = WorldKit.pointLight(fill, Color3.fromRGB(214, 206, 186), 0.42, 24)
 		light.Shadows = false
 	end
 

@@ -23,9 +23,9 @@ local function ceilingLamp(parent: Instance, x: number, z: number, dead: boolean
 	local fixture = WorldKit.part(parent, "Fluoro", Vector3.new(4.4, 0.18, 0.55), CFrame.new(x, 12.15, z), if dead then Color3.fromRGB(70, 72, 68) else Color3.fromRGB(196, 204, 190), Enum.Material.SmoothPlastic)
 	if not dead then
 		fixture:SetAttribute("Flicker", math.random() < 0.35)
-		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(220, 230, 214), 2.6, 26, 85)
+		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(220, 230, 214), 1.35, 22, 72)
 		light.Shadows = true
-		WorldKit.pointLight(fixture, Color3.fromRGB(214, 224, 208), 1.8, 22)
+		WorldKit.pointLight(fixture, Color3.fromRGB(214, 224, 208), 0.85, 18)
 	end
 	return fixture
 end
@@ -102,13 +102,13 @@ function FloorGenSystem.build(floorIndex: number): Model
 	wall(floor, "West", Vector3.new(1, 13, 98), CFrame.new(-33, 6.5, 50), true)
 	wall(floor, "East", Vector3.new(1, 13, 98), CFrame.new(41, 6.5, 50))
 	wall(floor, "North", Vector3.new(74, 13, 1), CFrame.new(4, 6.5, 99), true)
-	-- South wall with a wide elevator gap so the open doors are a walkable exit.
-	wall(floor, "SouthL", Vector3.new(24, 13, 1), CFrame.new(-21, 6.5, 1.6))
-	wall(floor, "SouthR", Vector3.new(30, 13, 1), CFrame.new(26, 6.5, 1.6), true)
+	-- South wall gap is wide enough to see both door leaves parked beside the opening.
+	wall(floor, "SouthL", Vector3.new(19.5, 13, 1), CFrame.new(-23.25, 6.5, 1.6))
+	wall(floor, "SouthR", Vector3.new(27.5, 13, 1), CFrame.new(27.25, 6.5, 1.6), true)
 
 	-- Vestibule
-	wall(floor, "VestL", Vector3.new(1, 13, 14), CFrame.new(-10, 6.5, 9))
-	wall(floor, "VestR", Vector3.new(1, 13, 14), CFrame.new(10, 6.5, 9), true)
+	wall(floor, "VestL", Vector3.new(1, 13, 14), CFrame.new(-13.2, 6.5, 9))
+	wall(floor, "VestR", Vector3.new(1, 13, 14), CFrame.new(13.2, 6.5, 9), true)
 	local exitSign = WorldKit.part(floor, "ExitSign", Vector3.new(2.6, 0.7, 0.12), CFrame.new(0, 10.2, 15.4), Color3.fromRGB(28, 46, 36), Enum.Material.Metal, { CanCollide = false })
 	WorldKit.surfaceText(exitSign, Enum.NormalId.Front, "EXIT", Color3.fromRGB(150, 196, 164), Color3.fromRGB(18, 32, 24))
 	ceilingLamp(floor, 0, 8, false)
@@ -311,7 +311,7 @@ function FloorGenSystem.setEmergency(on: boolean)
 			local light = inst:FindFirstChildOfClass("PointLight")
 			if light then
 				light.Enabled = on
-				light.Brightness = if on then 1.8 else 0
+				light.Brightness = if on then 0.85 else 0
 			end
 		end
 	end

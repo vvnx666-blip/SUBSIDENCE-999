@@ -2302,8 +2302,8 @@ function ElevatorSystem.build(parent: Instance)
 	leverLabel:SetAttribute("UsePrompt", true)
 
 	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(214, 218, 200), Enum.Material.SmoothPlastic)
-	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 0.95, 20)
-	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(226, 230, 210), 0.72, 18, 76)
+	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 0.7, 16)
+	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(226, 230, 210), 0.38, 14, 64)
 	lamp:SetAttribute("Flicker", true)
 
 	local status = WorldKit.part(cabin, "StatusPlate", Vector3.new(4.6, 1.4, 0.12), CFrame.new(-4.4, 7.2, -15.05), Color3.fromRGB(10, 12, 14), Enum.Material.Metal)
@@ -2313,8 +2313,15 @@ function ElevatorSystem.build(parent: Instance)
 	WorldKit.part(rig, "CableClamp", Vector3.new(1.6, 0.6, 1.6), CFrame.new(0, 12.1, -8), rust, Enum.Material.CorrodedMetal)
 
 	-- Shaft dressing behind / above
-	WorldKit.part(rig, "ShaftL", Vector3.new(1, 40, 18), CFrame.new(-9.2, 16, -8), Color3.fromRGB(32, 33, 35), Enum.Material.Concrete)
-	WorldKit.part(rig, "ShaftR", Vector3.new(1, 40, 18), CFrame.new(9.2, 16, -8), Color3.fromRGB(32, 33, 35), Enum.Material.Concrete)
+	-- Shaft walls sit outside the parked doors so an open leaf stays visible from the floor.
+	WorldKit.part(rig, "ShaftL", Vector3.new(1, 40, 18), CFrame.new(-13.05, 16, -8), Color3.fromRGB(32, 33, 35), Enum.Material.Concrete)
+	WorldKit.part(rig, "ShaftR", Vector3.new(1, 40, 18), CFrame.new(13.05, 16, -8), Color3.fromRGB(32, 33, 35), Enum.Material.Concrete)
+	local doorGlow = WorldKit.part(cabin, "DoorFill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(0, 7.2, -2.4), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
+		Transparency = 1,
+		CanCollide = false,
+	})
+	local doorLight = WorldKit.pointLight(doorGlow, Color3.fromRGB(214, 206, 186), 0.7, 14)
+	doorLight.Shadows = false
 
 	local hum = WorldKit.sound(cargoPad, "rbxasset://sounds/bass.wav", 0.055, true, 0.45)
 	hum:Play()
@@ -2391,8 +2398,8 @@ function ElevatorSystem.openDoors(instant: boolean?)
 	rightDoor.Transparency = 0
 	leftDoor.CanCollide = false
 	rightDoor.CanCollide = false
-	tweenDoor(leftDoor, CFrame.new(-8.4, 5.05, -0.55), instant == true)
-	tweenDoor(rightDoor, CFrame.new(8.4, 5.05, -0.55), instant == true)
+	tweenDoor(leftDoor, CFrame.new(-9.15, 5.05, -0.55), instant == true)
+	tweenDoor(rightDoor, CFrame.new(9.15, 5.05, -0.55), instant == true)
 	local snd = WorldKit.sound(leftDoor, "rbxasset://sounds/switch.wav", 0.5, false, 0.7)
 	snd:Play()
 end
@@ -2602,9 +2609,9 @@ local function ceilingLamp(parent: Instance, x: number, z: number, dead: boolean
 	local fixture = WorldKit.part(parent, "Fluoro", Vector3.new(4.4, 0.18, 0.55), CFrame.new(x, 12.15, z), if dead then Color3.fromRGB(70, 72, 68) else Color3.fromRGB(196, 204, 190), Enum.Material.SmoothPlastic)
 	if not dead then
 		fixture:SetAttribute("Flicker", math.random() < 0.35)
-		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(220, 230, 214), 2.6, 26, 85)
+		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(220, 230, 214), 1.35, 22, 72)
 		light.Shadows = true
-		WorldKit.pointLight(fixture, Color3.fromRGB(214, 224, 208), 1.8, 22)
+		WorldKit.pointLight(fixture, Color3.fromRGB(214, 224, 208), 0.85, 18)
 	end
 	return fixture
 end
@@ -2681,13 +2688,13 @@ function FloorGenSystem.build(floorIndex: number): Model
 	wall(floor, "West", Vector3.new(1, 13, 98), CFrame.new(-33, 6.5, 50), true)
 	wall(floor, "East", Vector3.new(1, 13, 98), CFrame.new(41, 6.5, 50))
 	wall(floor, "North", Vector3.new(74, 13, 1), CFrame.new(4, 6.5, 99), true)
-	-- South wall with a wide elevator gap so the open doors are a walkable exit.
-	wall(floor, "SouthL", Vector3.new(24, 13, 1), CFrame.new(-21, 6.5, 1.6))
-	wall(floor, "SouthR", Vector3.new(30, 13, 1), CFrame.new(26, 6.5, 1.6), true)
+	-- South wall gap is wide enough to see both door leaves parked beside the opening.
+	wall(floor, "SouthL", Vector3.new(19.5, 13, 1), CFrame.new(-23.25, 6.5, 1.6))
+	wall(floor, "SouthR", Vector3.new(27.5, 13, 1), CFrame.new(27.25, 6.5, 1.6), true)
 
 	-- Vestibule
-	wall(floor, "VestL", Vector3.new(1, 13, 14), CFrame.new(-10, 6.5, 9))
-	wall(floor, "VestR", Vector3.new(1, 13, 14), CFrame.new(10, 6.5, 9), true)
+	wall(floor, "VestL", Vector3.new(1, 13, 14), CFrame.new(-13.2, 6.5, 9))
+	wall(floor, "VestR", Vector3.new(1, 13, 14), CFrame.new(13.2, 6.5, 9), true)
 	local exitSign = WorldKit.part(floor, "ExitSign", Vector3.new(2.6, 0.7, 0.12), CFrame.new(0, 10.2, 15.4), Color3.fromRGB(28, 46, 36), Enum.Material.Metal, { CanCollide = false })
 	WorldKit.surfaceText(exitSign, Enum.NormalId.Front, "EXIT", Color3.fromRGB(150, 196, 164), Color3.fromRGB(18, 32, 24))
 	ceilingLamp(floor, 0, 8, false)
@@ -2890,7 +2897,7 @@ function FloorGenSystem.setEmergency(on: boolean)
 			local light = inst:FindFirstChildOfClass("PointLight")
 			if light then
 				light.Enabled = on
-				light.Brightness = if on then 1.8 else 0
+				light.Brightness = if on then 0.85 else 0
 			end
 		end
 	end
@@ -4411,7 +4418,7 @@ function SetDress.elevator(rig: Model, cabin: Model)
 		local door = rig:FindFirstChild(doorName)
 		if door and door:IsA("BasePart") then
 			door.Material = Enum.Material.DiamondPlate
-			door.Color = Color3.fromRGB(124, 118, 108)
+			door.Color = Color3.fromRGB(156, 148, 132)
 			for i = -1, 1 do
 				local rib = trim(rig, doorName .. "Rib", Vector3.new(5.4, 0.12, 0.08), door.CFrame * CFrame.new(0, i * 2.2, 0.22), Color3.fromRGB(78, 82, 86), Enum.Material.Metal)
 				weldTo(door, rib)
@@ -4931,7 +4938,7 @@ local function lighting()
 
 	local grade = ensureEffect("ColorCorrectionEffect", "Grade") :: ColorCorrectionEffect
 	grade.Brightness = -0.01
-	grade.Contrast = 0.18
+	grade.Contrast = 0.1
 	grade.Saturation = -0.04
 	grade.TintColor = Color3.fromRGB(214, 224, 232)
 	local legacyGrade = Lighting:FindFirstChild("ColorCorrection")
@@ -4979,7 +4986,7 @@ function WorldService.applyRaidMood(collapsing: boolean)
 		Lighting.ExposureCompensation = 0.14
 		if grade and grade:IsA("ColorCorrectionEffect") then
 			grade.TintColor = Color3.fromRGB(214, 224, 232)
-			grade.Contrast = 0.18
+			grade.Contrast = 0.1
 		end
 	end
 end
@@ -5081,20 +5088,20 @@ function WorldService.buildLobby()
 	readyLabel.StudsOffset = Vector3.new(0, 2.4, 0)
 	readyLabel.MaxDistance = 7
 
-	-- Readable dusk hall. Overhead lamps stay below the level that clips the avatar to white.
-	-- Fill lights keep the walls, discs, and floor readable. Bloom and exposure stay on the current picture.
+	-- Keep the hall lit from the sides. The center lamp and spawn fill stay low so hair and clothing keep their color.
 	for _, x in ipairs({ -16, 0, 16 }) do
 		local fixture = WorldKit.part(lobby, "LobbyLamp", Vector3.new(5.2, 0.28, 0.7), CFrame.new(x, 15.6, -34), Color3.fromRGB(214, 204, 176), Enum.Material.SmoothPlastic)
 		fixture:SetAttribute("Flicker", true)
-		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), 0.52, 20)
-		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), 0.28, 18, 54)
+		local center = x == 0
+		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), if center then 0.22 else 0.46, if center then 14 else 20)
+		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), if center then 0.1 else 0.2, if center then 12 else 16, 48)
 	end
-	for _, pos in ipairs({ Vector3.new(-10, 7, -30), Vector3.new(10, 7, -30), Vector3.new(0, 6, -42) }) do
+	for _, pos in ipairs({ Vector3.new(-16, 7, -28), Vector3.new(16, 7, -28), Vector3.new(-14, 6, -44), Vector3.new(14, 6, -44) }) do
 		local fill = WorldKit.part(lobby, "LobbyFill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(pos), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
 			Transparency = 1,
 			CanCollide = false,
 		})
-		local light = WorldKit.pointLight(fill, Color3.fromRGB(214, 206, 186), 0.4, 22)
+		local light = WorldKit.pointLight(fill, Color3.fromRGB(214, 206, 186), 0.42, 24)
 		light.Shadows = false
 	end
 
