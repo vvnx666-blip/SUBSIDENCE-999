@@ -93,6 +93,7 @@
     <Properties>
       <string name="Name">Players</string>
       <bool name="CharacterAutoLoads">true</bool>
+      <int name="MaxPlayersInternal">16</int>
       <float name="RespawnTime">3</float>
     </Properties>
   </Item>
@@ -354,9 +355,16 @@ return ClassConfig
       <Item class="ModuleScript" referent="13">
         <Properties>
           <string name="Name">EconomyConfig</string>
-          <string name="Source"><![CDATA[-- Monetization is designed, not live. Today's slice never prompts purchases.
+          <string name="Source"><![CDATA[-- Points buy characters. Robux products stay off.
 local EconomyConfig = {
 	LivePurchases = false,
+	StartingPoints = 60,
+	ClassPrices = {
+		Hauler = 0,
+		Engineer = 80,
+		Medic = 100,
+		Sonar = 140,
+	},
 	Products = {
 		RescueTether = { robux = 79, enabled = false },
 		ExtraExit = { robux = 79, enabled = false },
@@ -367,6 +375,17 @@ local EconomyConfig = {
 		RigLivery = { robux = 149, enabled = false },
 	},
 }
+
+function EconomyConfig.priceOf(classId: string): number
+	return EconomyConfig.ClassPrices[classId] or 0
+end
+
+function EconomyConfig.payout(outcome: string, score: number): number
+	if outcome == "Victory" or outcome == "Extracted" then
+		return 20 + math.floor(math.max(0, score) / 4)
+	end
+	return 8
+end
 
 return EconomyConfig
 ]]></string>
@@ -525,7 +544,7 @@ local RoundConfig = {
 	AllowContinueAfterExtract = true,
 	RequireAllReady = true,
 	FriendlyFire = false,
-	DataStoreEnabled = false,
+	DataStoreEnabled = true,
 }
 
 function RoundConfig.exitsForMode(): number
@@ -675,6 +694,10 @@ local REMOTES = {
 	"SetFlashlight",
 	"ChooseContinue",
 	"ReturnLobby",
+	"RoomLeave",
+	"RoomCapacity",
+	"RoomStart",
+	"BuyClass",
 	"Fx",
 	"Notify",
 }
@@ -817,19 +840,64 @@ return {}
       <Item class="ModuleScript" referent="24">
         <Properties>
           <string name="Name">DataStoreService</string>
-          <string name="Source"><![CDATA[-- Checkpoint saves are designed, not enabled. Today's demo is session-only.
+          <string name="Source"><![CDATA[-- Real DataStore access. Studio without API access fails closed; callers must not invent a save.
+local DataStoreServiceRoblox = game:GetService("DataStoreService")
+
 local DataStoreService = {}
 
-function DataStoreService.enabled(): boolean
-	return false
-end
+local STORE_NAME = "Subsidence999_Profiles_v1"
+local store: DataStore? = nil
+local lastError = ""
 
-function DataStoreService.load(_player: Player)
+local function getStore(): DataStore?
+	if store then
+		return store
+	end
+	local ok, result = pcall(function()
+		return DataStoreServiceRoblox:GetDataStore(STORE_NAME)
+	end)
+	if ok then
+		store = result
+		return store
+	end
+	lastError = tostring(result)
 	return nil
 end
 
-function DataStoreService.save(_player: Player, _payload: any): boolean
-	return false
+function DataStoreService.lastError(): string
+	return lastError
+end
+
+function DataStoreService.load(userId: number): (boolean, any)
+	local dataStore = getStore()
+	if not dataStore then
+		return false, nil
+	end
+	local ok, result = pcall(function()
+		return dataStore:GetAsync("u_" .. tostring(userId))
+	end)
+	if not ok then
+		lastError = tostring(result)
+		return false, nil
+	end
+	return true, result
+end
+
+function DataStoreService.save(userId: number, payload: any): boolean
+	local dataStore = getStore()
+	if not dataStore then
+		return false
+	end
+	local ok, err = pcall(function()
+		dataStore:UpdateAsync("u_" .. tostring(userId), function()
+			return payload
+		end)
+	end)
+	if not ok then
+		lastError = tostring(err)
+		return false
+	end
+	return true
 end
 
 return DataStoreService
@@ -880,7 +948,7 @@ function GameStateService.init()
 	state:SetAttribute("Timer", 0)
 	state:SetAttribute("Score", 0)
 	state:SetAttribute("LootValue", 0)
-	state:SetAttribute("Message", "在大厅选择职业，走进电梯，按 E 准备。")
+	state:SetAttribute("Message", "选择职业，走进光圈组队。房主开始后进入电梯。")
 	state:SetAttribute("ThreatAwake", false)
 	state:SetAttribute("ContinueVotes", 0)
 end
@@ -924,6 +992,213 @@ return GameStateService
       </Item>
       <Item class="ModuleScript" referent="26">
         <Properties>
+          <string name="Name">ProfileService</string>
+          <string name="Source"><![CDATA[-- Points and owned characters. A purchase or payout is real only after DataStore accepts the write.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local ClassConfig = require(ReplicatedStorage.Configs.ClassConfig)
+local EconomyConfig = require(ReplicatedStorage.Configs.EconomyConfig)
+local DataStoreService = require(script.Parent.DataStoreService)
+
+local ProfileService = {}
+
+type Profile = {
+	points: number,
+	owned: { [string]: boolean },
+	saved: boolean,
+	loaded: boolean,
+}
+
+local profiles: { [number]: Profile } = {}
+
+local function blank(): Profile
+	return {
+		points = 0,
+		owned = { Hauler = true },
+		saved = false,
+		loaded = false,
+	}
+end
+
+local function sanitize(raw: any): Profile
+	local profile = blank()
+	if typeof(raw) ~= "table" then
+		return profile
+	end
+	if typeof(raw.points) == "number" then
+		profile.points = math.max(0, math.floor(raw.points))
+	end
+	if typeof(raw.owned) == "table" then
+		for _, id in ipairs(ClassConfig.Order) do
+			if raw.owned[id] == true then
+				profile.owned[id] = true
+			end
+		end
+	end
+	profile.owned.Hauler = true
+	return profile
+end
+
+local function payloadOf(profile: Profile)
+	local owned = {}
+	for _, id in ipairs(ClassConfig.Order) do
+		if profile.owned[id] then
+			owned[id] = true
+		end
+	end
+	return {
+		points = profile.points,
+		owned = owned,
+	}
+end
+
+local function publish(player: Player, profile: Profile)
+	player:SetAttribute("Points", profile.points)
+	player:SetAttribute("ProfileSaved", profile.saved)
+	local owned = {}
+	for _, id in ipairs(ClassConfig.Order) do
+		if profile.owned[id] then
+			table.insert(owned, id)
+		end
+	end
+	player:SetAttribute("OwnedClasses", table.concat(owned, ","))
+	local selected = tostring(player:GetAttribute("ClassId") or ClassConfig.Default)
+	if not profile.owned[selected] then
+		player:SetAttribute("ClassId", ClassConfig.Default)
+	end
+end
+
+function ProfileService.get(player: Player): Profile
+	local profile = profiles[player.UserId]
+	if not profile then
+		profile = blank()
+		profiles[player.UserId] = profile
+	end
+	return profile
+end
+
+function ProfileService.owns(player: Player, classId: string): boolean
+	local profile = ProfileService.get(player)
+	return profile.owned[classId] == true
+end
+
+function ProfileService.load(player: Player)
+	local profile = blank()
+	profiles[player.UserId] = profile
+	local ok, raw = DataStoreService.load(player.UserId)
+	if not ok then
+		profile.loaded = true
+		profile.saved = false
+		publish(player, profile)
+		player:SetAttribute("ProfileNote", "存档不可用。积分和购买已关闭，免费职业仍可使用。")
+		return
+	end
+	if raw == nil then
+		profile.points = EconomyConfig.StartingPoints
+		profile.owned.Hauler = true
+		profile.loaded = true
+		local saved = DataStoreService.save(player.UserId, payloadOf(profile))
+		profile.saved = saved
+		if not saved then
+			profile.points = 0
+			player:SetAttribute("ProfileNote", "新存档未能写入。购买已关闭。")
+		else
+			player:SetAttribute("ProfileNote", "")
+		end
+		publish(player, profile)
+		return
+	end
+	local loaded = sanitize(raw)
+	loaded.loaded = true
+	loaded.saved = true
+	profiles[player.UserId] = loaded
+	player:SetAttribute("ProfileNote", "")
+	publish(player, loaded)
+end
+
+function ProfileService.purchase(player: Player, classId: string): (boolean, string)
+	local info = ClassConfig.Classes[classId]
+	if not info then
+		return false, "没有这个职业。"
+	end
+	local profile = ProfileService.get(player)
+	if not profile.loaded then
+		return false, "存档还在读取。"
+	end
+	if not profile.saved then
+		return false, "存档不可用，购买没有完成。"
+	end
+	if profile.owned[classId] then
+		return false, "已经拥有这个职业。"
+	end
+	local price = EconomyConfig.priceOf(classId)
+	if price <= 0 then
+		return false, "这个职业不出售。"
+	end
+	if profile.points < price then
+		return false, "积分不足。"
+	end
+
+	local nextProfile = sanitize(payloadOf(profile))
+	nextProfile.points -= price
+	nextProfile.owned[classId] = true
+	nextProfile.loaded = true
+	local saved = DataStoreService.save(player.UserId, payloadOf(nextProfile))
+	if not saved then
+		return false, "存档写入失败，购买没有完成，积分未扣除。"
+	end
+	nextProfile.saved = true
+	profiles[player.UserId] = nextProfile
+	publish(player, nextProfile)
+	return true, "已购买 " .. info.nameZh
+end
+
+function ProfileService.award(player: Player, amount: number): boolean
+	if amount <= 0 then
+		return true
+	end
+	local profile = ProfileService.get(player)
+	if not profile.saved then
+		player:SetAttribute("ProfileNote", "本局积分未能写入存档。")
+		return false
+	end
+	local nextProfile = sanitize(payloadOf(profile))
+	nextProfile.points += math.floor(amount)
+	nextProfile.loaded = true
+	local saved = DataStoreService.save(player.UserId, payloadOf(nextProfile))
+	if not saved then
+		player:SetAttribute("ProfileNote", "本局积分未能写入存档。")
+		return false
+	end
+	nextProfile.saved = true
+	profiles[player.UserId] = nextProfile
+	publish(player, nextProfile)
+	return true
+end
+
+function ProfileService.forget(player: Player)
+	profiles[player.UserId] = nil
+end
+
+function ProfileService.bind()
+	Players.PlayerAdded:Connect(function(player)
+		ProfileService.load(player)
+	end)
+	for _, player in ipairs(Players:GetPlayers()) do
+		task.spawn(ProfileService.load, player)
+	end
+	Players.PlayerRemoving:Connect(function(player)
+		ProfileService.forget(player)
+	end)
+end
+
+return ProfileService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="27">
+        <Properties>
           <string name="Name">RoundDirector</string>
           <string name="Source"><![CDATA[local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -943,6 +1218,9 @@ local RaidSystem = require(script.Parent.Parent.Systems.RaidSystem)
 local ThreatSystem = require(script.Parent.Parent.Systems.ThreatSystem)
 local PlayerService = require(script.Parent.Parent.Systems.PlayerService)
 local KarmaSystem = require(script.Parent.Parent.Systems.KarmaSystem)
+local MatchService = require(script.Parent.Parent.Systems.MatchService)
+local ProfileService = require(script.Parent.ProfileService)
+local EconomyConfig = require(ReplicatedStorage.Configs.EconomyConfig)
 
 local RoundDirector = {}
 
@@ -954,29 +1232,16 @@ local function notify(text: string)
 	Net.event("Notify"):FireAllClients(text)
 end
 
-local function allReady(): boolean
-	local players = Players:GetPlayers()
-	if #players < Constants.MinPlayersToStart then
-		return false
+local function crew(): { Player }
+	local members = MatchService.members()
+	if #members > 0 then
+		return members
 	end
-	if not RoundConfig.RequireAllReady then
-		for _, player in ipairs(players) do
-			if player:GetAttribute("Ready") == true then
-				return true
-			end
-		end
-		return false
-	end
-	for _, player in ipairs(players) do
-		if player:GetAttribute("Ready") ~= true then
-			return false
-		end
-	end
-	return true
+	return Players:GetPlayers()
 end
 
 local function anyoneAlive(): boolean
-	for _, player in ipairs(Players:GetPlayers()) do
+	for _, player in ipairs(crew()) do
 		if player:GetAttribute("Eliminated") ~= true then
 			local humanoid = Security.humanoid(player)
 			if humanoid and (humanoid.Health > 0 or player:GetAttribute("Downed") == true) then
@@ -1006,7 +1271,7 @@ local function finish(outcome: string, message: string)
 	local cable = tonumber(GameState.getAttr("Cable")) or 0
 	local loot = ElevatorSystem.lootValue()
 	local survivors = 0
-	for _, player in ipairs(Players:GetPlayers()) do
+	for _, player in ipairs(crew()) do
 		if player:GetAttribute("Eliminated") ~= true then
 			survivors += 1
 		end
@@ -1017,7 +1282,25 @@ local function finish(outcome: string, message: string)
 	end
 	GameState.set("Score", score)
 	GameState.set("LootValue", loot)
-	GameState.setPhase("Results", message)
+	local payout = EconomyConfig.payout(outcome, score)
+	local savedAny = false
+	local failedAny = false
+	for _, player in ipairs(crew()) do
+		if ProfileService.award(player, payout) then
+			savedAny = true
+		else
+			failedAny = true
+		end
+	end
+	local note = message
+	if failedAny and not savedAny then
+		note ..= " 积分没有写入存档。"
+	elseif failedAny then
+		note ..= " 有人的积分没有写入存档。"
+	elseif savedAny then
+		note ..= string.format(" 每人获得 %d 积分。", payout)
+	end
+	GameState.setPhase("Results", note)
 	busy = false
 end
 
@@ -1047,7 +1330,7 @@ local function runFloor()
 		local result = RaidSystem.tick()
 		if result == "Timeout" then
 			-- Anyone still outside is lost.
-			for _, player in ipairs(Players:GetPlayers()) do
+			for _, player in ipairs(crew()) do
 				local root = Security.root(player)
 				if root and not ElevatorSystem.isInside(root.Position) then
 					player:SetAttribute("Eliminated", true)
@@ -1055,7 +1338,7 @@ local function runFloor()
 					KarmaSystem.add(player, "Humanity", -10)
 				end
 			end
-			if ElevatorSystem.allLivingInside(Players:GetPlayers()) and anyoneAlive() then
+			if ElevatorSystem.allLivingInside(crew()) and anyoneAlive() then
 				break
 			end
 			finish("Failed", "倒计时归零，舱门切断。有人没能回来。")
@@ -1072,7 +1355,13 @@ local function runFloor()
 		-- Extract when every living player is inside and someone pulls, handled by lever.
 		if GameState.getAttr("ExtractRequested") == true then
 			GameState.set("ExtractRequested", false)
-			if ElevatorSystem.allLivingInside(PlayerService.living()) then
+			local livingCrew = {}
+			for _, player in ipairs(crew()) do
+				if player:GetAttribute("Eliminated") ~= true then
+					table.insert(livingCrew, player)
+				end
+			end
+			if ElevatorSystem.allLivingInside(livingCrew) then
 				break
 			else
 				notify("还有人在楼层里。全员回到电梯才能拉闸。")
@@ -1099,7 +1388,7 @@ local function runFloor()
 	GameState.setPhase("Interfloor", "层间整备。选择继续下潜，或结束本次航段。")
 	table.clear(continueVotes)
 	local classPatch = 0
-	for _, player in ipairs(Players:GetPlayers()) do
+	for _, player in ipairs(crew()) do
 		local info = ClassConfig.get(tostring(player:GetAttribute("ClassId") or "Hauler"))
 		classPatch = math.max(classPatch, info.cablePatch or 0)
 	end
@@ -1111,7 +1400,7 @@ local function runFloor()
 		GameState.set("Timer", math.max(0, math.ceil(deadline - os.clock())))
 		local votes = 0
 		local needed = 0
-		for _, player in ipairs(Players:GetPlayers()) do
+		for _, player in ipairs(crew()) do
 			if player:GetAttribute("Eliminated") ~= true then
 				needed += 1
 				if continueVotes[player.UserId] then
@@ -1133,14 +1422,15 @@ local function runFloor()
 	runFloor()
 end
 
-function RoundDirector.tryStart()
+function RoundDirector.startMatch(players: { Player })
 	if busy or GameState.phase() ~= "Lobby" then
 		return
 	end
-	if not allReady() then
+	if #players < 1 then
 		return
 	end
 	busy = true
+	MatchService.beginMatch(players)
 	GameState.set("Floor", 0)
 	GameState.set("ExitsLeft", RoundConfig.exitsForMode())
 	GameState.set("Power", Constants.StartPower)
@@ -1155,20 +1445,7 @@ function RoundDirector.onReady(player: Player)
 	if GameState.phase() ~= "Lobby" then
 		return
 	end
-	local root = Security.root(player)
-	if not root then
-		return
-	end
-	-- Ready from console or from inside the cabin.
-	local nearConsole = Security.near(player, Vector3.new(0, 1.6, -20), 10)
-	local inside = ElevatorSystem.isInside(root.Position)
-	if not nearConsole and not inside then
-		notify("走进电梯或到准备台再按 E。")
-		return
-	end
-	player:SetAttribute("Ready", player:GetAttribute("Ready") ~= true)
-	notify(player.DisplayName .. (if player:GetAttribute("Ready") then " 已准备。" else " 取消准备。"))
-	RoundDirector.tryStart()
+	notify("走进大厅光圈创建或加入房间，由房主开始下潜。")
 end
 
 function RoundDirector.onInteract(player: Player)
@@ -1188,6 +1465,10 @@ function RoundDirector.onInteract(player: Player)
 			for _, pad in ipairs(lobby:GetChildren()) do
 				if pad:IsA("BasePart") and pad:GetAttribute("ClassId") and Security.near(player, pad.Position, 6) then
 					local id = tostring(pad:GetAttribute("ClassId"))
+					if not ProfileService.owns(player, id) then
+						notify(ClassConfig.get(id).nameZh .. " 需要 " .. tostring(EconomyConfig.priceOf(id)) .. " 积分。打开职业商店购买。")
+						return
+					end
 					player:SetAttribute("ClassId", id)
 					notify(player.DisplayName .. " 选择了 " .. ClassConfig.get(id).nameZh)
 					return
@@ -1245,7 +1526,7 @@ function RoundDirector.onInteract(player: Player)
 end
 
 function RoundDirector.onContinue(player: Player, keepGoing: boolean)
-	if GameState.phase() ~= "Interfloor" then
+	if GameState.phase() ~= "Interfloor" or not MatchService.isMember(player) then
 		return
 	end
 	if keepGoing then
@@ -1270,6 +1551,7 @@ function RoundDirector.onReturnLobby()
 	end
 	PlayerService.resetRoundFlags()
 	GameState.init()
+	MatchService.finishMatch()
 	task.defer(teleportToLobby)
 	busy = false
 end
@@ -1280,8 +1562,28 @@ function RoundDirector.bind()
 	end)
 	Net.event("SelectClass").OnServerEvent:Connect(function(player, classId)
 		if typeof(classId) == "string" and ClassConfig.Classes[classId] and GameState.phase() == "Lobby" then
+			if ProfileService.owns(player, classId) then
+				player:SetAttribute("ClassId", classId)
+			else
+				notify("还没有这个职业。")
+			end
+		end
+	end)
+	Net.event("BuyClass").OnServerEvent:Connect(function(player, classId)
+		if typeof(classId) ~= "string" or not Security.rateLimit(player, "buy", 0.6) then
+			return
+		end
+		if GameState.phase() ~= "Lobby" then
+			return
+		end
+		local ok, message = ProfileService.purchase(player, classId)
+		notify(message)
+		if ok then
 			player:SetAttribute("ClassId", classId)
 		end
+	end)
+	MatchService.bind(function(players)
+		RoundDirector.startMatch(players)
 	end)
 	Net.event("Interact").OnServerEvent:Connect(function(player)
 		RoundDirector.onInteract(player)
@@ -1317,7 +1619,7 @@ return RoundDirector
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="27">
+      <Item class="ModuleScript" referent="28">
         <Properties>
           <string name="Name">Security</string>
           <string name="Source"><![CDATA[local Security = {}
@@ -1383,7 +1685,7 @@ return Security
         </Properties>
       </Item>
     </Item>
-    <Item class="Script" referent="28">
+    <Item class="Script" referent="29">
       <Properties>
         <string name="Name">Main</string>
         <token name="RunContext">0</token>
@@ -1400,9 +1702,12 @@ local ElevatorSystem = require(script.Parent.Systems.ElevatorSystem)
 local PlayerService = require(script.Parent.Systems.PlayerService)
 local KarmaSystem = require(script.Parent.Systems.KarmaSystem)
 local LootSystem = require(script.Parent.Systems.LootSystem)
+local ProfileService = require(script.Parent.Core.ProfileService)
+local MatchService = require(script.Parent.Systems.MatchService)
 
 Net.serverInit()
 GameState.init()
+ProfileService.bind()
 local built, buildErr = pcall(function()
 	WorldService.buildLobby()
 end)
@@ -1428,9 +1733,11 @@ local function hook(player: Player)
 	KarmaSystem.ensure(player)
 	player.CharacterAdded:Connect(function(character)
 		PlayerService.onCharacter(player, character)
+		MatchService.applyCharacter(player)
 	end)
 	if player.Character then
 		PlayerService.onCharacter(player, player.Character)
+		MatchService.applyCharacter(player)
 	end
 end
 
@@ -1461,11 +1768,11 @@ print("[SUBSIDENCE 999] server ready")
 ]]></string>
       </Properties>
     </Item>
-    <Item class="Folder" referent="29">
+    <Item class="Folder" referent="30">
       <Properties>
         <string name="Name">Systems</string>
       </Properties>
-      <Item class="ModuleScript" referent="30">
+      <Item class="ModuleScript" referent="31">
         <Properties>
           <string name="Name">ElevatorSystem</string>
           <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -1568,6 +1875,8 @@ function ElevatorSystem.build(parent: Instance)
 	-- slit as sibling so door tween stays simple
 	local slitL = WorldKit.part(rig, "DoorSlitL", Vector3.new(1.3, 2.1, 0.08), CFrame.new(-1.7, 6.4, -0.74), Color3.fromRGB(20, 28, 30), Enum.Material.Glass, { Transparency = 0.4, CanCollide = false })
 	local slitR = WorldKit.part(rig, "DoorSlitR", Vector3.new(1.3, 2.1, 0.08), CFrame.new(1.7, 6.4, -0.74), Color3.fromRGB(20, 28, 30), Enum.Material.Glass, { Transparency = 0.4, CanCollide = false })
+	slitL.CanCollide = false
+	slitR.CanCollide = false
 	slitL:SetAttribute("DoorFollow", "L")
 	slitR:SetAttribute("DoorFollow", "R")
 
@@ -1579,7 +1888,7 @@ function ElevatorSystem.build(parent: Instance)
 
 	lever = WorldKit.part(cabin, "Lever", Vector3.new(0.4, 1.6, 0.4), CFrame.new(5.6, 3.6, -13.6), Color3.fromRGB(180, 48, 36), Enum.Material.Metal)
 	WorldKit.part(cabin, "Panel", Vector3.new(1.6, 2.4, 0.2), CFrame.new(5.6, 5.4, -14.9), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
-	WorldKit.billboard(lever, "E  拉闸", Color3.fromRGB(255, 210, 120), Vector2.new(120, 28))
+	WorldKit.billboard(lever, "交互  拉闸", Color3.fromRGB(255, 210, 120), Vector2.new(120, 28))
 
 	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(236, 240, 220), Enum.Material.Neon)
 	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 3.2, 24)
@@ -1813,7 +2122,7 @@ return ElevatorSystem
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="31">
+      <Item class="ModuleScript" referent="32">
         <Properties>
           <string name="Name">FloorGenSystem</string>
           <string name="Source"><![CDATA[-- Authored abandoned-office floor. Parts, not a gray box.
@@ -1848,8 +2157,10 @@ local function ceilingLamp(parent: Instance, x: number, z: number, dead: boolean
 	return fixture
 end
 
+local FLOOR_TOP = 0.6
+
 local function desk(parent: Instance, x: number, z: number, yaw: number)
-	local cf = CFrame.new(x, 1.35, z) * CFrame.Angles(0, yaw, 0)
+	local cf = CFrame.new(x, 1.35 + FLOOR_TOP - 0.2, z) * CFrame.Angles(0, yaw, 0)
 	WorldKit.part(parent, "Desk", Vector3.new(4.2, 0.18, 2.1), cf, WOOD, Enum.Material.Wood)
 	WorldKit.part(parent, "DeskLeg", Vector3.new(0.18, 2.4, 1.8), cf * CFrame.new(-1.8, -1.2, 0), METAL, Enum.Material.Metal)
 	WorldKit.part(parent, "DeskLeg", Vector3.new(0.18, 2.4, 1.8), cf * CFrame.new(1.8, -1.2, 0), METAL, Enum.Material.Metal)
@@ -1862,24 +2173,24 @@ local function desk(parent: Instance, x: number, z: number, yaw: number)
 end
 
 local function cabinet(parent: Instance, x: number, z: number)
-	WorldKit.part(parent, "Cabinet", Vector3.new(2.2, 4.4, 1.3), CFrame.new(x, 2.3, z), RUST, Enum.Material.CorrodedMetal)
-	WorldKit.part(parent, "CabinetLip", Vector3.new(2.3, 0.12, 1.4), CFrame.new(x, 4.55, z), METAL, Enum.Material.Metal)
+	WorldKit.part(parent, "Cabinet", Vector3.new(2.2, 4.4, 1.3), CFrame.new(x, 2.7, z), RUST, Enum.Material.CorrodedMetal)
+	WorldKit.part(parent, "CabinetLip", Vector3.new(2.3, 0.12, 1.4), CFrame.new(x, 4.95, z), METAL, Enum.Material.Metal)
 end
 
 local function cubicle(parent: Instance, x: number, z: number)
-	WorldKit.part(parent, "CubicleA", Vector3.new(5.2, 3.4, 0.16), CFrame.new(x, 1.8, z - 2.2), Color3.fromRGB(92, 96, 90), Enum.Material.Fabric)
-	WorldKit.part(parent, "CubicleB", Vector3.new(0.16, 3.4, 4.4), CFrame.new(x - 2.5, 1.8, z), Color3.fromRGB(88, 92, 86), Enum.Material.Fabric)
+	WorldKit.part(parent, "CubicleA", Vector3.new(5.2, 3.4, 0.16), CFrame.new(x, 2.2, z - 2.2), Color3.fromRGB(92, 96, 90), Enum.Material.Fabric)
+	WorldKit.part(parent, "CubicleB", Vector3.new(0.16, 3.4, 4.4), CFrame.new(x - 2.5, 2.2, z), Color3.fromRGB(88, 92, 86), Enum.Material.Fabric)
 	desk(parent, x, z, 0)
 end
 
 local function debris(parent: Instance, x: number, z: number)
-	WorldKit.part(parent, "Rubble", Vector3.new(2.4, 0.7, 1.8), CFrame.new(x, 0.45, z) * CFrame.Angles(0, 0.4, 0.1), Color3.fromRGB(110, 104, 96), Enum.Material.Slate)
-	WorldKit.wedge(parent, "Chunk", Vector3.new(1.4, 0.8, 1.2), CFrame.new(x + 1.1, 0.5, z - 0.6) * CFrame.Angles(0, 1.1, 0), Color3.fromRGB(96, 90, 84), Enum.Material.Concrete)
-	WorldKit.part(parent, "Rebar", Vector3.new(0.12, 0.12, 2.6), CFrame.new(x - 0.4, 0.7, z) * CFrame.Angles(0.3, 0.8, 0), Color3.fromRGB(70, 48, 36), Enum.Material.CorrodedMetal)
+	WorldKit.part(parent, "Rubble", Vector3.new(2.4, 0.7, 1.8), CFrame.new(x, 0.85, z) * CFrame.Angles(0, 0.4, 0.1), Color3.fromRGB(110, 104, 96), Enum.Material.Slate)
+	WorldKit.wedge(parent, "Chunk", Vector3.new(1.4, 0.8, 1.2), CFrame.new(x + 1.1, 0.9, z - 0.6) * CFrame.Angles(0, 1.1, 0), Color3.fromRGB(96, 90, 84), Enum.Material.Concrete)
+	WorldKit.part(parent, "Rebar", Vector3.new(0.12, 0.12, 2.6), CFrame.new(x - 0.4, 1.1, z) * CFrame.Angles(0.3, 0.8, 0), Color3.fromRGB(70, 48, 36), Enum.Material.CorrodedMetal)
 end
 
 local function glassShard(parent: Instance, x: number, z: number)
-	local shard = WorldKit.part(parent, "Glass", Vector3.new(1.6, 0.08, 1.1), CFrame.new(x, 0.12, z) * CFrame.Angles(0, math.random(), 0), Color3.fromRGB(170, 190, 190), Enum.Material.Glass, {
+	local shard = WorldKit.part(parent, "Glass", Vector3.new(1.6, 0.08, 1.1), CFrame.new(x, 0.66, z) * CFrame.Angles(0, math.random(), 0), Color3.fromRGB(170, 190, 190), Enum.Material.Glass, {
 		Transparency = 0.35,
 		CanCollide = false,
 	})
@@ -1909,16 +2220,18 @@ function FloorGenSystem.build(floorIndex: number): Model
 	current = floor
 
 	-- Footprint: X -32..40, Z 2..98
-	WorldKit.part(floor, "Carpet", Vector3.new(74, 0.4, 98), CFrame.new(4, 0.0, 50), CARPET, Enum.Material.Fabric)
+	-- Top sits at Y 0.6, matching the elevator floor so the doorway is walkable.
+	WorldKit.part(floor, "Carpet", Vector3.new(74, 0.4, 98), CFrame.new(4, 0.4, 50), CARPET, Enum.Material.Fabric)
+	WorldKit.part(floor, "Threshold", Vector3.new(12, 0.4, 4.2), CFrame.new(0, 0.4, 0.4), Color3.fromRGB(88, 90, 92), Enum.Material.DiamondPlate)
 	WorldKit.part(floor, "Ceil", Vector3.new(74, 0.4, 98), CFrame.new(4, 13.0, 50), CEILING, Enum.Material.Concrete)
 
 	-- Outer shell
 	wall(floor, "West", Vector3.new(1, 13, 98), CFrame.new(-33, 6.5, 50), true)
 	wall(floor, "East", Vector3.new(1, 13, 98), CFrame.new(41, 6.5, 50))
 	wall(floor, "North", Vector3.new(74, 13, 1), CFrame.new(4, 6.5, 99), true)
-	-- South wall with elevator gap
-	wall(floor, "SouthL", Vector3.new(26, 13, 1), CFrame.new(-20, 6.5, 1.6))
-	wall(floor, "SouthR", Vector3.new(32, 13, 1), CFrame.new(24.5, 6.5, 1.6), true)
+	-- South wall with a wide elevator gap so the open doors are a walkable exit.
+	wall(floor, "SouthL", Vector3.new(24, 13, 1), CFrame.new(-21, 6.5, 1.6))
+	wall(floor, "SouthR", Vector3.new(30, 13, 1), CFrame.new(26, 6.5, 1.6), true)
 
 	-- Vestibule
 	wall(floor, "VestL", Vector3.new(1, 13, 14), CFrame.new(-10, 6.5, 9))
@@ -1949,9 +2262,9 @@ function FloorGenSystem.build(floorIndex: number): Model
 	-- Break room west, Z 18-40
 	wall(floor, "BreakN", Vector3.new(26, 13, 1), CFrame.new(-19, 6.5, 40.5))
 	wall(floor, "BreakS", Vector3.new(26, 13, 1), CFrame.new(-19, 6.5, 17.5), true)
-	WorldKit.part(floor, "Counter", Vector3.new(8, 2.2, 1.6), CFrame.new(-24, 1.2, 28), Color3.fromRGB(78, 80, 76), Enum.Material.Marble)
-	WorldKit.part(floor, "Fridge", Vector3.new(2.2, 5.2, 2.2), CFrame.new(-29, 2.7, 22), Color3.fromRGB(150, 154, 150), Enum.Material.Metal)
-	WorldKit.part(floor, "Table", Vector3.new(4, 0.2, 4), CFrame.new(-16, 1.6, 30), WOOD, Enum.Material.Wood)
+	WorldKit.part(floor, "Counter", Vector3.new(8, 2.2, 1.6), CFrame.new(-24, 1.6, 28), Color3.fromRGB(78, 80, 76), Enum.Material.Marble)
+	WorldKit.part(floor, "Fridge", Vector3.new(2.2, 5.2, 2.2), CFrame.new(-29, 3.1, 22), Color3.fromRGB(150, 154, 150), Enum.Material.Metal)
+	WorldKit.part(floor, "Table", Vector3.new(4, 0.2, 4), CFrame.new(-16, 2.0, 30), WOOD, Enum.Material.Wood)
 	cabinet(floor, -28, 36)
 	ceilingLamp(floor, -18, 28, false)
 	glassShard(floor, -14, 24)
@@ -1962,7 +2275,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	cabinet(floor, -28, 50)
 	cabinet(floor, -28, 56)
 	cabinet(floor, -28, 62)
-	WorldKit.part(floor, "Shelf", Vector3.new(8, 5, 1.2), CFrame.new(-18, 2.6, 68), METAL, Enum.Material.Metal)
+	WorldKit.part(floor, "Shelf", Vector3.new(8, 5, 1.2), CFrame.new(-18, 3.0, 68), METAL, Enum.Material.Metal)
 	ceilingLamp(floor, -18, 56, false)
 	debris(floor, -12, 60)
 
@@ -1985,7 +2298,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	wall(floor, "MgrE", Vector3.new(1, 13, 21), CFrame.new(28, 6.5, 60))
 	desk(floor, 16, 62, math.pi)
 	cabinet(floor, 24, 66)
-	WorldKit.part(floor, "Sofa", Vector3.new(5, 1.4, 2), CFrame.new(12, 0.9, 54), Color3.fromRGB(62, 48, 44), Enum.Material.Fabric)
+	WorldKit.part(floor, "Sofa", Vector3.new(5, 1.4, 2), CFrame.new(12, 1.3, 54), Color3.fromRGB(62, 48, 44), Enum.Material.Fabric)
 	ceilingLamp(floor, 16, 60, false)
 
 	-- Server room north
@@ -1995,13 +2308,13 @@ function FloorGenSystem.build(floorIndex: number): Model
 	wall(floor, "SrvSL", Vector3.new(10, 13, 1), CFrame.new(-8, 6.5, 74), true)
 	wall(floor, "SrvSR", Vector3.new(12, 13, 1), CFrame.new(10, 6.5, 74))
 	for i = 0, 3 do
-		local rack = WorldKit.part(floor, "Rack", Vector3.new(2, 7, 3.2), CFrame.new(-8 + i * 4.2, 3.6, 88), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
-		local led = WorldKit.part(floor, "Led", Vector3.new(0.2, 0.2, 0.2), CFrame.new(-8 + i * 4.2, 6.4, 86.3), Color3.fromRGB(40, 200, 90), Enum.Material.Neon, { CanCollide = false })
+		local rack = WorldKit.part(floor, "Rack", Vector3.new(2, 7, 3.2), CFrame.new(-8 + i * 4.2, 4.0, 88), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
+		local led = WorldKit.part(floor, "Led", Vector3.new(0.2, 0.2, 0.2), CFrame.new(-8 + i * 4.2, 6.8, 86.3), Color3.fromRGB(40, 200, 90), Enum.Material.Neon, { CanCollide = false })
 		WorldKit.pointLight(led, Color3.fromRGB(40, 180, 90), 0.4, 6)
 		rack:SetAttribute("Rack", true)
 	end
 	ceilingLamp(floor, 0, 86, false)
-	local threatNest = WorldKit.part(floor, "ThreatNest", Vector3.new(2, 0.2, 2), CFrame.new(8, 0.3, 92), Color3.fromRGB(20, 8, 8), Enum.Material.SmoothPlastic, { Transparency = 1, CanCollide = false })
+	local threatNest = WorldKit.part(floor, "ThreatNest", Vector3.new(2, 0.2, 2), CFrame.new(8, 0.7, 92), Color3.fromRGB(20, 8, 8), Enum.Material.SmoothPlastic, { Transparency = 1, CanCollide = false })
 	threatNest:SetAttribute("ThreatNest", true)
 
 	-- Collapsed annex
@@ -2018,7 +2331,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 
 	-- Ceiling holes / hanging tiles
 	WorldKit.part(floor, "HangTile", Vector3.new(3.2, 0.12, 2.4), CFrame.new(0, 11.2, 40) * CFrame.Angles(0.4, 0.2, 0.1), CEILING, Enum.Material.Concrete)
-	WorldKit.wedge(floor, "FallenTile", Vector3.new(2.4, 0.15, 2.2), CFrame.new(2, 0.3, 42), CEILING, Enum.Material.Concrete)
+	WorldKit.wedge(floor, "FallenTile", Vector3.new(2.4, 0.15, 2.2), CFrame.new(2, 0.7, 42), CEILING, Enum.Material.Concrete)
 
 	-- Loot markers
 	local markers = {
@@ -2047,7 +2360,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	folder.Name = "LootMarkers"
 	folder.Parent = floor
 	for i, marker in ipairs(markers) do
-		local m = WorldKit.part(folder, "M" .. i, Vector3.new(0.4, 0.4, 0.4), CFrame.new(marker.x, 1.2, marker.z), Color3.new(1, 1, 1), Enum.Material.SmoothPlastic, {
+		local m = WorldKit.part(folder, "M" .. i, Vector3.new(0.4, 0.4, 0.4), CFrame.new(marker.x, 1.5, marker.z), Color3.new(1, 1, 1), Enum.Material.SmoothPlastic, {
 			Transparency = 1,
 			CanCollide = false,
 		})
@@ -2065,23 +2378,28 @@ function FloorGenSystem.build(floorIndex: number): Model
 	-- Wear, trim, and ceiling services so the floor reads as a finished interior.
 	for _, z in ipairs({ 12, 28, 44, 60, 76, 90 }) do
 		WorldKit.part(floor, "CableTray", Vector3.new(1.2, 0.18, 14), CFrame.new(0, 12.2, z), Color3.fromRGB(62, 64, 66), Enum.Material.Metal)
-		WorldKit.part(floor, "BaseL", Vector3.new(0.18, 0.45, 12), CFrame.new(-4.9, 0.4, z), Color3.fromRGB(48, 44, 40), Enum.Material.Wood)
-		WorldKit.part(floor, "BaseR", Vector3.new(0.18, 0.45, 12), CFrame.new(4.9, 0.4, z), Color3.fromRGB(48, 44, 40), Enum.Material.Wood)
+		WorldKit.part(floor, "BaseL", Vector3.new(0.18, 0.45, 12), CFrame.new(-4.9, 0.82, z), Color3.fromRGB(48, 44, 40), Enum.Material.Wood)
+		WorldKit.part(floor, "BaseR", Vector3.new(0.18, 0.45, 12), CFrame.new(4.9, 0.82, z), Color3.fromRGB(48, 44, 40), Enum.Material.Wood)
 	end
 	for i = 1, 8 do
-		local stain = WorldKit.part(floor, "Stain", Vector3.new(2.4, 0.05, 1.6), CFrame.new(-8 + i * 3, 0.24, 18 + i * 7), Color3.fromRGB(42, 40, 36), Enum.Material.Mud, { CanCollide = false })
+		local stain = WorldKit.part(floor, "Stain", Vector3.new(2.4, 0.05, 1.6), CFrame.new(-8 + i * 3, 0.64, 18 + i * 7), Color3.fromRGB(42, 40, 36), Enum.Material.Mud, { CanCollide = false })
 		stain.Transparency = 0.35
 	end
 	WorldKit.part(floor, "Pipe", Vector3.new(0.28, 0.28, 40), CFrame.new(-4.6, 11.6, 40), Color3.fromRGB(88, 62, 42), Enum.Material.CorrodedMetal)
 	WorldKit.part(floor, "Pipe", Vector3.new(0.22, 0.22, 36), CFrame.new(4.6, 11.4, 42), Color3.fromRGB(70, 74, 76), Enum.Material.Metal)
 	for _, x in ipairs({ -22, -14, 18, 26 }) do
-		WorldKit.part(floor, "Paper", Vector3.new(1.1, 0.04, 0.8), CFrame.new(x, 0.26, 32) * CFrame.Angles(0, x, 0), Color3.fromRGB(196, 190, 170), Enum.Material.Cardboard, { CanCollide = false })
+		WorldKit.part(floor, "Paper", Vector3.new(1.1, 0.04, 0.8), CFrame.new(x, 0.66, 32) * CFrame.Angles(0, x, 0), Color3.fromRGB(196, 190, 170), Enum.Material.Cardboard, { CanCollide = false })
 	end
-	local crateA = WorldKit.part(floor, "CrateDress", Vector3.new(2.2, 1.8, 1.8), CFrame.new(-26, 1.1, 48), Color3.fromRGB(112, 86, 52), Enum.Material.Wood)
+	local crateA = WorldKit.part(floor, "CrateDress", Vector3.new(2.2, 1.8, 1.8), CFrame.new(-26, 1.5, 48), Color3.fromRGB(112, 86, 52), Enum.Material.Wood)
 	WorldKit.part(floor, "CrateBand", Vector3.new(2.3, 0.12, 1.9), crateA.CFrame * CFrame.new(0, 0.4, 0), Color3.fromRGB(70, 74, 78), Enum.Material.Metal)
-	WorldKit.part(floor, "CrateDress", Vector3.new(2.0, 1.6, 1.6), CFrame.new(36, 1.0, 78), Color3.fromRGB(104, 80, 48), Enum.Material.Wood)
+	WorldKit.part(floor, "CrateDress", Vector3.new(2.0, 1.6, 1.6), CFrame.new(36, 1.4, 78), Color3.fromRGB(104, 80, 48), Enum.Material.Wood)
 
-	-- Existing crates and debris are already built from parts above.
+	local dressed, dressErr = pcall(function()
+		require(script.Parent.SetDress).floor(floor)
+	end)
+	if not dressed then
+		warn("[SUBSIDENCE 999] floor dress failed: ", dressErr)
+	end
 
 	floor:SetAttribute("FloorIndex", floorIndex)
 	return floor
@@ -2123,7 +2441,7 @@ return FloorGenSystem
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="32">
+      <Item class="ModuleScript" referent="33">
         <Properties>
           <string name="Name">KarmaSystem</string>
           <string name="Source"><![CDATA[-- Hidden karma. Recorded now, endings resolve in later slices.
@@ -2173,7 +2491,7 @@ return KarmaSystem
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="33">
+      <Item class="ModuleScript" referent="34">
         <Properties>
           <string name="Name">LootSystem</string>
           <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -2197,6 +2515,8 @@ end
 local function sizeOf(item): Vector3
 	return Vector3.new(item.size[1], item.size[2], item.size[3])
 end
+
+local dressLoot: (Model, BasePart, string) -> ()
 
 function LootSystem.clear()
 	for _, model in ipairs(live) do
@@ -2249,7 +2569,9 @@ function LootSystem.spawn(itemId: string, position: Vector3): Model?
 	model:SetAttribute("Stowed", false)
 	model:SetAttribute("CarriedBy", 0)
 
-	local body = WorldKit.part(model, "Body", sizeOf(item), CFrame.new(position), colorOf(item), Enum.Material.Metal)
+	local size = sizeOf(item)
+	local floorY = 0.6 + size.Y * 0.5 + 0.02
+	local body = WorldKit.part(model, "Body", size, CFrame.new(position.X, floorY, position.Z), colorOf(item), Enum.Material.Metal)
 	body.Anchored = true
 	if item.id == "blade" or item.id == "drive" or item.id == "water" or item.id == "toolbox" or item.id == "battery" or item.id == "medkit" then
 		body.Material = Enum.Material.Metal
@@ -2258,13 +2580,55 @@ function LootSystem.spawn(itemId: string, position: Vector3): Model?
 	elseif item.id == "binder" then
 		body.Material = Enum.Material.Cardboard
 	end
-	local glow = WorldKit.pointLight(body, colorOf(item), 0.35, 6)
+	dressLoot(model, body, item.id)
+	local glow = WorldKit.pointLight(body, colorOf(item), 0.28, 5)
 	glow.Shadows = false
-	WorldKit.billboard(body, item.nameZh .. "  " .. tostring(item.weight) .. "kg", Color3.fromRGB(230, 220, 190), Vector2.new(150, 28))
+	local label = WorldKit.billboard(body, item.nameZh .. "  " .. tostring(item.weight) .. "kg", Color3.fromRGB(230, 220, 190), Vector2.new(150, 28))
+	label.MaxDistance = 16
+	label.AlwaysOnTop = false
 	model.PrimaryPart = body
 	model.Parent = FloorGenSystem.current() or workspace
 	table.insert(live, model)
 	return model
+end
+
+local function addDetail(model: Model, body: BasePart, name: string, size: Vector3, offset: CFrame, color: Color3, material: Enum.Material)
+	local piece = WorldKit.part(model, name, size, body.CFrame * offset, color, material, { CanCollide = false })
+	piece.Massless = true
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = body
+	weld.Part1 = piece
+	weld.Parent = piece
+	return piece
+end
+
+function dressLoot(model: Model, body: BasePart, itemId: string)
+	if itemId == "binder" then
+		addDetail(model, body, "Pages", Vector3.new(1.2, 0.22, 1.55), CFrame.new(0, 0.22, 0), Color3.fromRGB(214, 206, 184), Enum.Material.Cardboard)
+		addDetail(model, body, "Spine", Vector3.new(0.16, 0.42, 1.8), CFrame.new(-0.62, 0.08, 0), Color3.fromRGB(92, 58, 36), Enum.Material.Wood)
+	elseif itemId == "copper" then
+		addDetail(model, body, "Coil", Vector3.new(1.15, 1.15, 1.15), CFrame.new(0, 0.1, 0), Color3.fromRGB(184, 108, 52), Enum.Material.Foil)
+		addDetail(model, body, "Hub", Vector3.new(0.35, 1.35, 0.35), CFrame.new(0, 0.1, 0), Color3.fromRGB(70, 52, 36), Enum.Material.Wood)
+	elseif itemId == "water" then
+		addDetail(model, body, "Cap", Vector3.new(0.7, 0.22, 0.7), CFrame.new(0.4, 1.0, 0), Color3.fromRGB(40, 70, 96), Enum.Material.SmoothPlastic)
+		addDetail(model, body, "Label", Vector3.new(1.4, 0.7, 0.06), CFrame.new(0, 0.1, -0.92), Color3.fromRGB(210, 224, 230), Enum.Material.SmoothPlastic)
+	elseif itemId == "toolbox" then
+		addDetail(model, body, "Handle", Vector3.new(0.9, 0.16, 0.16), CFrame.new(0, 0.68, 0), Color3.fromRGB(40, 40, 42), Enum.Material.Metal)
+		addDetail(model, body, "Latch", Vector3.new(0.28, 0.22, 0.12), CFrame.new(0, 0.1, -0.7), Color3.fromRGB(180, 160, 70), Enum.Material.Metal)
+	elseif itemId == "blade" then
+		addDetail(model, body, "Face", Vector3.new(2.1, 0.08, 1.3), CFrame.new(0, 0.28, 0), Color3.fromRGB(48, 54, 58), Enum.Material.Metal)
+		addDetail(model, body, "Led", Vector3.new(0.16, 0.16, 0.16), CFrame.new(0.9, 0.3, 0.5), Color3.fromRGB(40, 180, 90), Enum.Material.Neon)
+	elseif itemId == "drive" then
+		addDetail(model, body, "Plate", Vector3.new(0.8, 0.06, 1.1), CFrame.new(0, 0.24, 0), Color3.fromRGB(70, 74, 78), Enum.Material.Metal)
+		addDetail(model, body, "Port", Vector3.new(0.35, 0.12, 0.18), CFrame.new(0.3, 0, -0.8), Color3.fromRGB(20, 20, 22), Enum.Material.SmoothPlastic)
+	elseif itemId == "battery" then
+		addDetail(model, body, "TerminalA", Vector3.new(0.28, 0.22, 0.28), CFrame.new(-0.4, 0.7, 0), Color3.fromRGB(180, 60, 48), Enum.Material.Metal)
+		addDetail(model, body, "TerminalB", Vector3.new(0.28, 0.22, 0.28), CFrame.new(0.4, 0.7, 0), Color3.fromRGB(40, 40, 42), Enum.Material.Metal)
+		addDetail(model, body, "Stripe", Vector3.new(1.5, 0.18, 1.12), CFrame.new(0, 0.1, 0), Color3.fromRGB(30, 90, 60), Enum.Material.SmoothPlastic)
+	elseif itemId == "medkit" then
+		addDetail(model, body, "CrossV", Vector3.new(0.18, 0.08, 0.55), CFrame.new(0, 0.4, 0), Color3.fromRGB(180, 40, 40), Enum.Material.SmoothPlastic)
+		addDetail(model, body, "CrossH", Vector3.new(0.55, 0.08, 0.18), CFrame.new(0, 0.4, 0), Color3.fromRGB(180, 40, 40), Enum.Material.SmoothPlastic)
+	end
 end
 
 local function findModelFromPart(part: BasePart): Model?
@@ -2313,10 +2677,14 @@ function LootSystem.drop(player: Player)
 			model:SetAttribute("CarriedBy", 0)
 			local body = model.PrimaryPart
 			if body and root then
-				body.Anchored = true
-				body.CanCollide = true
-				body.Massless = false
-				model:PivotTo(CFrame.new(root.Position + root.CFrame.LookVector * 3 + Vector3.new(0, -1.2, 0)))
+				for _, piece in ipairs(model:GetDescendants()) do
+					if piece:IsA("BasePart") then
+						piece.Anchored = true
+						piece.Massless = false
+						piece.CanCollide = piece == body
+					end
+				end
+				model:PivotTo(CFrame.new(root.Position + root.CFrame.LookVector * 3 + Vector3.new(0, 0.2, 0)))
 			end
 		end
 	end
@@ -2345,9 +2713,13 @@ function LootSystem.pickup(player: Player, model: Model): boolean
 		return false
 	end
 
-	body.Anchored = false
-	body.CanCollide = false
-	body.Massless = true
+	for _, piece in ipairs(model:GetDescendants()) do
+		if piece:IsA("BasePart") then
+			piece.Anchored = false
+			piece.CanCollide = false
+			piece.Massless = true
+		end
+	end
 	model:PivotTo(root.CFrame * CFrame.new(0, 0.4, -2.1))
 	local weld = Instance.new("WeldConstraint")
 	weld.Part0 = root
@@ -2449,7 +2821,408 @@ return LootSystem
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="34">
+      <Item class="ModuleScript" referent="35">
+        <Properties>
+          <string name="Name">MatchService</string>
+          <string name="Source"><![CDATA[-- Lobby light circles. One room per circle. One live raid per server, because there is one elevator.
+local Players = game:GetService("Players")
+local PhysicsService = game:GetService("PhysicsService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Net = require(ReplicatedStorage.Shared.Net)
+local GameState = require(script.Parent.Parent.Core.GameStateService)
+local Security = require(script.Parent.Parent.Core.Security)
+local WorldKit = require(script.Parent.WorldKit)
+
+local MatchService = {}
+
+type Room = {
+	id: number,
+	host: number,
+	capacity: number,
+	members: { number },
+	state: string,
+}
+
+local CIRCLES = {
+	{ id = 1, x = -16, z = -24 },
+	{ id = 2, x = -6, z = -24 },
+	{ id = 3, x = 6, z = -24 },
+	{ id = 4, x = 16, z = -24 },
+}
+
+local rooms: { [number]: Room } = {}
+local pads: { [number]: BasePart } = {}
+local matchMembers: { [number]: boolean } = {}
+local matchActive = false
+local barrier: BasePart? = nil
+local startHandler: (({ Player }) -> ())? = nil
+
+local function playerById(userId: number): Player?
+	return Players:GetPlayerByUserId(userId)
+end
+
+local function roomOf(player: Player): Room?
+	local id = player:GetAttribute("RoomId")
+	if typeof(id) == "number" then
+		return rooms[id]
+	end
+	return nil
+end
+
+local function publishRoom(room: Room?)
+	if not room then
+		return
+	end
+	local names = {}
+	for _, userId in ipairs(room.members) do
+		local player = playerById(userId)
+		if player then
+			table.insert(names, player.DisplayName)
+			player:SetAttribute("RoomId", room.id)
+			player:SetAttribute("RoomHost", room.host == userId)
+			player:SetAttribute("RoomCapacity", room.capacity)
+			player:SetAttribute("RoomCount", #room.members)
+			player:SetAttribute("RoomState", room.state)
+			player:SetAttribute("RoomNames", table.concat(names, "、"))
+		end
+	end
+	-- Second pass so every member sees the full name list.
+	local joined = table.concat(names, "、")
+	for _, userId in ipairs(room.members) do
+		local player = playerById(userId)
+		if player then
+			player:SetAttribute("RoomNames", joined)
+			player:SetAttribute("RoomCount", #room.members)
+		end
+	end
+	local pad = pads[room.id]
+	if pad then
+		local gui = pad:FindFirstChild("Label")
+		local label = gui and gui:FindFirstChildOfClass("TextLabel")
+		if label then
+			label.Text = string.format("房间 %d\n%d/%d", room.id, #room.members, room.capacity)
+		end
+	end
+end
+
+local function clearPlayerRoom(player: Player)
+	player:SetAttribute("RoomId", 0)
+	player:SetAttribute("RoomHost", false)
+	player:SetAttribute("RoomCapacity", 0)
+	player:SetAttribute("RoomCount", 0)
+	player:SetAttribute("RoomState", "")
+	player:SetAttribute("RoomNames", "")
+end
+
+local function setPadIdle(id: number)
+	local pad = pads[id]
+	if not pad then
+		return
+	end
+	local gui = pad:FindFirstChild("Label")
+	local label = gui and gui:FindFirstChildOfClass("TextLabel")
+	if label then
+		label.Text = "走进光圈\n创建房间"
+	end
+end
+
+local function disband(room: Room)
+	for _, userId in ipairs(room.members) do
+		local player = playerById(userId)
+		if player then
+			clearPlayerRoom(player)
+		end
+	end
+	rooms[room.id] = nil
+	setPadIdle(room.id)
+end
+
+local function removeMember(room: Room, userId: number)
+	local nextMembers = {}
+	for _, id in ipairs(room.members) do
+		if id ~= userId then
+			table.insert(nextMembers, id)
+		end
+	end
+	room.members = nextMembers
+	local player = playerById(userId)
+	if player then
+		clearPlayerRoom(player)
+	end
+	if #room.members == 0 then
+		disband(room)
+		return
+	end
+	if room.host == userId then
+		room.host = room.members[1]
+	end
+	publishRoom(room)
+end
+
+local function setCharacterGroup(player: Player, group: string)
+	local character = player.Character
+	if not character then
+		return
+	end
+	for _, inst in ipairs(character:GetDescendants()) do
+		if inst:IsA("BasePart") then
+			inst.CollisionGroup = group
+		end
+	end
+end
+
+function MatchService.isActive(): boolean
+	return matchActive
+end
+
+function MatchService.isMember(player: Player): boolean
+	return matchMembers[player.UserId] == true
+end
+
+function MatchService.members(): { Player }
+	local list = {}
+	for userId in pairs(matchMembers) do
+		local player = playerById(userId)
+		if player then
+			table.insert(list, player)
+		end
+	end
+	return list
+end
+
+function MatchService.applyCharacter(player: Player)
+	if matchActive and matchMembers[player.UserId] then
+		setCharacterGroup(player, "MatchCrew")
+	elseif matchActive then
+		setCharacterGroup(player, "LobbyWait")
+	else
+		setCharacterGroup(player, "Default")
+	end
+end
+
+function MatchService.guard()
+	if not matchActive then
+		return
+	end
+	for _, player in ipairs(Players:GetPlayers()) do
+		if not matchMembers[player.UserId] then
+			local root = Security.root(player)
+			if root and root.Position.Z > -15.5 then
+				root.CFrame = CFrame.new(0, 4, -34)
+			end
+		end
+	end
+end
+
+local function setBarrier(on: boolean)
+	if barrier then
+		barrier.CanCollide = on
+		barrier.Transparency = if on then 0.55 else 1
+	end
+	for _, player in ipairs(Players:GetPlayers()) do
+		MatchService.applyCharacter(player)
+	end
+end
+
+function MatchService.finishMatch()
+	matchActive = false
+	table.clear(matchMembers)
+	setBarrier(false)
+	for _, room in pairs(rooms) do
+		if room.state == "Live" then
+			disband(room)
+		end
+	end
+end
+
+function MatchService.beginMatch(players: { Player })
+	matchActive = true
+	table.clear(matchMembers)
+	for _, player in ipairs(players) do
+		matchMembers[player.UserId] = true
+		local root = Security.root(player)
+		if root then
+			root.CFrame = CFrame.new((math.random() - 0.5) * 4, 3.2, -8)
+		end
+		player:SetAttribute("RoomState", "Live")
+	end
+	setBarrier(true)
+end
+
+local function tryJoin(player: Player, circleId: number)
+	if matchActive then
+		return
+	end
+	if GameState.phase() ~= "Lobby" then
+		return
+	end
+	local current = roomOf(player)
+	if current then
+		return
+	end
+	local room = rooms[circleId]
+	if not room then
+		room = {
+			id = circleId,
+			host = player.UserId,
+			capacity = 2,
+			members = { player.UserId },
+			state = "Open",
+		}
+		rooms[circleId] = room
+		publishRoom(room)
+		Net.event("Notify"):FireClient(player, "已创建房间。选择人数，朋友走进同一个光圈即可加入。开始前可以离开。")
+		return
+	end
+	if room.state ~= "Open" then
+		return
+	end
+	if #room.members >= room.capacity then
+		Net.event("Notify"):FireClient(player, "这个房间已满。")
+		return
+	end
+	table.insert(room.members, player.UserId)
+	publishRoom(room)
+	Net.event("Notify"):FireClient(player, "已加入房间 " .. tostring(circleId))
+end
+
+function MatchService.leave(player: Player)
+	local room = roomOf(player)
+	if not room or room.state ~= "Open" then
+		return
+	end
+	removeMember(room, player.UserId)
+	Net.event("Notify"):FireClient(player, "已离开房间。")
+end
+
+function MatchService.setCapacity(player: Player, capacity: number)
+	local room = roomOf(player)
+	if not room or room.state ~= "Open" or room.host ~= player.UserId then
+		return
+	end
+	if capacity < 1 or capacity > 4 then
+		return
+	end
+	if capacity < #room.members then
+		Net.event("Notify"):FireClient(player, "人数不能少于已在房间里的玩家。")
+		return
+	end
+	room.capacity = capacity
+	publishRoom(room)
+end
+
+function MatchService.requestStart(player: Player)
+	local room = roomOf(player)
+	if not room or room.state ~= "Open" or room.host ~= player.UserId then
+		return
+	end
+	if matchActive or GameState.phase() ~= "Lobby" then
+		Net.event("Notify"):FireClient(player, "电梯正在执行另一场下潜。")
+		return
+	end
+	if #room.members < 1 then
+		return
+	end
+	room.state = "Live"
+	publishRoom(room)
+	local crew = {}
+	for _, userId in ipairs(room.members) do
+		local member = playerById(userId)
+		if member then
+			table.insert(crew, member)
+		end
+	end
+	if startHandler then
+		startHandler(crew)
+	end
+end
+
+function MatchService.build(parent: Instance)
+	pcall(function()
+		PhysicsService:RegisterCollisionGroup("MatchCrew")
+		PhysicsService:RegisterCollisionGroup("LobbyWait")
+		PhysicsService:RegisterCollisionGroup("MatchBarrier")
+	end)
+	pcall(function()
+		PhysicsService:CollisionGroupSetCollidable("MatchCrew", "MatchBarrier", false)
+		PhysicsService:CollisionGroupSetCollidable("LobbyWait", "MatchBarrier", true)
+		PhysicsService:CollisionGroupSetCollidable("Default", "MatchBarrier", true)
+	end)
+
+	barrier = WorldKit.part(parent, "MatchBarrier", Vector3.new(16, 12, 0.6), CFrame.new(0, 6, -15.2), Color3.fromRGB(40, 28, 22), Enum.Material.Glass, {
+		Transparency = 1,
+		CanCollide = false,
+	})
+	barrier.CollisionGroup = "MatchBarrier"
+
+	for _, circle in ipairs(CIRCLES) do
+		local pad = WorldKit.part(parent, "MatchCircle" .. circle.id, Vector3.new(0.18, 6.2, 6.2), CFrame.new(circle.x, 0.12, circle.z) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(70, 150, 140), Enum.Material.Neon, {
+			CanCollide = false,
+			Transparency = 0.15,
+		})
+		pad.Shape = Enum.PartType.Cylinder
+		pad.Size = Vector3.new(0.18, 6.2, 6.2)
+		pad.CFrame = CFrame.new(circle.x, 0.12, circle.z) * CFrame.Angles(0, 0, math.rad(90))
+		pad:SetAttribute("MatchCircle", circle.id)
+		WorldKit.billboard(pad, "走进光圈\n创建房间", Color3.fromRGB(190, 230, 220), Vector2.new(140, 42))
+		WorldKit.pointLight(pad, Color3.fromRGB(90, 180, 160), 0.45, 8)
+		pads[circle.id] = pad
+	end
+end
+
+function MatchService.bind(onStart: ({ Player }) -> ())
+	startHandler = onStart
+	Net.event("RoomLeave").OnServerEvent:Connect(function(player)
+		if Security.rateLimit(player, "room", 0.3) then
+			MatchService.leave(player)
+		end
+	end)
+	Net.event("RoomCapacity").OnServerEvent:Connect(function(player, capacity)
+		if typeof(capacity) == "number" and Security.rateLimit(player, "roomcap", 0.2) then
+			MatchService.setCapacity(player, math.floor(capacity))
+		end
+	end)
+	Net.event("RoomStart").OnServerEvent:Connect(function(player)
+		if Security.rateLimit(player, "roomstart", 0.6) then
+			MatchService.requestStart(player)
+		end
+	end)
+
+	RunService.Heartbeat:Connect(function()
+		MatchService.guard()
+		if matchActive or GameState.phase() ~= "Lobby" then
+			return
+		end
+		for _, player in ipairs(Players:GetPlayers()) do
+			local root = Security.root(player)
+			if root then
+				for _, circle in ipairs(CIRCLES) do
+					local dx = root.Position.X - circle.x
+					local dz = root.Position.Z - circle.z
+					if dx * dx + dz * dz <= 9 then
+						tryJoin(player, circle.id)
+					end
+				end
+			end
+		end
+	end)
+
+	Players.PlayerRemoving:Connect(function(player)
+		local room = roomOf(player)
+		if room and room.state == "Open" then
+			removeMember(room, player.UserId)
+		end
+		matchMembers[player.UserId] = nil
+	end)
+end
+
+return MatchService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="36">
         <Properties>
           <string name="Name">PbrRuntime</string>
           <string name="Source"><![CDATA[-- Builds CC0 PBR skins and Blender hero meshes at runtime.
@@ -2646,7 +3419,7 @@ return PbrRuntime
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="35">
+      <Item class="ModuleScript" referent="37">
         <Properties>
           <string name="Name">PlayerService</string>
           <string name="Source"><![CDATA[local Players = game:GetService("Players")
@@ -2834,7 +3607,7 @@ return PlayerService
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="36">
+      <Item class="ModuleScript" referent="38">
         <Properties>
           <string name="Name">RaidSystem</string>
           <string name="Source"><![CDATA[local Players = game:GetService("Players")
@@ -2997,7 +3770,211 @@ return RaidSystem
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="37">
+      <Item class="ModuleScript" referent="39">
+        <Properties>
+          <string name="Name">SetDress</string>
+          <string name="Source"><![CDATA[-- Authored dressing for the lobby, freight cab, and office floor.
+-- Parts and built-in Roblox materials only. No runtime MeshParts and no uploaded texture ids.
+local WorldKit = require(script.Parent.WorldKit)
+
+local SetDress = {}
+
+local function trim(parent: Instance, name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material)
+	return WorldKit.part(parent, name, size, cf, color, material, { CanCollide = false })
+end
+
+local function weldTo(anchor: BasePart, piece: BasePart)
+	piece.Anchored = false
+	piece.Massless = true
+	piece.CanCollide = false
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = anchor
+	weld.Part1 = piece
+	weld.Parent = piece
+end
+
+function SetDress.lobby(lobby: Model)
+	for x = -24, 24, 6 do
+		trim(lobby, "CeilRib", Vector3.new(0.18, 0.22, 34), CFrame.new(x, 15.7, -34), Color3.fromRGB(78, 76, 72), Enum.Material.Metal)
+	end
+	for z = -48, -20, 6 do
+		trim(lobby, "CeilRib", Vector3.new(52, 0.22, 0.18), CFrame.new(0, 15.7, z), Color3.fromRGB(78, 76, 72), Enum.Material.Metal)
+	end
+	for x = -21, 21, 6 do
+		for z = -45, -23, 6 do
+			trim(lobby, "CeilTile", Vector3.new(5.4, 0.08, 5.4), CFrame.new(x, 15.55, z), Color3.fromRGB(168, 164, 154), Enum.Material.Concrete)
+		end
+	end
+
+	for _, x in ipairs({ -27.3, 27.3 }) do
+		for z = -48, -22, 8 do
+			trim(lobby, "WallPanel", Vector3.new(0.12, 8, 7.2), CFrame.new(x, 6.2, z), Color3.fromRGB(118, 108, 96), Enum.Material.Concrete)
+		end
+		trim(lobby, "Baseboard", Vector3.new(0.2, 0.45, 34), CFrame.new(x, 0.28, -34), Color3.fromRGB(62, 52, 44), Enum.Material.Wood)
+		trim(lobby, "Wainscot", Vector3.new(0.14, 2.2, 32), CFrame.new(x, 1.4, -34), Color3.fromRGB(92, 74, 56), Enum.Material.WoodPlanks)
+	end
+	trim(lobby, "BackBase", Vector3.new(54, 0.45, 0.2), CFrame.new(0, 0.28, -51.3), Color3.fromRGB(62, 52, 44), Enum.Material.Wood)
+
+	for _, x in ipairs({ -18, 18 }) do
+		WorldKit.part(lobby, "Column", Vector3.new(1.6, 15.5, 1.6), CFrame.new(x, 7.8, -28), Color3.fromRGB(124, 118, 108), Enum.Material.Concrete)
+		trim(lobby, "ColumnBand", Vector3.new(1.8, 0.3, 1.8), CFrame.new(x, 2.2, -28), Color3.fromRGB(92, 64, 42), Enum.Material.CorrodedMetal)
+	end
+
+	trim(lobby, "CableTray", Vector3.new(0.7, 0.16, 28), CFrame.new(-8, 14.6, -34), Color3.fromRGB(70, 72, 74), Enum.Material.Metal)
+	trim(lobby, "Pipe", Vector3.new(0.28, 0.28, 26), CFrame.new(8.5, 14.4, -34), Color3.fromRGB(112, 74, 48), Enum.Material.CorrodedMetal)
+	for _, z in ipairs({ -46, -38, -30, -22 }) do
+		trim(lobby, "CableDrop", Vector3.new(0.08, 1.4, 0.08), CFrame.new(-8, 13.8, z), Color3.fromRGB(28, 28, 30), Enum.Material.SmoothPlastic)
+	end
+
+	WorldKit.part(lobby, "DeskReturn", Vector3.new(2.2, 2.4, 4.5), CFrame.new(-9.2, 1.2, -32.2), Color3.fromRGB(92, 68, 46), Enum.Material.Wood)
+	trim(lobby, "DeskLip", Vector3.new(10.6, 0.08, 0.12), CFrame.new(-14, 2.62, -28.7), Color3.fromRGB(48, 40, 34), Enum.Material.Wood)
+	WorldKit.part(lobby, "Monitor", Vector3.new(1.6, 1.1, 0.12), CFrame.new(-14, 3.3, -30.4), Color3.fromRGB(28, 32, 34), Enum.Material.Glass)
+	WorldKit.part(lobby, "Chair", Vector3.new(1.6, 1.4, 1.6), CFrame.new(-14, 0.8, -27.4), Color3.fromRGB(42, 44, 48), Enum.Material.Fabric)
+	WorldKit.part(lobby, "PaperTray", Vector3.new(1.1, 0.18, 0.8), CFrame.new(-11.2, 2.7, -29.6), Color3.fromRGB(196, 188, 168), Enum.Material.Cardboard, { CanCollide = false })
+
+	WorldKit.part(lobby, "Bench", Vector3.new(6, 0.35, 1.6), CFrame.new(14, 1.15, -36), Color3.fromRGB(86, 64, 44), Enum.Material.WoodPlanks)
+	WorldKit.part(lobby, "BenchLeg", Vector3.new(0.2, 1.0, 1.4), CFrame.new(11.4, 0.55, -36), Color3.fromRGB(70, 72, 74), Enum.Material.Metal)
+	WorldKit.part(lobby, "BenchLeg", Vector3.new(0.2, 1.0, 1.4), CFrame.new(16.6, 0.55, -36), Color3.fromRGB(70, 72, 74), Enum.Material.Metal)
+	WorldKit.part(lobby, "Bin", Vector3.new(1.2, 1.6, 1.2), CFrame.new(20, 0.9, -24), Color3.fromRGB(58, 64, 60), Enum.Material.Metal)
+	WorldKit.part(lobby, "PlantPot", Vector3.new(1.1, 1.0, 1.1), CFrame.new(-22, 0.55, -24), Color3.fromRGB(78, 62, 48), Enum.Material.Concrete)
+	trim(lobby, "DeadPlant", Vector3.new(0.2, 1.6, 0.2), CFrame.new(-22, 1.7, -24), Color3.fromRGB(62, 70, 48), Enum.Material.Grass)
+
+	local board = WorldKit.part(lobby, "Notice", Vector3.new(4.5, 2.6, 0.12), CFrame.new(18, 7.2, -51.2), Color3.fromRGB(54, 48, 40), Enum.Material.Wood)
+	WorldKit.surfaceText(board, Enum.NormalId.Front, "组队光圈\n走进圆圈创建房间", Color3.fromRGB(220, 200, 150), Color3.fromRGB(36, 32, 28))
+	local locked = WorldKit.part(lobby, "LockedSign", Vector3.new(5.2, 1.1, 0.12), CFrame.new(-18, 8.4, -51.2), Color3.fromRGB(36, 32, 28), Enum.Material.Metal)
+	WorldKit.surfaceText(locked, Enum.NormalId.Front, "4层以上  未开放", Color3.fromRGB(210, 170, 120), Color3.fromRGB(24, 22, 20))
+
+	trim(lobby, "Guide", Vector3.new(2.2, 0.04, 10), CFrame.new(0, 0.04, -22), Color3.fromRGB(148, 122, 54), Enum.Material.DiamondPlate)
+	WorldKit.part(lobby, "LobbyRubble", Vector3.new(1.6, 0.4, 1.2), CFrame.new(-6, 0.28, -47), Color3.fromRGB(120, 114, 104), Enum.Material.Slate, { CanCollide = false })
+end
+
+function SetDress.elevator(rig: Model, cabin: Model)
+	local steel = Color3.fromRGB(108, 112, 116)
+	local rust = Color3.fromRGB(128, 78, 48)
+	for _, x in ipairs({ -6.65, 6.65 }) do
+		for z = -13.5, -3.5, 3.2 do
+			trim(cabin, "CabPanel", Vector3.new(0.08, 7.2, 2.8), CFrame.new(x, 5.4, z), steel, Enum.Material.DiamondPlate)
+		end
+	end
+	trim(cabin, "BackPanel", Vector3.new(12, 7.2, 0.08), CFrame.new(0, 5.4, -15.05), Color3.fromRGB(96, 100, 104), Enum.Material.Metal)
+	trim(cabin, "KickL", Vector3.new(0.1, 1.1, 13), CFrame.new(-6.7, 1.2, -8), rust, Enum.Material.CorrodedMetal)
+	trim(cabin, "KickR", Vector3.new(0.1, 1.1, 13), CFrame.new(6.7, 1.2, -8), rust, Enum.Material.CorrodedMetal)
+	trim(cabin, "WearPlate", Vector3.new(10, 0.06, 8), CFrame.new(0, 0.64, -7.2), Color3.fromRGB(78, 80, 82), Enum.Material.DiamondPlate)
+
+	for z = -13, -3, 2.5 do
+		trim(cabin, "Cage", Vector3.new(12.5, 0.08, 0.08), CFrame.new(0, 10.9, z), Color3.fromRGB(64, 66, 68), Enum.Material.Metal)
+	end
+	-- Visual second housing only. Lighting mood stays on the existing cabin lamp.
+	trim(cabin, "CabinLampB", Vector3.new(3.2, 0.16, 0.45), CFrame.new(0, 11.0, -12), Color3.fromRGB(168, 164, 148), Enum.Material.Metal)
+
+	for _, doorName in ipairs({ "DoorL", "DoorR" }) do
+		local door = rig:FindFirstChild(doorName)
+		if door and door:IsA("BasePart") then
+			door.Material = Enum.Material.DiamondPlate
+			door.Color = Color3.fromRGB(124, 118, 108)
+			for i = -1, 1 do
+				local rib = trim(rig, doorName .. "Rib", Vector3.new(5.4, 0.12, 0.08), door.CFrame * CFrame.new(0, i * 2.2, 0.22), Color3.fromRGB(78, 82, 86), Enum.Material.Metal)
+				weldTo(door, rib)
+			end
+			local stripe = trim(rig, doorName .. "Stripe", Vector3.new(5.6, 0.28, 0.06), door.CFrame * CFrame.new(0, -3.6, 0.22), Color3.fromRGB(176, 142, 42), Enum.Material.SmoothPlastic)
+			weldTo(door, stripe)
+			local window = trim(rig, doorName .. "Window", Vector3.new(1.6, 2.4, 0.06), door.CFrame * CFrame.new(0, 1.3, 0.22), Color3.fromRGB(28, 36, 40), Enum.Material.Glass)
+			window.Transparency = 0.35
+			weldTo(door, window)
+		end
+	end
+
+	for i = 0, 3 do
+		local btn = WorldKit.part(cabin, "CabButton", Vector3.new(0.28, 0.28, 0.12), CFrame.new(5.6, 6.2 - i * 0.45, -14.75), Color3.fromRGB(40, 42, 44), Enum.Material.Metal, { CanCollide = false })
+		if i == 0 then
+			btn.Color = Color3.fromRGB(160, 48, 36)
+		end
+	end
+
+	-- Lobby-side portal so the cab reads as a framed freight opening.
+	WorldKit.part(rig, "PortalL", Vector3.new(1.3, 10.2, 1.1), CFrame.new(-7.3, 5.2, -0.2), rust, Enum.Material.CorrodedMetal)
+	WorldKit.part(rig, "PortalR", Vector3.new(1.3, 10.2, 1.1), CFrame.new(7.3, 5.2, -0.2), rust, Enum.Material.CorrodedMetal)
+	WorldKit.part(rig, "PortalHead", Vector3.new(16, 1.4, 1.2), CFrame.new(0, 10.6, -0.2), Color3.fromRGB(96, 72, 48), Enum.Material.CorrodedMetal)
+	local plate = WorldKit.part(rig, "CabPlate", Vector3.new(4.8, 0.7, 0.12), CFrame.new(0, 9.7, 0.42), Color3.fromRGB(28, 30, 32), Enum.Material.Metal, { CanCollide = false })
+	WorldKit.surfaceText(plate, Enum.NormalId.Front, "FREIGHT  RIG", Color3.fromRGB(220, 196, 120), Color3.fromRGB(18, 18, 20))
+end
+
+function SetDress.floor(floor: Model)
+	local top = 0.6
+	for x = -28, 36, 8 do
+		trim(floor, "GridX", Vector3.new(0.12, 0.1, 94), CFrame.new(x, 12.7, 50), Color3.fromRGB(86, 84, 80), Enum.Material.Metal)
+	end
+	for z = 8, 92, 8 do
+		trim(floor, "GridZ", Vector3.new(70, 0.1, 0.12), CFrame.new(4, 12.7, z), Color3.fromRGB(86, 84, 80), Enum.Material.Metal)
+	end
+	for x = -24, 32, 8 do
+		for z = 12, 88, 8 do
+			if not (x > -6 and x < 6) then
+				trim(floor, "CeilTile", Vector3.new(7.2, 0.06, 7.2), CFrame.new(x, 12.62, z), Color3.fromRGB(176, 170, 158), Enum.Material.Concrete)
+			end
+		end
+	end
+
+	trim(floor, "CorrBaseL", Vector3.new(0.16, 0.4, 54), CFrame.new(-4.9, top + 0.22, 44), Color3.fromRGB(72, 58, 46), Enum.Material.Wood)
+	trim(floor, "CorrBaseR", Vector3.new(0.16, 0.4, 54), CFrame.new(4.9, top + 0.22, 44), Color3.fromRGB(72, 58, 46), Enum.Material.Wood)
+	for z = 20, 68, 12 do
+		trim(floor, "CorrPanel", Vector3.new(0.08, 4.5, 5), CFrame.new(-4.95, 4.6, z), Color3.fromRGB(150, 140, 124), Enum.Material.Concrete)
+		trim(floor, "CorrPanel", Vector3.new(0.08, 4.5, 5), CFrame.new(4.95, 4.6, z), Color3.fromRGB(146, 134, 118), Enum.Material.Concrete)
+		trim(floor, "WainscotL", Vector3.new(0.1, 2.1, 5), CFrame.new(-4.92, top + 1.15, z), Color3.fromRGB(96, 78, 58), Enum.Material.WoodPlanks)
+		trim(floor, "WainscotR", Vector3.new(0.1, 2.1, 5), CFrame.new(4.92, top + 1.15, z), Color3.fromRGB(92, 74, 54), Enum.Material.WoodPlanks)
+	end
+
+	for z = 18, 66, 16 do
+		trim(floor, "Hanger", Vector3.new(0.08, 1.1, 0.08), CFrame.new(0, 12.1, z), Color3.fromRGB(70, 72, 74), Enum.Material.Metal)
+		trim(floor, "DropCable", Vector3.new(0.07, 1.8, 0.07), CFrame.new(0.4, 11.4, z + 3), Color3.fromRGB(24, 24, 26), Enum.Material.SmoothPlastic)
+	end
+
+	for _, pos in ipairs({ Vector3.new(14, 0, 26), Vector3.new(22, 0, 36), Vector3.new(30, 0, 26) }) do
+		WorldKit.part(floor, "PaperStack", Vector3.new(0.9, 0.25, 1.2), CFrame.new(pos.X + 0.6, 1.95, pos.Z), Color3.fromRGB(196, 188, 168), Enum.Material.Cardboard, { CanCollide = false })
+		WorldKit.part(floor, "Mug", Vector3.new(0.28, 0.35, 0.28), CFrame.new(pos.X - 0.8, 2.0, pos.Z + 0.3), Color3.fromRGB(150, 70, 58), Enum.Material.SmoothPlastic, { CanCollide = false })
+		WorldKit.part(floor, "Keyboard", Vector3.new(1.1, 0.08, 0.4), CFrame.new(pos.X, 1.9, pos.Z + 0.35), Color3.fromRGB(36, 38, 40), Enum.Material.SmoothPlastic, { CanCollide = false })
+	end
+
+	WorldKit.part(floor, "Microwave", Vector3.new(1.4, 0.8, 1.0), CFrame.new(-24, 3.1, 28), Color3.fromRGB(48, 50, 52), Enum.Material.Metal)
+	WorldKit.part(floor, "Chair", Vector3.new(1.3, 1.2, 1.3), CFrame.new(-16, 1.1, 32.4), Color3.fromRGB(54, 48, 44), Enum.Material.Fabric)
+	WorldKit.part(floor, "WaterCooler", Vector3.new(1.1, 2.4, 1.1), CFrame.new(-12.5, top + 1.2, 22), Color3.fromRGB(70, 92, 104), Enum.Material.Glass)
+
+	WorldKit.part(floor, "Bookshelf", Vector3.new(4.2, 5.2, 0.8), CFrame.new(16, 3.1, 68.8), Color3.fromRGB(96, 68, 44), Enum.Material.Wood)
+	local plate = WorldKit.part(floor, "NamePlate", Vector3.new(1.8, 0.4, 0.08), CFrame.new(16, 2.4, 60.8), Color3.fromRGB(168, 142, 72), Enum.Material.Metal, { CanCollide = false })
+	WorldKit.surfaceText(plate, Enum.NormalId.Front, "经理室", Color3.fromRGB(40, 32, 20), Color3.fromRGB(168, 142, 72))
+
+	trim(floor, "FloorCable", Vector3.new(0.18, 0.08, 10), CFrame.new(2, top + 0.06, 84), Color3.fromRGB(28, 28, 30), Enum.Material.SmoothPlastic)
+	WorldKit.part(floor, "ServerCart", Vector3.new(1.6, 1.5, 1.1), CFrame.new(12, top + 0.75, 86), Color3.fromRGB(42, 44, 46), Enum.Material.Metal)
+
+	local sign = WorldKit.part(floor, "FloorSign", Vector3.new(3.2, 0.8, 0.1), CFrame.new(0, 9.2, 16.2), Color3.fromRGB(36, 40, 38), Enum.Material.Metal, { CanCollide = false })
+	WorldKit.surfaceText(sign, Enum.NormalId.Front, "办公层  01", Color3.fromRGB(180, 210, 190), Color3.fromRGB(24, 28, 26))
+	local exit = WorldKit.part(floor, "ExitPlate", Vector3.new(2.6, 0.55, 0.08), CFrame.new(0, 8.4, 2.3), Color3.fromRGB(28, 48, 36), Enum.Material.Metal, { CanCollide = false })
+	WorldKit.surfaceText(exit, Enum.NormalId.Front, "电梯出口", Color3.fromRGB(160, 220, 170), Color3.fromRGB(16, 28, 22))
+
+	for _, pos in ipairs({ Vector3.new(3, 0, 42), Vector3.new(-8, 0, 62), Vector3.new(32, 0, 88) }) do
+		WorldKit.part(floor, "Rubble", Vector3.new(1.8, 0.45, 1.3), CFrame.new(pos + Vector3.new(0, top + 0.22, 0)) * CFrame.Angles(0, 0.5, 0.08), Color3.fromRGB(124, 116, 104), Enum.Material.Concrete, { CanCollide = false })
+		local shard = WorldKit.wedge(floor, "Shard", Vector3.new(1.1, 0.5, 0.9), CFrame.new(pos + Vector3.new(0.8, top + 0.25, 0.4)), Color3.fromRGB(112, 106, 96), Enum.Material.Slate)
+		shard.CanCollide = false
+	end
+
+	-- Door frames on corridor openings so rooms read as finished doorways.
+	for _, spec in ipairs({
+		{ x = -5.5, z = 36 },
+		{ x = 5.5, z = 36 },
+		{ x = -5.5, z = 61 },
+		{ x = 5.5, z = 60 },
+	}) do
+		trim(floor, "DoorJamb", Vector3.new(0.22, 7.2, 0.22), CFrame.new(spec.x, top + 3.6, spec.z - 1.5), Color3.fromRGB(78, 62, 46), Enum.Material.Wood)
+		trim(floor, "DoorJamb", Vector3.new(0.22, 7.2, 0.22), CFrame.new(spec.x, top + 3.6, spec.z + 1.5), Color3.fromRGB(78, 62, 46), Enum.Material.Wood)
+		trim(floor, "DoorHead", Vector3.new(0.22, 0.22, 3.3), CFrame.new(spec.x, top + 7.2, spec.z), Color3.fromRGB(78, 62, 46), Enum.Material.Wood)
+	end
+end
+
+return SetDress
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="40">
         <Properties>
           <string name="Name">ThreatSystem</string>
           <string name="Source"><![CDATA[-- Kinematic clerk. Anchored motion avoids custom-rig physics failures in an unplayed Studio build.
@@ -3187,7 +4164,7 @@ return ThreatSystem
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="38">
+      <Item class="ModuleScript" referent="41">
         <Properties>
           <string name="Name">WorldKit</string>
           <string name="Source"><![CDATA[local WorldKit = {}
@@ -3306,7 +4283,7 @@ return WorldKit
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="39">
+      <Item class="ModuleScript" referent="42">
         <Properties>
           <string name="Name">WorldService</string>
           <string name="Source"><![CDATA[local Lighting = game:GetService("Lighting")
@@ -3439,6 +4416,8 @@ function WorldService.buildLobby()
 	local trim = Color3.fromRGB(86, 70, 48)
 
 	WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(118, 116, 110), Enum.Material.Concrete)
+	-- Step from the lobby up to the cabin floor.
+	WorldKit.part(lobby, "CabApron", Vector3.new(12, 0.6, 2.4), CFrame.new(0, 0.3, -15.6), Color3.fromRGB(96, 98, 100), Enum.Material.DiamondPlate)
 	WorldKit.part(lobby, "FloorWear", Vector3.new(18, 0.04, 22), CFrame.new(0, 0.03, -28), Color3.fromRGB(96, 90, 82), Enum.Material.Concrete, { CanCollide = false })
 	WorldKit.part(lobby, "Ceiling", Vector3.new(56, 1, 36), CFrame.new(0, 16.5, -34), Color3.fromRGB(86, 84, 80), Enum.Material.Concrete)
 	WorldKit.part(lobby, "Back", Vector3.new(56, 17, 1), CFrame.new(0, 8, -52), wall, Enum.Material.Concrete)
@@ -3474,14 +4453,14 @@ function WorldService.buildLobby()
 	for _, info in ipairs(classes) do
 		local pad = WorldKit.part(lobby, "Class_" .. info.id, Vector3.new(5, 0.25, 5), CFrame.new(info.x, 0.15, -40), Color3.fromRGB(32, 48, 52), Enum.Material.Metal)
 		pad:SetAttribute("ClassId", info.id)
-		WorldKit.billboard(pad, info.label .. "\nE 选择", Color3.fromRGB(180, 220, 210), Vector2.new(150, 48))
+		WorldKit.billboard(pad, info.label .. "\n交互选择", Color3.fromRGB(180, 220, 210), Vector2.new(150, 48))
 		WorldKit.pointLight(pad, Color3.fromRGB(70, 140, 130), 0.5, 8)
 	end
 
 	local ready = WorldKit.part(lobby, "ReadyConsole", Vector3.new(2.2, 3.2, 1.2), CFrame.new(0, 1.6, -20), Color3.fromRGB(28, 32, 34), Enum.Material.Metal)
 	ready:SetAttribute("ReadyConsole", true)
-	WorldKit.surfaceText(ready, Enum.NormalId.Front, "READY", Color3.fromRGB(140, 230, 170), Color3.fromRGB(8, 12, 10))
-	WorldKit.billboard(ready, "E  准备下潜", Color3.fromRGB(180, 255, 200), Vector2.new(160, 32))
+	WorldKit.surfaceText(ready, Enum.NormalId.Front, "组队", Color3.fromRGB(140, 230, 170), Color3.fromRGB(8, 12, 10))
+	WorldKit.billboard(ready, "走进光圈组队", Color3.fromRGB(180, 255, 200), Vector2.new(160, 32))
 
 	-- Lobby lights
 	for _, x in ipairs({ -16, 0, 16 }) do
@@ -3538,6 +4517,18 @@ function WorldService.buildLobby()
 	WorldKit.part(lobby, "LobbyCrate", Vector3.new(2.2, 1.8, 1.8), CFrame.new(12.5, 1.0, -29), Color3.fromRGB(124, 90, 54), Enum.Material.Wood)
 	WorldKit.part(lobby, "LobbyDebris", Vector3.new(2.2, 0.7, 1.6), CFrame.new(8, 0.45, -46), Color3.fromRGB(128, 122, 112), Enum.Material.Concrete)
 	WorldKit.wedge(lobby, "LobbyChunk", Vector3.new(1.4, 0.8, 1.2), CFrame.new(9.2, 0.5, -46.6), Color3.fromRGB(118, 112, 104), Enum.Material.Concrete)
+	local dressed, dressErr = pcall(function()
+		require(script.Parent.SetDress).lobby(lobby)
+		local rigModel = ElevatorSystem.model()
+		local cabinModel = ElevatorSystem.cabin()
+		if rigModel and cabinModel then
+			require(script.Parent.SetDress).elevator(rigModel, cabinModel)
+		end
+	end)
+	if not dressed then
+		warn("[SUBSIDENCE 999] lobby dress failed: ", dressErr)
+	end
+	require(script.Parent.MatchService).build(lobby)
 
 	return world
 end
@@ -3578,14 +4569,14 @@ return WorldService
       </Item>
     </Item>
   </Item>
-  <Item class="SoundService" referent="40">
+  <Item class="SoundService" referent="43">
     <Properties>
       <string name="Name">SoundService</string>
       <token name="AmbientReverb">13</token>
       <bool name="RespectFilteringEnabled">true</bool>
     </Properties>
   </Item>
-  <Item class="StarterPlayer" referent="41">
+  <Item class="StarterPlayer" referent="44">
     <Properties>
       <string name="Name">StarterPlayer</string>
       <float name="CameraMaxZoomDistance">16</float>
@@ -3595,15 +4586,15 @@ return WorldService
       <bool name="EnableMouseLockOption">true</bool>
       <bool name="LoadCharacterAppearance">true</bool>
     </Properties>
-    <Item class="StarterPlayerScripts" referent="42">
+    <Item class="StarterPlayerScripts" referent="45">
       <Properties>
         <string name="Name">StarterPlayerScripts</string>
       </Properties>
-      <Item class="Folder" referent="43">
+      <Item class="Folder" referent="46">
         <Properties>
           <string name="Name">Controllers</string>
         </Properties>
-        <Item class="ModuleScript" referent="44">
+        <Item class="ModuleScript" referent="47">
           <Properties>
             <string name="Name">AudioController</string>
             <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -3708,7 +4699,7 @@ return AudioController
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="45">
+        <Item class="ModuleScript" referent="48">
           <Properties>
             <string name="Name">CameraController</string>
             <string name="Source"><![CDATA[local Players = game:GetService("Players")
@@ -3774,14 +4765,17 @@ return CameraController
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="46">
+        <Item class="ModuleScript" referent="49">
           <Properties>
             <string name="Name">HudController</string>
             <string name="Source"><![CDATA[local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local Net = require(ReplicatedStorage.Shared.Net)
+local ClassConfig = require(ReplicatedStorage.Configs.ClassConfig)
+local EconomyConfig = require(ReplicatedStorage.Configs.EconomyConfig)
 
 local HudController = {}
 
@@ -3791,7 +4785,7 @@ local state: Folder
 
 local function safeFont(weight: Enum.FontWeight): Font
 	local ok, font = pcall(function()
-		return Font.new("rbxasset://fonts/families/SourceHanSansCN.json", weight)
+		return Font.new("rbxasset://fonts/families/GothamSSm.json", weight)
 	end)
 	if ok then
 		return font
@@ -3802,6 +4796,21 @@ end
 local FONT = safeFont(Enum.FontWeight.Medium)
 local FONT_BOLD = safeFont(Enum.FontWeight.Bold)
 
+local function corner(parent: Instance, radius: number)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, radius)
+	c.Parent = parent
+end
+
+local function stroke(parent: Instance, color: Color3, transparency: number)
+	local s = Instance.new("UIStroke")
+	s.Color = color
+	s.Transparency = transparency
+	s.Thickness = 1
+	s.Parent = parent
+	return s
+end
+
 local function label(parent, name, text, size, pos, bold)
 	local t = Instance.new("TextLabel")
 	t.Name = name
@@ -3810,7 +4819,7 @@ local function label(parent, name, text, size, pos, bold)
 	t.Position = pos
 	t.FontFace = if bold then FONT_BOLD else FONT
 	t.Text = text
-	t.TextColor3 = Color3.fromRGB(226, 220, 204)
+	t.TextColor3 = Color3.fromRGB(232, 226, 210)
 	t.TextScaled = true
 	t.TextXAlignment = Enum.TextXAlignment.Left
 	t.Parent = parent
@@ -3818,50 +4827,87 @@ local function label(parent, name, text, size, pos, bold)
 end
 
 local function panel(parent, name, size, pos)
+	local shadow = Instance.new("Frame")
+	shadow.Name = name .. "Shadow"
+	shadow.BackgroundColor3 = Color3.new(0, 0, 0)
+	shadow.BackgroundTransparency = 0.55
+	shadow.BorderSizePixel = 0
+	shadow.Size = size
+	shadow.Position = pos + UDim2.fromOffset(0, 6)
+	shadow.Parent = parent
+	corner(shadow, 16)
+
 	local f = Instance.new("Frame")
 	f.Name = name
 	f.Size = size
 	f.Position = pos
-	f.BackgroundColor3 = Color3.fromRGB(8, 10, 12)
-	f.BackgroundTransparency = 0.22
+	f.BackgroundColor3 = Color3.fromRGB(12, 14, 16)
+	f.BackgroundTransparency = 0.28
 	f.BorderSizePixel = 0
 	f.Parent = parent
-	local stroke = Instance.new("UIStroke")
-	stroke.Color = Color3.fromRGB(120, 108, 78)
-	stroke.Thickness = 1
-	stroke.Transparency = 0.35
-	stroke.Parent = f
+	corner(f, 16)
+	stroke(f, Color3.fromRGB(214, 196, 150), 0.55)
+	local grad = Instance.new("UIGradient")
+	grad.Color = ColorSequence.new(Color3.fromRGB(28, 32, 34), Color3.fromRGB(8, 10, 12))
+	grad.Rotation = 90
+	grad.Parent = f
 	local pad = Instance.new("UIPadding")
-	pad.PaddingLeft = UDim.new(0, 10)
-	pad.PaddingRight = UDim.new(0, 10)
-	pad.PaddingTop = UDim.new(0, 8)
-	pad.PaddingBottom = UDim.new(0, 8)
+	pad.PaddingLeft = UDim.new(0, 14)
+	pad.PaddingRight = UDim.new(0, 14)
+	pad.PaddingTop = UDim.new(0, 10)
+	pad.PaddingBottom = UDim.new(0, 10)
 	pad.Parent = f
+	f:SetAttribute("Shadow", shadow.Name)
 	return f
+end
+
+local function button(parent, name, text, size, pos, color)
+	local b = Instance.new("TextButton")
+	b.Name = name
+	b.Size = size
+	b.Position = pos
+	b.BackgroundColor3 = color
+	b.BackgroundTransparency = 0.12
+	b.TextColor3 = Color3.fromRGB(236, 232, 220)
+	b.FontFace = FONT_BOLD
+	b.Text = text
+	b.TextScaled = true
+	b.AutoButtonColor = true
+	b.Parent = parent
+	corner(b, 12)
+	stroke(b, Color3.fromRGB(230, 214, 170), 0.45)
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft = UDim.new(0, 8)
+	pad.PaddingRight = UDim.new(0, 8)
+	pad.Parent = b
+	return b
 end
 
 local function meter(parent, name, y, color)
 	local wrap = Instance.new("Frame")
 	wrap.Name = name
 	wrap.BackgroundTransparency = 1
-	wrap.Size = UDim2.new(1, 0, 0, 28)
+	wrap.Size = UDim2.new(1, 0, 0, 26)
 	wrap.Position = UDim2.fromOffset(0, y)
 	wrap.Parent = parent
-	label(wrap, "Caption", name, UDim2.new(0.38, 0, 1, 0), UDim2.fromScale(0, 0), false)
+	label(wrap, "Caption", name, UDim2.new(0.34, 0, 1, 0), UDim2.fromScale(0, 0), false)
 	local barBg = Instance.new("Frame")
 	barBg.Name = "Bg"
-	barBg.BackgroundColor3 = Color3.fromRGB(24, 26, 28)
+	barBg.BackgroundColor3 = Color3.fromRGB(18, 20, 22)
+	barBg.BackgroundTransparency = 0.2
 	barBg.BorderSizePixel = 0
-	barBg.Size = UDim2.new(0.42, 0, 0.42, 0)
-	barBg.Position = UDim2.new(0.38, 0, 0.3, 0)
+	barBg.Size = UDim2.new(0.42, 0, 0.38, 0)
+	barBg.Position = UDim2.new(0.36, 0, 0.32, 0)
 	barBg.Parent = wrap
+	corner(barBg, 6)
 	local fill = Instance.new("Frame")
 	fill.Name = "Fill"
 	fill.BackgroundColor3 = color
 	fill.BorderSizePixel = 0
 	fill.Size = UDim2.fromScale(1, 1)
 	fill.Parent = barBg
-	label(wrap, "Value", "0", UDim2.new(0.18, 0, 1, 0), UDim2.new(0.82, 0, 0, 0), true)
+	corner(fill, 6)
+	label(wrap, "Value", "0", UDim2.new(0.2, 0, 1, 0), UDim2.new(0.8, 0, 0, 0), true)
 	return wrap
 end
 
@@ -3874,54 +4920,114 @@ local function setMeter(wrap: Frame, value: number, maxValue: number, text: stri
 	wrap.Value.Text = text or tostring(math.floor(value))
 end
 
+local function owns(classId: string): boolean
+	local owned = tostring(player:GetAttribute("OwnedClasses") or "Hauler")
+	return string.find("," .. owned .. ",", "," .. classId .. ",", 1, true) ~= nil
+end
+
 function HudController.start()
 	state = ReplicatedStorage:WaitForChild("RunState") :: Folder
 	gui = Instance.new("ScreenGui")
 	gui.Name = "SubsidenceHud"
 	gui.ResetOnSpawn = false
 	gui.IgnoreGuiInset = true
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	gui.Parent = player:WaitForChild("PlayerGui")
+	pcall(function()
+		gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
+	end)
 
-	local top = panel(gui, "Top", UDim2.fromOffset(360, 86), UDim2.new(0.5, -180, 0, 18))
-	label(top, "Title", "SUBSIDENCE 999", UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, 0), true).TextColor3 = Color3.fromRGB(214, 196, 140)
-	label(top, "Phase", "", UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 24), false)
-	label(top, "Timer", "", UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, 46), true)
+	local scale = Instance.new("UIScale")
+	scale.Parent = gui
+	local function fit()
+		local camera = workspace.CurrentCamera
+		local view = if camera then camera.ViewportSize else Vector2.new(1280, 720)
+		local short = math.min(view.X, view.Y)
+		scale.Scale = math.clamp(short / 780, 0.78, 1.05)
+	end
+	fit()
+	if workspace.CurrentCamera then
+		workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fit)
+	end
 
-	local left = panel(gui, "Rig", UDim2.fromOffset(280, 168), UDim2.new(0, 18, 1, -196))
+	local top = panel(gui, "Top", UDim2.fromOffset(420, 92), UDim2.new(0.5, -210, 0, 16))
+	label(top, "Title", "SUBSIDENCE 999", UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, 0), true).TextColor3 = Color3.fromRGB(226, 206, 154)
+	label(top, "Phase", "", UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 26), false)
+	label(top, "Timer", "", UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 48), true)
+
+	local left = panel(gui, "Rig", UDim2.fromOffset(280, 168), UDim2.new(0, 16, 1, -250))
 	label(left, "Head", "THE RIG", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 0), true)
 	meter(left, "电量", 24, Color3.fromRGB(120, 196, 150))
 	meter(left, "承重", 54, Color3.fromRGB(214, 176, 86))
 	meter(left, "缆绳", 84, Color3.fromRGB(196, 92, 72))
 	meter(left, "稳定", 114, Color3.fromRGB(120, 168, 196))
 
-	local right = panel(gui, "Raid", UDim2.fromOffset(240, 118), UDim2.new(1, -258, 1, -146))
-	label(right, "Exits", "", UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, 0), true)
-	label(right, "Carry", "", UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, 26), false)
-	label(right, "Class", "", UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, 52), false)
-	label(right, "Hint", "WASD 移动  Shift 冲刺  E 交互  F 手电  G 放下", UDim2.new(1, 0, 0, 28), UDim2.fromOffset(0, 76), false)
+	local right = panel(gui, "Raid", UDim2.fromOffset(250, 112), UDim2.new(1, -266, 0, 16))
+	label(right, "Points", "", UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, 0), true)
+	label(right, "Exits", "", UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 24), false)
+	label(right, "Carry", "", UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 46), false)
+	label(right, "Class", "", UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 68), false)
 
-	local msg = label(gui, "Message", "", UDim2.new(0.6, 0, 0, 28), UDim2.new(0.2, 0, 0, 112), false)
+	local msg = label(gui, "Message", "", UDim2.new(0.7, 0, 0, 28), UDim2.new(0.15, 0, 0, 116), false)
 	msg.TextXAlignment = Enum.TextXAlignment.Center
 	msg.TextColor3 = Color3.fromRGB(236, 226, 196)
 
-	local overlay = panel(gui, "Overlay", UDim2.fromOffset(420, 240), UDim2.new(0.5, -210, 0.5, -120))
+	local shopBtn = button(gui, "ShopOpen", "职业商店", UDim2.fromOffset(132, 44), UDim2.new(0, 16, 0, 16), Color3.fromRGB(42, 52, 48))
+
+	local room = panel(gui, "Room", UDim2.fromOffset(340, 250), UDim2.new(0.5, -170, 1, -280))
+	room.Visible = false
+	label(room, "Head", "房间", UDim2.new(1, 0, 0, 24), UDim2.fromOffset(0, 0), true).TextXAlignment = Enum.TextXAlignment.Center
+	label(room, "Body", "", UDim2.new(1, 0, 0, 48), UDim2.fromOffset(0, 28), false).TextXAlignment = Enum.TextXAlignment.Center
+	local capLabel = label(room, "Cap", "人数", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 78), false)
+	capLabel.TextXAlignment = Enum.TextXAlignment.Center
+	for i = 1, 4 do
+		local cap = button(room, "Cap" .. i, tostring(i), UDim2.fromOffset(56, 40), UDim2.fromOffset((i - 1) * 74, 100), Color3.fromRGB(36, 48, 46))
+		cap.MouseButton1Click:Connect(function()
+			Net.event("RoomCapacity"):FireServer(i)
+		end)
+	end
+	local startBtn = button(room, "Start", "开始下潜", UDim2.new(1, 0, 0, 42), UDim2.fromOffset(0, 150), Color3.fromRGB(46, 78, 62))
+	local leaveBtn = button(room, "Leave", "离开房间", UDim2.new(1, 0, 0, 40), UDim2.fromOffset(0, 198), Color3.fromRGB(72, 42, 38))
+	startBtn.MouseButton1Click:Connect(function()
+		Net.event("RoomStart"):FireServer()
+	end)
+	leaveBtn.MouseButton1Click:Connect(function()
+		Net.event("RoomLeave"):FireServer()
+	end)
+
+	local shop = panel(gui, "Shop", UDim2.fromOffset(360, 320), UDim2.new(0.5, -180, 0.5, -160))
+	shop.Visible = false
+	label(shop, "Head", "职业商店", UDim2.new(1, 0, 0, 26), UDim2.fromOffset(0, 0), true).TextXAlignment = Enum.TextXAlignment.Center
+	local shopNote = label(shop, "Note", "", UDim2.new(1, 0, 0, 36), UDim2.fromOffset(0, 28), false)
+	shopNote.TextXAlignment = Enum.TextXAlignment.Center
+	for index, classId in ipairs(ClassConfig.Order) do
+		local info = ClassConfig.get(classId)
+		local price = EconomyConfig.priceOf(classId)
+		local row = button(shop, "Buy_" .. classId, info.nameZh, UDim2.new(1, 0, 0, 42), UDim2.fromOffset(0, 70 + (index - 1) * 48), Color3.fromRGB(34, 40, 42))
+		row:SetAttribute("ClassId", classId)
+		row:SetAttribute("Price", price)
+		row.MouseButton1Click:Connect(function()
+			if owns(classId) then
+				Net.event("SelectClass"):FireServer(classId)
+			else
+				Net.event("BuyClass"):FireServer(classId)
+			end
+		end)
+	end
+	local closeShop = button(shop, "Close", "关闭", UDim2.new(1, 0, 0, 40), UDim2.fromOffset(0, 268), Color3.fromRGB(52, 44, 40))
+	shopBtn.MouseButton1Click:Connect(function()
+		shop.Visible = not shop.Visible
+	end)
+	closeShop.MouseButton1Click:Connect(function()
+		shop.Visible = false
+	end)
+
+	local overlay = panel(gui, "Overlay", UDim2.fromOffset(440, 250), UDim2.new(0.5, -220, 0.5, -125))
 	overlay.Visible = false
 	label(overlay, "Head", "", UDim2.new(1, 0, 0, 32), UDim2.fromOffset(0, 8), true).TextXAlignment = Enum.TextXAlignment.Center
-	label(overlay, "Body", "", UDim2.new(1, 0, 0, 90), UDim2.fromOffset(0, 50), false).TextXAlignment = Enum.TextXAlignment.Center
-	local btnA = Instance.new("TextButton")
-	btnA.Name = "Primary"
-	btnA.Size = UDim2.new(0.7, 0, 0, 36)
-	btnA.Position = UDim2.new(0.15, 0, 1, -88)
-	btnA.BackgroundColor3 = Color3.fromRGB(46, 72, 62)
-	btnA.TextColor3 = Color3.fromRGB(230, 236, 220)
-	btnA.FontFace = FONT_BOLD
-	btnA.TextScaled = true
-	btnA.Parent = overlay
-	local btnB = btnA:Clone()
-	btnB.Name = "Secondary"
-	btnB.Position = UDim2.new(0.15, 0, 1, -46)
-	btnB.BackgroundColor3 = Color3.fromRGB(62, 42, 38)
-	btnB.Parent = overlay
+	label(overlay, "Body", "", UDim2.new(1, 0, 0, 100), UDim2.fromOffset(0, 48), false).TextXAlignment = Enum.TextXAlignment.Center
+	local btnA = button(overlay, "Primary", "", UDim2.new(0.78, 0, 0, 40), UDim2.new(0.11, 0, 1, -96), Color3.fromRGB(46, 72, 62))
+	local btnB = button(overlay, "Secondary", "", UDim2.new(0.78, 0, 0, 40), UDim2.new(0.11, 0, 1, -48), Color3.fromRGB(62, 42, 38))
 
 	btnA.MouseButton1Click:Connect(function()
 		local phase = tostring(state:GetAttribute("Phase"))
@@ -3947,9 +5053,29 @@ function HudController.start()
 		Results = "结算",
 	}
 
+	local function refreshShop()
+		local saved = player:GetAttribute("ProfileSaved") == true
+		local points = tonumber(player:GetAttribute("Points")) or 0
+		shopNote.Text = if saved then ("积分  " .. tostring(points)) else tostring(player:GetAttribute("ProfileNote") or "存档不可用，不能购买。")
+		for _, classId in ipairs(ClassConfig.Order) do
+			local row = shop:FindFirstChild("Buy_" .. classId)
+			if row and row:IsA("TextButton") then
+				local info = ClassConfig.get(classId)
+				local price = EconomyConfig.priceOf(classId)
+				if owns(classId) then
+					row.Text = info.nameZh .. "   已拥有，点选"
+				elseif price <= 0 then
+					row.Text = info.nameZh .. "   免费"
+				else
+					row.Text = info.nameZh .. "   " .. tostring(price) .. " 积分"
+				end
+			end
+		end
+	end
+
 	local function refresh()
 		local phase = tostring(state:GetAttribute("Phase") or "Lobby")
-		top.Phase.Text = string.format("%s   第 %s 层", phaseNames[phase] or phase, tostring(state:GetAttribute("Floor") or 0))
+		top.Phase.Text = string.format("%s    第 %s 层", phaseNames[phase] or phase, tostring(state:GetAttribute("Floor") or 0))
 		local timer = tonumber(state:GetAttribute("Timer")) or 0
 		if phase == "CollapseWarning" or phase == "Interfloor" or phase == "Descent" then
 			top.Timer.Text = "计时  " .. tostring(timer)
@@ -3965,6 +5091,7 @@ function HudController.start()
 		setMeter(left["缆绳"], tonumber(state:GetAttribute("Cable")) or 0, 100)
 		setMeter(left["稳定"], tonumber(state:GetAttribute("Stability")) or 0, 100)
 
+		right.Points.Text = "积分  " .. tostring(player:GetAttribute("Points") or 0)
 		right.Exits.Text = string.format("出舱  %s / %s", tostring(state:GetAttribute("ExitsLeft")), tostring(state:GetAttribute("ExitsMax")))
 		local carrying = player:GetAttribute("Carrying")
 		local weight = player:GetAttribute("CarriedWeight") or 0
@@ -3973,20 +5100,44 @@ function HudController.start()
 		else
 			right.Carry.Text = "负重  空手"
 		end
-		right.Class.Text = "职业  " .. tostring(player:GetAttribute("ClassId") or "")
+		right.Class.Text = "职业  " .. ClassConfig.get(tostring(player:GetAttribute("ClassId") or "Hauler")).nameZh
 		msg.Text = tostring(state:GetAttribute("Message") or "")
 
+		local roomId = tonumber(player:GetAttribute("RoomId")) or 0
+		local inLobby = phase == "Lobby"
+		shopBtn.Visible = inLobby
+		room.Visible = inLobby and roomId > 0
+		if room.Visible then
+			local host = player:GetAttribute("RoomHost") == true
+			room.Head.Text = "房间 " .. tostring(roomId)
+			room.Body.Text = string.format("%s\n%d / %d", tostring(player:GetAttribute("RoomNames") or ""), tonumber(player:GetAttribute("RoomCount")) or 0, tonumber(player:GetAttribute("RoomCapacity")) or 0)
+			startBtn.Visible = host
+			for i = 1, 4 do
+				local cap = room:FindFirstChild("Cap" .. i)
+				if cap and cap:IsA("GuiObject") then
+					cap.Visible = host
+				end
+			end
+			capLabel.Visible = host
+		end
+		if not inLobby then
+			shop.Visible = false
+		end
+		refreshShop()
+
+		local member = roomId > 0 or phase == "Lobby"
 		if phase == "Results" then
 			overlay.Visible = true
 			overlay.Head.Text = if state:GetAttribute("Outcome") == "Failed" then "撤离失败" else "航段结算"
 			overlay.Body.Text = string.format(
-				"得分  %s\n物资  %s\n缆绳  %s\n\n%s",
+				"得分  %s\n物资  %s\n缆绳  %s\n积分  %s\n\n%s",
 				tostring(state:GetAttribute("Score")),
 				tostring(state:GetAttribute("LootValue")),
 				tostring(state:GetAttribute("Cable")),
+				tostring(player:GetAttribute("Points") or 0),
 				tostring(state:GetAttribute("Message"))
 			)
-			btnA.Text = "返回大厅，再次下潜"
+			btnA.Text = "返回大厅"
 			btnA.Visible = true
 			btnB.Visible = false
 		elseif phase == "Interfloor" then
@@ -4000,27 +5151,29 @@ function HudController.start()
 		else
 			overlay.Visible = false
 		end
+		local _ = member
 	end
 
 	state.AttributeChanged:Connect(refresh)
-	player:GetAttributeChangedSignal("Carrying"):Connect(refresh)
-	player:GetAttributeChangedSignal("ClassId"):Connect(refresh)
+	for _, attr in ipairs({ "Carrying", "ClassId", "Points", "OwnedClasses", "ProfileSaved", "ProfileNote", "RoomId", "RoomHost", "RoomCapacity", "RoomCount", "RoomNames", "RoomState" }) do
+		player:GetAttributeChangedSignal(attr):Connect(refresh)
+	end
 	refresh()
 
 	Net.event("Notify").OnClientEvent:Connect(function(text)
 		if typeof(text) == "string" then
 			msg.Text = text
-			msg.TextTransparency = 0
-			TweenService:Create(msg, TweenInfo.new(0.2), { TextTransparency = 0 }):Play()
 		end
 	end)
+
+	local _touch = UserInputService.TouchEnabled
 end
 
 return HudController
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="47">
+        <Item class="ModuleScript" referent="50">
           <Properties>
             <string name="Name">InputController</string>
             <string name="Source"><![CDATA[local UserInputService = game:GetService("UserInputService")
@@ -4065,7 +5218,7 @@ return InputController
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="48">
+        <Item class="ModuleScript" referent="51">
           <Properties>
             <string name="Name">IntroController</string>
             <string name="Source"><![CDATA[local Players = game:GetService("Players")
@@ -4108,22 +5261,228 @@ function IntroController.start()
 	sub.TextScaled = true
 	sub.Parent = veil
 
-	task.delay(1.4, function()
-		TweenService:Create(veil, TweenInfo.new(1.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
-		TweenService:Create(title, TweenInfo.new(1.2), { TextTransparency = 1 }):Play()
-		TweenService:Create(sub, TweenInfo.new(1.2), { TextTransparency = 1 }):Play()
-		task.delay(1.7, function()
+	local skip = Instance.new("TextButton")
+	skip.Size = UDim2.fromOffset(140, 46)
+	skip.Position = UDim2.new(0.5, -70, 0.72, 0)
+	skip.BackgroundColor3 = Color3.fromRGB(24, 26, 28)
+	skip.BackgroundTransparency = 0.2
+	skip.Text = "跳过"
+	skip.TextColor3 = Color3.fromRGB(230, 224, 210)
+	skip.Font = Enum.Font.GothamBold
+	skip.TextScaled = true
+	skip.Parent = veil
+
+	local closed = false
+	local function close()
+		if closed then
+			return
+		end
+		closed = true
+		TweenService:Create(veil, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
+		TweenService:Create(title, TweenInfo.new(0.4), { TextTransparency = 1 }):Play()
+		TweenService:Create(sub, TweenInfo.new(0.4), { TextTransparency = 1 }):Play()
+		task.delay(0.7, function()
 			gui:Destroy()
 		end)
-	end)
+	end
+	skip.MouseButton1Click:Connect(close)
+	task.delay(1.6, close)
 end
 
 return IntroController
 ]]></string>
           </Properties>
         </Item>
+        <Item class="ModuleScript" referent="52">
+          <Properties>
+            <string name="Name">StoryController</string>
+            <string name="Source"><![CDATA[-- Opening beat when a match starts. Skip is available on every device.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local StoryController = {}
+
+local BEATS = {
+	"缆绳还热着。大楼又往下沉了一寸。",
+	"The Rig 是唯一还能回去的路。",
+	"这一层是废弃写字楼。物资要搬回货舱才算数。",
+	"警报响起之前，回到电梯。",
+}
+
+function StoryController.start()
+	local player = Players.LocalPlayer
+	local state = ReplicatedStorage:WaitForChild("RunState")
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "StoryBeat"
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	gui.DisplayOrder = 30
+	gui.Enabled = false
+	gui.Parent = player:WaitForChild("PlayerGui")
+
+	local veil = Instance.new("Frame")
+	veil.BackgroundColor3 = Color3.fromRGB(4, 6, 8)
+	veil.BackgroundTransparency = 0.22
+	veil.Size = UDim2.fromScale(1, 1)
+	veil.BorderSizePixel = 0
+	veil.Parent = gui
+
+	local line = Instance.new("TextLabel")
+	line.BackgroundTransparency = 1
+	line.Size = UDim2.new(0.78, 0, 0, 64)
+	line.Position = UDim2.new(0.11, 0, 0.42, 0)
+	line.Font = Enum.Font.GothamMedium
+	line.TextColor3 = Color3.fromRGB(232, 220, 190)
+	line.TextScaled = true
+	line.Text = ""
+	line.Parent = veil
+
+	local skip = Instance.new("TextButton")
+	skip.Size = UDim2.fromOffset(148, 48)
+	skip.Position = UDim2.new(0.5, -74, 0.78, 0)
+	skip.BackgroundColor3 = Color3.fromRGB(28, 32, 34)
+	skip.BackgroundTransparency = 0.15
+	skip.Text = "跳过"
+	skip.TextColor3 = Color3.fromRGB(236, 230, 214)
+	skip.Font = Enum.Font.GothamBold
+	skip.TextScaled = true
+	skip.Parent = veil
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 12)
+	corner.Parent = skip
+
+	local token = 0
+	local function hide()
+		token += 1
+		gui.Enabled = false
+	end
+	skip.MouseButton1Click:Connect(hide)
+
+	local function play()
+		token += 1
+		local mine = token
+		gui.Enabled = true
+		task.spawn(function()
+			for _, text in ipairs(BEATS) do
+				if mine ~= token then
+					return
+				end
+				line.TextTransparency = 1
+				line.Text = text
+				TweenService:Create(line, TweenInfo.new(0.35), { TextTransparency = 0 }):Play()
+				task.wait(1.7)
+			end
+			if mine == token then
+				hide()
+			end
+		end)
+	end
+
+	state:GetAttributeChangedSignal("Phase"):Connect(function()
+		if tostring(state:GetAttribute("Phase")) == "Descent" then
+			play()
+		else
+			hide()
+		end
+	end)
+end
+
+return StoryController
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="53">
+          <Properties>
+            <string name="Name">TouchController</string>
+            <string name="Source"><![CDATA[-- On-screen controls for phone and iPad. Desktop keeps keyboard; touch devices get the same actions as buttons.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+
+local Net = require(ReplicatedStorage.Shared.Net)
+
+local TouchController = {}
+
+local function makeButton(parent: Instance, name: string, text: string, position: UDim2): TextButton
+	local button = Instance.new("TextButton")
+	button.Name = name
+	button.Size = UDim2.fromOffset(78, 78)
+	button.Position = position
+	button.AnchorPoint = Vector2.new(1, 1)
+	button.BackgroundColor3 = Color3.fromRGB(16, 18, 20)
+	button.BackgroundTransparency = 0.28
+	button.Text = text
+	button.TextColor3 = Color3.fromRGB(236, 230, 214)
+	button.Font = Enum.Font.GothamBold
+	button.TextScaled = true
+	button.AutoButtonColor = true
+	button.Parent = parent
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(1, 0)
+	corner.Parent = button
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.fromRGB(214, 196, 150)
+	stroke.Transparency = 0.4
+	stroke.Parent = button
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft = UDim.new(0, 8)
+	pad.PaddingRight = UDim.new(0, 8)
+	pad.PaddingTop = UDim.new(0, 16)
+	pad.PaddingBottom = UDim.new(0, 16)
+	pad.Parent = button
+	return button
+end
+
+function TouchController.start()
+	if not UserInputService.TouchEnabled then
+		return
+	end
+	local player = Players.LocalPlayer
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "TouchControls"
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	gui.DisplayOrder = 15
+	gui.Parent = player:WaitForChild("PlayerGui")
+	pcall(function()
+		gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
+	end)
+
+	local interact = makeButton(gui, "Interact", "交互", UDim2.new(1, -24, 1, -28))
+	local drop = makeButton(gui, "Drop", "放下", UDim2.new(1, -112, 1, -28))
+	local flash = makeButton(gui, "Flash", "手电", UDim2.new(1, -24, 1, -116))
+	local sprint = makeButton(gui, "Sprint", "冲刺", UDim2.new(1, -112, 1, -116))
+
+	interact.MouseButton1Click:Connect(function()
+		Net.event("Interact"):FireServer()
+	end)
+	drop.MouseButton1Click:Connect(function()
+		Net.event("Drop"):FireServer()
+	end)
+	local flashlight = false
+	flash.MouseButton1Click:Connect(function()
+		flashlight = not flashlight
+		Net.event("SetFlashlight"):FireServer(flashlight)
+		flash.BackgroundTransparency = if flashlight then 0.05 else 0.28
+	end)
+	sprint.MouseButton1Down:Connect(function()
+		Net.event("SetSprint"):FireServer(true)
+	end)
+	sprint.MouseButton1Up:Connect(function()
+		Net.event("SetSprint"):FireServer(false)
+	end)
+	sprint.MouseLeave:Connect(function()
+		Net.event("SetSprint"):FireServer(false)
+	end)
+end
+
+return TouchController
+]]></string>
+          </Properties>
+        </Item>
       </Item>
-      <Item class="LocalScript" referent="49">
+      <Item class="LocalScript" referent="54">
         <Properties>
           <string name="Name">Main</string>
           <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -4138,6 +5497,8 @@ require(Controllers:WaitForChild("HudController")).start()
 require(Controllers:WaitForChild("InputController")).start()
 require(Controllers:WaitForChild("CameraController")).start()
 require(Controllers:WaitForChild("AudioController")).start()
+require(Controllers:WaitForChild("TouchController")).start()
+require(Controllers:WaitForChild("StoryController")).start()
 
 print("[SUBSIDENCE 999] client ready")
 ]]></string>
@@ -4145,7 +5506,7 @@ print("[SUBSIDENCE 999] client ready")
       </Item>
     </Item>
   </Item>
-  <Item class="Workspace" referent="50">
+  <Item class="Workspace" referent="55">
     <Properties>
       <string name="Name">Workspace</string>
       <float name="FallenPartsDestroyHeight">-80</float>

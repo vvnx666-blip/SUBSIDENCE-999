@@ -39,7 +39,7 @@ function GameStateService.init()
 	state:SetAttribute("Timer", 0)
 	state:SetAttribute("Score", 0)
 	state:SetAttribute("LootValue", 0)
-	state:SetAttribute("Message", "在大厅选择职业，走进电梯，按 E 准备。")
+	state:SetAttribute("Message", "选择职业，走进光圈组队。房主开始后进入电梯。")
 	state:SetAttribute("ThreatAwake", false)
 	state:SetAttribute("ContinueVotes", 0)
 end

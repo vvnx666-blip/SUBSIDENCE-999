@@ -98,6 +98,8 @@ function ElevatorSystem.build(parent: Instance)
 	-- slit as sibling so door tween stays simple
 	local slitL = WorldKit.part(rig, "DoorSlitL", Vector3.new(1.3, 2.1, 0.08), CFrame.new(-1.7, 6.4, -0.74), Color3.fromRGB(20, 28, 30), Enum.Material.Glass, { Transparency = 0.4, CanCollide = false })
 	local slitR = WorldKit.part(rig, "DoorSlitR", Vector3.new(1.3, 2.1, 0.08), CFrame.new(1.7, 6.4, -0.74), Color3.fromRGB(20, 28, 30), Enum.Material.Glass, { Transparency = 0.4, CanCollide = false })
+	slitL.CanCollide = false
+	slitR.CanCollide = false
 	slitL:SetAttribute("DoorFollow", "L")
 	slitR:SetAttribute("DoorFollow", "R")
 
@@ -109,7 +111,7 @@ function ElevatorSystem.build(parent: Instance)
 
 	lever = WorldKit.part(cabin, "Lever", Vector3.new(0.4, 1.6, 0.4), CFrame.new(5.6, 3.6, -13.6), Color3.fromRGB(180, 48, 36), Enum.Material.Metal)
 	WorldKit.part(cabin, "Panel", Vector3.new(1.6, 2.4, 0.2), CFrame.new(5.6, 5.4, -14.9), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
-	WorldKit.billboard(lever, "E  拉闸", Color3.fromRGB(255, 210, 120), Vector2.new(120, 28))
+	WorldKit.billboard(lever, "交互  拉闸", Color3.fromRGB(255, 210, 120), Vector2.new(120, 28))
 
 	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(236, 240, 220), Enum.Material.Neon)
 	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 3.2, 24)

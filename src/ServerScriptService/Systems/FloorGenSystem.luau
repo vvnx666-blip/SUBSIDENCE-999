@@ -30,8 +30,10 @@ local function ceilingLamp(parent: Instance, x: number, z: number, dead: boolean
 	return fixture
 end
 
+local FLOOR_TOP = 0.6
+
 local function desk(parent: Instance, x: number, z: number, yaw: number)
-	local cf = CFrame.new(x, 1.35, z) * CFrame.Angles(0, yaw, 0)
+	local cf = CFrame.new(x, 1.35 + FLOOR_TOP - 0.2, z) * CFrame.Angles(0, yaw, 0)
 	WorldKit.part(parent, "Desk", Vector3.new(4.2, 0.18, 2.1), cf, WOOD, Enum.Material.Wood)
 	WorldKit.part(parent, "DeskLeg", Vector3.new(0.18, 2.4, 1.8), cf * CFrame.new(-1.8, -1.2, 0), METAL, Enum.Material.Metal)
 	WorldKit.part(parent, "DeskLeg", Vector3.new(0.18, 2.4, 1.8), cf * CFrame.new(1.8, -1.2, 0), METAL, Enum.Material.Metal)
@@ -44,24 +46,24 @@ local function desk(parent: Instance, x: number, z: number, yaw: number)
 end
 
 local function cabinet(parent: Instance, x: number, z: number)
-	WorldKit.part(parent, "Cabinet", Vector3.new(2.2, 4.4, 1.3), CFrame.new(x, 2.3, z), RUST, Enum.Material.CorrodedMetal)
-	WorldKit.part(parent, "CabinetLip", Vector3.new(2.3, 0.12, 1.4), CFrame.new(x, 4.55, z), METAL, Enum.Material.Metal)
+	WorldKit.part(parent, "Cabinet", Vector3.new(2.2, 4.4, 1.3), CFrame.new(x, 2.7, z), RUST, Enum.Material.CorrodedMetal)
+	WorldKit.part(parent, "CabinetLip", Vector3.new(2.3, 0.12, 1.4), CFrame.new(x, 4.95, z), METAL, Enum.Material.Metal)
 end
 
 local function cubicle(parent: Instance, x: number, z: number)
-	WorldKit.part(parent, "CubicleA", Vector3.new(5.2, 3.4, 0.16), CFrame.new(x, 1.8, z - 2.2), Color3.fromRGB(92, 96, 90), Enum.Material.Fabric)
-	WorldKit.part(parent, "CubicleB", Vector3.new(0.16, 3.4, 4.4), CFrame.new(x - 2.5, 1.8, z), Color3.fromRGB(88, 92, 86), Enum.Material.Fabric)
+	WorldKit.part(parent, "CubicleA", Vector3.new(5.2, 3.4, 0.16), CFrame.new(x, 2.2, z - 2.2), Color3.fromRGB(92, 96, 90), Enum.Material.Fabric)
+	WorldKit.part(parent, "CubicleB", Vector3.new(0.16, 3.4, 4.4), CFrame.new(x - 2.5, 2.2, z), Color3.fromRGB(88, 92, 86), Enum.Material.Fabric)
 	desk(parent, x, z, 0)
 end
 
 local function debris(parent: Instance, x: number, z: number)
-	WorldKit.part(parent, "Rubble", Vector3.new(2.4, 0.7, 1.8), CFrame.new(x, 0.45, z) * CFrame.Angles(0, 0.4, 0.1), Color3.fromRGB(110, 104, 96), Enum.Material.Slate)
-	WorldKit.wedge(parent, "Chunk", Vector3.new(1.4, 0.8, 1.2), CFrame.new(x + 1.1, 0.5, z - 0.6) * CFrame.Angles(0, 1.1, 0), Color3.fromRGB(96, 90, 84), Enum.Material.Concrete)
-	WorldKit.part(parent, "Rebar", Vector3.new(0.12, 0.12, 2.6), CFrame.new(x - 0.4, 0.7, z) * CFrame.Angles(0.3, 0.8, 0), Color3.fromRGB(70, 48, 36), Enum.Material.CorrodedMetal)
+	WorldKit.part(parent, "Rubble", Vector3.new(2.4, 0.7, 1.8), CFrame.new(x, 0.85, z) * CFrame.Angles(0, 0.4, 0.1), Color3.fromRGB(110, 104, 96), Enum.Material.Slate)
+	WorldKit.wedge(parent, "Chunk", Vector3.new(1.4, 0.8, 1.2), CFrame.new(x + 1.1, 0.9, z - 0.6) * CFrame.Angles(0, 1.1, 0), Color3.fromRGB(96, 90, 84), Enum.Material.Concrete)
+	WorldKit.part(parent, "Rebar", Vector3.new(0.12, 0.12, 2.6), CFrame.new(x - 0.4, 1.1, z) * CFrame.Angles(0.3, 0.8, 0), Color3.fromRGB(70, 48, 36), Enum.Material.CorrodedMetal)
 end
 
 local function glassShard(parent: Instance, x: number, z: number)
-	local shard = WorldKit.part(parent, "Glass", Vector3.new(1.6, 0.08, 1.1), CFrame.new(x, 0.12, z) * CFrame.Angles(0, math.random(), 0), Color3.fromRGB(170, 190, 190), Enum.Material.Glass, {
+	local shard = WorldKit.part(parent, "Glass", Vector3.new(1.6, 0.08, 1.1), CFrame.new(x, 0.66, z) * CFrame.Angles(0, math.random(), 0), Color3.fromRGB(170, 190, 190), Enum.Material.Glass, {
 		Transparency = 0.35,
 		CanCollide = false,
 	})
@@ -91,16 +93,18 @@ function FloorGenSystem.build(floorIndex: number): Model
 	current = floor
 
 	-- Footprint: X -32..40, Z 2..98
-	WorldKit.part(floor, "Carpet", Vector3.new(74, 0.4, 98), CFrame.new(4, 0.0, 50), CARPET, Enum.Material.Fabric)
+	-- Top sits at Y 0.6, matching the elevator floor so the doorway is walkable.
+	WorldKit.part(floor, "Carpet", Vector3.new(74, 0.4, 98), CFrame.new(4, 0.4, 50), CARPET, Enum.Material.Fabric)
+	WorldKit.part(floor, "Threshold", Vector3.new(12, 0.4, 4.2), CFrame.new(0, 0.4, 0.4), Color3.fromRGB(88, 90, 92), Enum.Material.DiamondPlate)
 	WorldKit.part(floor, "Ceil", Vector3.new(74, 0.4, 98), CFrame.new(4, 13.0, 50), CEILING, Enum.Material.Concrete)
 
 	-- Outer shell
 	wall(floor, "West", Vector3.new(1, 13, 98), CFrame.new(-33, 6.5, 50), true)
 	wall(floor, "East", Vector3.new(1, 13, 98), CFrame.new(41, 6.5, 50))
 	wall(floor, "North", Vector3.new(74, 13, 1), CFrame.new(4, 6.5, 99), true)
-	-- South wall with elevator gap
-	wall(floor, "SouthL", Vector3.new(26, 13, 1), CFrame.new(-20, 6.5, 1.6))
-	wall(floor, "SouthR", Vector3.new(32, 13, 1), CFrame.new(24.5, 6.5, 1.6), true)
+	-- South wall with a wide elevator gap so the open doors are a walkable exit.
+	wall(floor, "SouthL", Vector3.new(24, 13, 1), CFrame.new(-21, 6.5, 1.6))
+	wall(floor, "SouthR", Vector3.new(30, 13, 1), CFrame.new(26, 6.5, 1.6), true)
 
 	-- Vestibule
 	wall(floor, "VestL", Vector3.new(1, 13, 14), CFrame.new(-10, 6.5, 9))
@@ -131,9 +135,9 @@ function FloorGenSystem.build(floorIndex: number): Model
 	-- Break room west, Z 18-40
 	wall(floor, "BreakN", Vector3.new(26, 13, 1), CFrame.new(-19, 6.5, 40.5))
 	wall(floor, "BreakS", Vector3.new(26, 13, 1), CFrame.new(-19, 6.5, 17.5), true)
-	WorldKit.part(floor, "Counter", Vector3.new(8, 2.2, 1.6), CFrame.new(-24, 1.2, 28), Color3.fromRGB(78, 80, 76), Enum.Material.Marble)
-	WorldKit.part(floor, "Fridge", Vector3.new(2.2, 5.2, 2.2), CFrame.new(-29, 2.7, 22), Color3.fromRGB(150, 154, 150), Enum.Material.Metal)
-	WorldKit.part(floor, "Table", Vector3.new(4, 0.2, 4), CFrame.new(-16, 1.6, 30), WOOD, Enum.Material.Wood)
+	WorldKit.part(floor, "Counter", Vector3.new(8, 2.2, 1.6), CFrame.new(-24, 1.6, 28), Color3.fromRGB(78, 80, 76), Enum.Material.Marble)
+	WorldKit.part(floor, "Fridge", Vector3.new(2.2, 5.2, 2.2), CFrame.new(-29, 3.1, 22), Color3.fromRGB(150, 154, 150), Enum.Material.Metal)
+	WorldKit.part(floor, "Table", Vector3.new(4, 0.2, 4), CFrame.new(-16, 2.0, 30), WOOD, Enum.Material.Wood)
 	cabinet(floor, -28, 36)
 	ceilingLamp(floor, -18, 28, false)
 	glassShard(floor, -14, 24)
@@ -144,7 +148,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	cabinet(floor, -28, 50)
 	cabinet(floor, -28, 56)
 	cabinet(floor, -28, 62)
-	WorldKit.part(floor, "Shelf", Vector3.new(8, 5, 1.2), CFrame.new(-18, 2.6, 68), METAL, Enum.Material.Metal)
+	WorldKit.part(floor, "Shelf", Vector3.new(8, 5, 1.2), CFrame.new(-18, 3.0, 68), METAL, Enum.Material.Metal)
 	ceilingLamp(floor, -18, 56, false)
 	debris(floor, -12, 60)
 
@@ -167,7 +171,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	wall(floor, "MgrE", Vector3.new(1, 13, 21), CFrame.new(28, 6.5, 60))
 	desk(floor, 16, 62, math.pi)
 	cabinet(floor, 24, 66)
-	WorldKit.part(floor, "Sofa", Vector3.new(5, 1.4, 2), CFrame.new(12, 0.9, 54), Color3.fromRGB(62, 48, 44), Enum.Material.Fabric)
+	WorldKit.part(floor, "Sofa", Vector3.new(5, 1.4, 2), CFrame.new(12, 1.3, 54), Color3.fromRGB(62, 48, 44), Enum.Material.Fabric)
 	ceilingLamp(floor, 16, 60, false)
 
 	-- Server room north
@@ -177,13 +181,13 @@ function FloorGenSystem.build(floorIndex: number): Model
 	wall(floor, "SrvSL", Vector3.new(10, 13, 1), CFrame.new(-8, 6.5, 74), true)
 	wall(floor, "SrvSR", Vector3.new(12, 13, 1), CFrame.new(10, 6.5, 74))
 	for i = 0, 3 do
-		local rack = WorldKit.part(floor, "Rack", Vector3.new(2, 7, 3.2), CFrame.new(-8 + i * 4.2, 3.6, 88), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
-		local led = WorldKit.part(floor, "Led", Vector3.new(0.2, 0.2, 0.2), CFrame.new(-8 + i * 4.2, 6.4, 86.3), Color3.fromRGB(40, 200, 90), Enum.Material.Neon, { CanCollide = false })
+		local rack = WorldKit.part(floor, "Rack", Vector3.new(2, 7, 3.2), CFrame.new(-8 + i * 4.2, 4.0, 88), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
+		local led = WorldKit.part(floor, "Led", Vector3.new(0.2, 0.2, 0.2), CFrame.new(-8 + i * 4.2, 6.8, 86.3), Color3.fromRGB(40, 200, 90), Enum.Material.Neon, { CanCollide = false })
 		WorldKit.pointLight(led, Color3.fromRGB(40, 180, 90), 0.4, 6)
 		rack:SetAttribute("Rack", true)
 	end
 	ceilingLamp(floor, 0, 86, false)
-	local threatNest = WorldKit.part(floor, "ThreatNest", Vector3.new(2, 0.2, 2), CFrame.new(8, 0.3, 92), Color3.fromRGB(20, 8, 8), Enum.Material.SmoothPlastic, { Transparency = 1, CanCollide = false })
+	local threatNest = WorldKit.part(floor, "ThreatNest", Vector3.new(2, 0.2, 2), CFrame.new(8, 0.7, 92), Color3.fromRGB(20, 8, 8), Enum.Material.SmoothPlastic, { Transparency = 1, CanCollide = false })
 	threatNest:SetAttribute("ThreatNest", true)
 
 	-- Collapsed annex
@@ -200,7 +204,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 
 	-- Ceiling holes / hanging tiles
 	WorldKit.part(floor, "HangTile", Vector3.new(3.2, 0.12, 2.4), CFrame.new(0, 11.2, 40) * CFrame.Angles(0.4, 0.2, 0.1), CEILING, Enum.Material.Concrete)
-	WorldKit.wedge(floor, "FallenTile", Vector3.new(2.4, 0.15, 2.2), CFrame.new(2, 0.3, 42), CEILING, Enum.Material.Concrete)
+	WorldKit.wedge(floor, "FallenTile", Vector3.new(2.4, 0.15, 2.2), CFrame.new(2, 0.7, 42), CEILING, Enum.Material.Concrete)
 
 	-- Loot markers
 	local markers = {
@@ -229,7 +233,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	folder.Name = "LootMarkers"
 	folder.Parent = floor
 	for i, marker in ipairs(markers) do
-		local m = WorldKit.part(folder, "M" .. i, Vector3.new(0.4, 0.4, 0.4), CFrame.new(marker.x, 1.2, marker.z), Color3.new(1, 1, 1), Enum.Material.SmoothPlastic, {
+		local m = WorldKit.part(folder, "M" .. i, Vector3.new(0.4, 0.4, 0.4), CFrame.new(marker.x, 1.5, marker.z), Color3.new(1, 1, 1), Enum.Material.SmoothPlastic, {
 			Transparency = 1,
 			CanCollide = false,
 		})
@@ -247,23 +251,28 @@ function FloorGenSystem.build(floorIndex: number): Model
 	-- Wear, trim, and ceiling services so the floor reads as a finished interior.
 	for _, z in ipairs({ 12, 28, 44, 60, 76, 90 }) do
 		WorldKit.part(floor, "CableTray", Vector3.new(1.2, 0.18, 14), CFrame.new(0, 12.2, z), Color3.fromRGB(62, 64, 66), Enum.Material.Metal)
-		WorldKit.part(floor, "BaseL", Vector3.new(0.18, 0.45, 12), CFrame.new(-4.9, 0.4, z), Color3.fromRGB(48, 44, 40), Enum.Material.Wood)
-		WorldKit.part(floor, "BaseR", Vector3.new(0.18, 0.45, 12), CFrame.new(4.9, 0.4, z), Color3.fromRGB(48, 44, 40), Enum.Material.Wood)
+		WorldKit.part(floor, "BaseL", Vector3.new(0.18, 0.45, 12), CFrame.new(-4.9, 0.82, z), Color3.fromRGB(48, 44, 40), Enum.Material.Wood)
+		WorldKit.part(floor, "BaseR", Vector3.new(0.18, 0.45, 12), CFrame.new(4.9, 0.82, z), Color3.fromRGB(48, 44, 40), Enum.Material.Wood)
 	end
 	for i = 1, 8 do
-		local stain = WorldKit.part(floor, "Stain", Vector3.new(2.4, 0.05, 1.6), CFrame.new(-8 + i * 3, 0.24, 18 + i * 7), Color3.fromRGB(42, 40, 36), Enum.Material.Mud, { CanCollide = false })
+		local stain = WorldKit.part(floor, "Stain", Vector3.new(2.4, 0.05, 1.6), CFrame.new(-8 + i * 3, 0.64, 18 + i * 7), Color3.fromRGB(42, 40, 36), Enum.Material.Mud, { CanCollide = false })
 		stain.Transparency = 0.35
 	end
 	WorldKit.part(floor, "Pipe", Vector3.new(0.28, 0.28, 40), CFrame.new(-4.6, 11.6, 40), Color3.fromRGB(88, 62, 42), Enum.Material.CorrodedMetal)
 	WorldKit.part(floor, "Pipe", Vector3.new(0.22, 0.22, 36), CFrame.new(4.6, 11.4, 42), Color3.fromRGB(70, 74, 76), Enum.Material.Metal)
 	for _, x in ipairs({ -22, -14, 18, 26 }) do
-		WorldKit.part(floor, "Paper", Vector3.new(1.1, 0.04, 0.8), CFrame.new(x, 0.26, 32) * CFrame.Angles(0, x, 0), Color3.fromRGB(196, 190, 170), Enum.Material.Cardboard, { CanCollide = false })
+		WorldKit.part(floor, "Paper", Vector3.new(1.1, 0.04, 0.8), CFrame.new(x, 0.66, 32) * CFrame.Angles(0, x, 0), Color3.fromRGB(196, 190, 170), Enum.Material.Cardboard, { CanCollide = false })
 	end
-	local crateA = WorldKit.part(floor, "CrateDress", Vector3.new(2.2, 1.8, 1.8), CFrame.new(-26, 1.1, 48), Color3.fromRGB(112, 86, 52), Enum.Material.Wood)
+	local crateA = WorldKit.part(floor, "CrateDress", Vector3.new(2.2, 1.8, 1.8), CFrame.new(-26, 1.5, 48), Color3.fromRGB(112, 86, 52), Enum.Material.Wood)
 	WorldKit.part(floor, "CrateBand", Vector3.new(2.3, 0.12, 1.9), crateA.CFrame * CFrame.new(0, 0.4, 0), Color3.fromRGB(70, 74, 78), Enum.Material.Metal)
-	WorldKit.part(floor, "CrateDress", Vector3.new(2.0, 1.6, 1.6), CFrame.new(36, 1.0, 78), Color3.fromRGB(104, 80, 48), Enum.Material.Wood)
+	WorldKit.part(floor, "CrateDress", Vector3.new(2.0, 1.6, 1.6), CFrame.new(36, 1.4, 78), Color3.fromRGB(104, 80, 48), Enum.Material.Wood)
 
-	-- Existing crates and debris are already built from parts above.
+	local dressed, dressErr = pcall(function()
+		require(script.Parent.SetDress).floor(floor)
+	end)
+	if not dressed then
+		warn("[SUBSIDENCE 999] floor dress failed: ", dressErr)
+	end
 
 	floor:SetAttribute("FloorIndex", floorIndex)
 	return floor

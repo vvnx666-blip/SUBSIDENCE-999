@@ -20,6 +20,8 @@ local function sizeOf(item): Vector3
 	return Vector3.new(item.size[1], item.size[2], item.size[3])
 end
 
+local dressLoot: (Model, BasePart, string) -> ()
+
 function LootSystem.clear()
 	for _, model in ipairs(live) do
 		if model.Parent then
@@ -71,7 +73,9 @@ function LootSystem.spawn(itemId: string, position: Vector3): Model?
 	model:SetAttribute("Stowed", false)
 	model:SetAttribute("CarriedBy", 0)
 
-	local body = WorldKit.part(model, "Body", sizeOf(item), CFrame.new(position), colorOf(item), Enum.Material.Metal)
+	local size = sizeOf(item)
+	local floorY = 0.6 + size.Y * 0.5 + 0.02
+	local body = WorldKit.part(model, "Body", size, CFrame.new(position.X, floorY, position.Z), colorOf(item), Enum.Material.Metal)
 	body.Anchored = true
 	if item.id == "blade" or item.id == "drive" or item.id == "water" or item.id == "toolbox" or item.id == "battery" or item.id == "medkit" then
 		body.Material = Enum.Material.Metal
@@ -80,13 +84,55 @@ function LootSystem.spawn(itemId: string, position: Vector3): Model?
 	elseif item.id == "binder" then
 		body.Material = Enum.Material.Cardboard
 	end
-	local glow = WorldKit.pointLight(body, colorOf(item), 0.35, 6)
+	dressLoot(model, body, item.id)
+	local glow = WorldKit.pointLight(body, colorOf(item), 0.28, 5)
 	glow.Shadows = false
-	WorldKit.billboard(body, item.nameZh .. "  " .. tostring(item.weight) .. "kg", Color3.fromRGB(230, 220, 190), Vector2.new(150, 28))
+	local label = WorldKit.billboard(body, item.nameZh .. "  " .. tostring(item.weight) .. "kg", Color3.fromRGB(230, 220, 190), Vector2.new(150, 28))
+	label.MaxDistance = 16
+	label.AlwaysOnTop = false
 	model.PrimaryPart = body
 	model.Parent = FloorGenSystem.current() or workspace
 	table.insert(live, model)
 	return model
+end
+
+local function addDetail(model: Model, body: BasePart, name: string, size: Vector3, offset: CFrame, color: Color3, material: Enum.Material)
+	local piece = WorldKit.part(model, name, size, body.CFrame * offset, color, material, { CanCollide = false })
+	piece.Massless = true
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = body
+	weld.Part1 = piece
+	weld.Parent = piece
+	return piece
+end
+
+function dressLoot(model: Model, body: BasePart, itemId: string)
+	if itemId == "binder" then
+		addDetail(model, body, "Pages", Vector3.new(1.2, 0.22, 1.55), CFrame.new(0, 0.22, 0), Color3.fromRGB(214, 206, 184), Enum.Material.Cardboard)
+		addDetail(model, body, "Spine", Vector3.new(0.16, 0.42, 1.8), CFrame.new(-0.62, 0.08, 0), Color3.fromRGB(92, 58, 36), Enum.Material.Wood)
+	elseif itemId == "copper" then
+		addDetail(model, body, "Coil", Vector3.new(1.15, 1.15, 1.15), CFrame.new(0, 0.1, 0), Color3.fromRGB(184, 108, 52), Enum.Material.Foil)
+		addDetail(model, body, "Hub", Vector3.new(0.35, 1.35, 0.35), CFrame.new(0, 0.1, 0), Color3.fromRGB(70, 52, 36), Enum.Material.Wood)
+	elseif itemId == "water" then
+		addDetail(model, body, "Cap", Vector3.new(0.7, 0.22, 0.7), CFrame.new(0.4, 1.0, 0), Color3.fromRGB(40, 70, 96), Enum.Material.SmoothPlastic)
+		addDetail(model, body, "Label", Vector3.new(1.4, 0.7, 0.06), CFrame.new(0, 0.1, -0.92), Color3.fromRGB(210, 224, 230), Enum.Material.SmoothPlastic)
+	elseif itemId == "toolbox" then
+		addDetail(model, body, "Handle", Vector3.new(0.9, 0.16, 0.16), CFrame.new(0, 0.68, 0), Color3.fromRGB(40, 40, 42), Enum.Material.Metal)
+		addDetail(model, body, "Latch", Vector3.new(0.28, 0.22, 0.12), CFrame.new(0, 0.1, -0.7), Color3.fromRGB(180, 160, 70), Enum.Material.Metal)
+	elseif itemId == "blade" then
+		addDetail(model, body, "Face", Vector3.new(2.1, 0.08, 1.3), CFrame.new(0, 0.28, 0), Color3.fromRGB(48, 54, 58), Enum.Material.Metal)
+		addDetail(model, body, "Led", Vector3.new(0.16, 0.16, 0.16), CFrame.new(0.9, 0.3, 0.5), Color3.fromRGB(40, 180, 90), Enum.Material.Neon)
+	elseif itemId == "drive" then
+		addDetail(model, body, "Plate", Vector3.new(0.8, 0.06, 1.1), CFrame.new(0, 0.24, 0), Color3.fromRGB(70, 74, 78), Enum.Material.Metal)
+		addDetail(model, body, "Port", Vector3.new(0.35, 0.12, 0.18), CFrame.new(0.3, 0, -0.8), Color3.fromRGB(20, 20, 22), Enum.Material.SmoothPlastic)
+	elseif itemId == "battery" then
+		addDetail(model, body, "TerminalA", Vector3.new(0.28, 0.22, 0.28), CFrame.new(-0.4, 0.7, 0), Color3.fromRGB(180, 60, 48), Enum.Material.Metal)
+		addDetail(model, body, "TerminalB", Vector3.new(0.28, 0.22, 0.28), CFrame.new(0.4, 0.7, 0), Color3.fromRGB(40, 40, 42), Enum.Material.Metal)
+		addDetail(model, body, "Stripe", Vector3.new(1.5, 0.18, 1.12), CFrame.new(0, 0.1, 0), Color3.fromRGB(30, 90, 60), Enum.Material.SmoothPlastic)
+	elseif itemId == "medkit" then
+		addDetail(model, body, "CrossV", Vector3.new(0.18, 0.08, 0.55), CFrame.new(0, 0.4, 0), Color3.fromRGB(180, 40, 40), Enum.Material.SmoothPlastic)
+		addDetail(model, body, "CrossH", Vector3.new(0.55, 0.08, 0.18), CFrame.new(0, 0.4, 0), Color3.fromRGB(180, 40, 40), Enum.Material.SmoothPlastic)
+	end
 end
 
 local function findModelFromPart(part: BasePart): Model?
@@ -135,10 +181,14 @@ function LootSystem.drop(player: Player)
 			model:SetAttribute("CarriedBy", 0)
 			local body = model.PrimaryPart
 			if body and root then
-				body.Anchored = true
-				body.CanCollide = true
-				body.Massless = false
-				model:PivotTo(CFrame.new(root.Position + root.CFrame.LookVector * 3 + Vector3.new(0, -1.2, 0)))
+				for _, piece in ipairs(model:GetDescendants()) do
+					if piece:IsA("BasePart") then
+						piece.Anchored = true
+						piece.Massless = false
+						piece.CanCollide = piece == body
+					end
+				end
+				model:PivotTo(CFrame.new(root.Position + root.CFrame.LookVector * 3 + Vector3.new(0, 0.2, 0)))
 			end
 		end
 	end
@@ -167,9 +217,13 @@ function LootSystem.pickup(player: Player, model: Model): boolean
 		return false
 	end
 
-	body.Anchored = false
-	body.CanCollide = false
-	body.Massless = true
+	for _, piece in ipairs(model:GetDescendants()) do
+		if piece:IsA("BasePart") then
+			piece.Anchored = false
+			piece.CanCollide = false
+			piece.Massless = true
+		end
+	end
 	model:PivotTo(root.CFrame * CFrame.new(0, 0.4, -2.1))
 	local weld = Instance.new("WeldConstraint")
 	weld.Part0 = root

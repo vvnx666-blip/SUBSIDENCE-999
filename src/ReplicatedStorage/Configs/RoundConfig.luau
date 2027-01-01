@@ -8,7 +8,7 @@ local RoundConfig = {
 	AllowContinueAfterExtract = true,
 	RequireAllReady = true,
 	FriendlyFire = false,
-	DataStoreEnabled = false,
+	DataStoreEnabled = true,
 }
 
 function RoundConfig.exitsForMode(): number

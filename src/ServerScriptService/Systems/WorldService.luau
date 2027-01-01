@@ -128,6 +128,8 @@ function WorldService.buildLobby()
 	local trim = Color3.fromRGB(86, 70, 48)
 
 	WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(118, 116, 110), Enum.Material.Concrete)
+	-- Step from the lobby up to the cabin floor.
+	WorldKit.part(lobby, "CabApron", Vector3.new(12, 0.6, 2.4), CFrame.new(0, 0.3, -15.6), Color3.fromRGB(96, 98, 100), Enum.Material.DiamondPlate)
 	WorldKit.part(lobby, "FloorWear", Vector3.new(18, 0.04, 22), CFrame.new(0, 0.03, -28), Color3.fromRGB(96, 90, 82), Enum.Material.Concrete, { CanCollide = false })
 	WorldKit.part(lobby, "Ceiling", Vector3.new(56, 1, 36), CFrame.new(0, 16.5, -34), Color3.fromRGB(86, 84, 80), Enum.Material.Concrete)
 	WorldKit.part(lobby, "Back", Vector3.new(56, 17, 1), CFrame.new(0, 8, -52), wall, Enum.Material.Concrete)
@@ -163,14 +165,14 @@ function WorldService.buildLobby()
 	for _, info in ipairs(classes) do
 		local pad = WorldKit.part(lobby, "Class_" .. info.id, Vector3.new(5, 0.25, 5), CFrame.new(info.x, 0.15, -40), Color3.fromRGB(32, 48, 52), Enum.Material.Metal)
 		pad:SetAttribute("ClassId", info.id)
-		WorldKit.billboard(pad, info.label .. "\nE 选择", Color3.fromRGB(180, 220, 210), Vector2.new(150, 48))
+		WorldKit.billboard(pad, info.label .. "\n交互选择", Color3.fromRGB(180, 220, 210), Vector2.new(150, 48))
 		WorldKit.pointLight(pad, Color3.fromRGB(70, 140, 130), 0.5, 8)
 	end
 
 	local ready = WorldKit.part(lobby, "ReadyConsole", Vector3.new(2.2, 3.2, 1.2), CFrame.new(0, 1.6, -20), Color3.fromRGB(28, 32, 34), Enum.Material.Metal)
 	ready:SetAttribute("ReadyConsole", true)
-	WorldKit.surfaceText(ready, Enum.NormalId.Front, "READY", Color3.fromRGB(140, 230, 170), Color3.fromRGB(8, 12, 10))
-	WorldKit.billboard(ready, "E  准备下潜", Color3.fromRGB(180, 255, 200), Vector2.new(160, 32))
+	WorldKit.surfaceText(ready, Enum.NormalId.Front, "组队", Color3.fromRGB(140, 230, 170), Color3.fromRGB(8, 12, 10))
+	WorldKit.billboard(ready, "走进光圈组队", Color3.fromRGB(180, 255, 200), Vector2.new(160, 32))
 
 	-- Lobby lights
 	for _, x in ipairs({ -16, 0, 16 }) do
@@ -227,6 +229,18 @@ function WorldService.buildLobby()
 	WorldKit.part(lobby, "LobbyCrate", Vector3.new(2.2, 1.8, 1.8), CFrame.new(12.5, 1.0, -29), Color3.fromRGB(124, 90, 54), Enum.Material.Wood)
 	WorldKit.part(lobby, "LobbyDebris", Vector3.new(2.2, 0.7, 1.6), CFrame.new(8, 0.45, -46), Color3.fromRGB(128, 122, 112), Enum.Material.Concrete)
 	WorldKit.wedge(lobby, "LobbyChunk", Vector3.new(1.4, 0.8, 1.2), CFrame.new(9.2, 0.5, -46.6), Color3.fromRGB(118, 112, 104), Enum.Material.Concrete)
+	local dressed, dressErr = pcall(function()
+		require(script.Parent.SetDress).lobby(lobby)
+		local rigModel = ElevatorSystem.model()
+		local cabinModel = ElevatorSystem.cabin()
+		if rigModel and cabinModel then
+			require(script.Parent.SetDress).elevator(rigModel, cabinModel)
+		end
+	end)
+	if not dressed then
+		warn("[SUBSIDENCE 999] lobby dress failed: ", dressErr)
+	end
+	require(script.Parent.MatchService).build(lobby)
 
 	return world
 end

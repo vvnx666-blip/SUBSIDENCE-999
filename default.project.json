@@ -100,6 +100,7 @@
     "Players": {
       "$className": "Players",
       "$properties": {
+        "MaxPlayers": 16,
         "RespawnTime": 3,
         "CharacterAutoLoads": true
       }
