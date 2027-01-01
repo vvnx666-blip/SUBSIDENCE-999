@@ -6,14 +6,23 @@ local Workspace = game:GetService("Workspace")
 
 local CameraController = {}
 
-local CLEARANCE = 0.7
-local WALL_INSET = 0.55
+local CLEARANCE = 0.85
+local SKIN = 0.7
 local CABIN_MIN = 3.2
 local OPEN_MIN = 6.0
 
 local firstPerson = false
 local yaw = 0
 local pitch = 0
+
+local SKIN_DIRS = {
+	Vector3.new(1, 0, 0),
+	Vector3.new(-1, 0, 0),
+	Vector3.new(0, 1, 0),
+	Vector3.new(0, -1, 0),
+	Vector3.new(0, 0, 1),
+	Vector3.new(0, 0, -1),
+}
 
 local function cameraParams(ignore: { Instance }): RaycastParams
 	local params = RaycastParams.new()
@@ -36,7 +45,10 @@ local function isCameraBlocker(part: BasePart): boolean
 		return false
 	end
 	local name = part.Name
-	if name == "CorrPanel" or name == "WainscotL" or name == "WainscotR" or name == "DoorL" or name == "DoorR" or name == "Floor" or name == "Ceiling" or name == "Ceil" or name == "Carpet" then
+	if name == "CorrPanel" or name == "WainscotL" or name == "WainscotR" or name == "Floor" or name == "Ceiling" or name == "Ceil" or name == "Carpet" then
+		return true
+	end
+	if string.sub(name, 1, 4) == "Door" or name == "Header" or name == "Sill" or name == "FrameL" or name == "FrameR" then
 		return true
 	end
 	if part.CanCollide == false then
@@ -62,7 +74,7 @@ local function castHit(origin: Vector3, target: Vector3, ignore: { Instance }): 
 		end
 	end
 	local ok, sphereHit = pcall(function()
-		return Workspace:Spherecast(origin, 0.28, direction, params)
+		return Workspace:Spherecast(origin, 0.32, direction, params)
 	end)
 	if ok then
 		consider(sphereHit)
@@ -72,7 +84,7 @@ local function castHit(origin: Vector3, target: Vector3, ignore: { Instance }): 
 end
 
 local function blocked(position: Vector3, ignore: { Instance }): boolean
-	local parts = Workspace:GetPartBoundsInBox(CFrame.new(position), Vector3.new(0.9, 0.9, 0.9), overlapParams(ignore))
+	local parts = Workspace:GetPartBoundsInBox(CFrame.new(position), Vector3.new(1.1, 1.1, 1.1), overlapParams(ignore))
 	for _, part in ipairs(parts) do
 		if part:IsA("BasePart") and isCameraBlocker(part) then
 			return true
@@ -82,16 +94,16 @@ local function blocked(position: Vector3, ignore: { Instance }): boolean
 end
 
 local function insideCabin(position: Vector3): boolean
-	return position.X > -6.2
-		and position.X < 6.2
-		and position.Z > -14.8
-		and position.Z < -1.2
+	return position.X > -6.4
+		and position.X < 6.4
+		and position.Z > -15.2
+		and position.Z < -1.15
 		and position.Y > -0.5
 		and position.Y < 11
 end
 
 local function inLobby(position: Vector3): boolean
-	return position.Z < -13.2 and position.Z > -52.5 and math.abs(position.X) < 28.5
+	return position.Z < -16.5 and position.Z > -52.2 and math.abs(position.X) < 28.2
 end
 
 local function inCorridor(root: BasePart): boolean
@@ -109,33 +121,48 @@ local function behindPoint(root: BasePart, distance: number): Vector3
 end
 
 local function clampToRoom(position: Vector3, root: BasePart): Vector3
-	if insideCabin(root.Position) then
+	local host = root.Position
+	if insideCabin(host) then
 		return Vector3.new(
-			math.clamp(position.X, -6.05 + WALL_INSET * 0.2, 6.05 - WALL_INSET * 0.2),
-			math.clamp(position.Y, 1.6, 10.0),
-			math.clamp(position.Z, -14.75, -1.7)
+			math.clamp(position.X, -6.05, 6.05),
+			math.clamp(position.Y, 1.45, 10.35),
+			math.clamp(position.Z, -14.35, -1.55)
 		)
 	end
-	if inLobby(root.Position) then
+	if host.Z <= -1.15 and host.Z >= -16.55 and math.abs(host.X) < 8 then
 		return Vector3.new(
-			math.clamp(position.X, -26.4, 26.4),
-			math.clamp(position.Y, 1.5, 14.9),
-			math.clamp(position.Z, -50.5, -16.9)
+			math.clamp(position.X, -6.05, 6.05),
+			math.clamp(position.Y, 1.45, 10.35),
+			math.clamp(position.Z, -16.05, -1.55)
+		)
+	end
+	if inLobby(host) then
+		return Vector3.new(
+			math.clamp(position.X, -26.6, 26.6),
+			math.clamp(position.Y, 0.85, 15.15),
+			math.clamp(position.Z, -50.65, -17.45)
+		)
+	end
+	if host.Z >= -1.0 and host.Z < 2.4 and math.abs(host.X) < 7.2 then
+		return Vector3.new(
+			math.clamp(position.X, -6.2, 6.2),
+			math.clamp(position.Y, 1.45, 11.9),
+			math.clamp(position.Z, 0.55, 15.2)
 		)
 	end
 	local x = position.X
 	local z = position.Z
 	if inCorridor(root) then
-		x = math.clamp(x, -4.45, 4.45)
-		z = math.clamp(z, 2.6, 72.2)
-	elseif root.Position.Z < 16 then
-		x = math.clamp(x, -12.0, 12.0)
-		z = math.clamp(z, -0.2, 15.2)
+		x = math.clamp(x, -4.25, 4.25)
+		z = math.clamp(z, 2.95, 72.0)
+	elseif host.Z < 16 then
+		x = math.clamp(x, -11.85, 11.85)
+		z = math.clamp(z, 2.95, 15.2)
 	else
-		x = math.clamp(x, -31.2, 39.2)
-		z = math.clamp(z, 2.6, 97.0)
+		x = math.clamp(x, -31.55, 39.55)
+		z = math.clamp(z, 2.95, 97.55)
 	end
-	return Vector3.new(x, math.clamp(position.Y, 2.0, 11.2), z)
+	return Vector3.new(x, math.clamp(position.Y, 1.45, 11.95), z)
 end
 
 local function shortenToWall(origin: Vector3, desired: Vector3, ignore: { Instance }): Vector3
@@ -152,10 +179,34 @@ local function shortenToWall(origin: Vector3, desired: Vector3, ignore: { Instan
 	return origin + delta.Unit * math.min(safe, distance)
 end
 
+local function clearSkin(position: Vector3, ignore: { Instance }): Vector3
+	local pos = position
+	local params = cameraParams(ignore)
+	for _ = 1, 3 do
+		local moved = false
+		for _, dir in ipairs(SKIN_DIRS) do
+			local hit = Workspace:Raycast(pos, dir * SKIN, params)
+			if hit and hit.Instance and hit.Instance:IsA("BasePart") and isCameraBlocker(hit.Instance) then
+				local push = SKIN - hit.Distance + 0.04
+				if push > 0 then
+					pos -= dir * push
+					moved = true
+				end
+			end
+		end
+		if not moved then
+			break
+		end
+	end
+	return pos
+end
+
 local function pullOut(position: Vector3, root: BasePart, ignore: { Instance }): Vector3
 	local head = root.Position + Vector3.new(0, 1.5, 0)
 	local pos = clampToRoom(position, root)
 	pos = shortenToWall(head, pos, ignore)
+	pos = clampToRoom(pos, root)
+	pos = clearSkin(pos, ignore)
 	pos = clampToRoom(pos, root)
 	if not blocked(pos, ignore) then
 		return pos
@@ -164,12 +215,14 @@ local function pullOut(position: Vector3, root: BasePart, ignore: { Instance }):
 		local alpha = step / 12
 		local candidate = clampToRoom(pos:Lerp(head, alpha), root)
 		candidate = shortenToWall(head, candidate, ignore)
+		candidate = clearSkin(candidate, ignore)
 		candidate = clampToRoom(candidate, root)
 		if not blocked(candidate, ignore) then
 			return candidate
 		end
 	end
-	return clampToRoom(head, root)
+	local fallback = clearSkin(clampToRoom(head, root), ignore)
+	return clampToRoom(fallback, root)
 end
 
 local function placeThird(root: BasePart, desired: Vector3, ignore: { Instance }): Vector3
@@ -211,12 +264,25 @@ end
 
 local function setLocalHidden(character: Model, hidden: boolean)
 	for _, inst in ipairs(character:GetDescendants()) do
-		if inst:IsA("BasePart") then
-			inst.LocalTransparencyModifier = if hidden then 1 else 0
-		elseif inst:IsA("Decal") then
+		if inst:IsA("BasePart") or inst:IsA("Decal") then
 			inst.LocalTransparencyModifier = if hidden then 1 else 0
 		end
 	end
+end
+
+local function menuOpen(player: Player): boolean
+	local gui = player:FindFirstChild("PlayerGui")
+	local hud = gui and gui:FindFirstChild("SubsidenceHud")
+	if not hud then
+		return false
+	end
+	for _, name in ipairs({ "Room", "Shop", "Overlay" }) do
+		local frame = hud:FindFirstChild(name)
+		if frame and frame:IsA("GuiObject") and frame.Visible then
+			return true
+		end
+	end
+	return false
 end
 
 function CameraController.toggle()
@@ -226,6 +292,9 @@ function CameraController.toggle()
 		local look = camera.CFrame.LookVector
 		yaw = math.atan2(-look.X, -look.Z)
 		pitch = math.asin(math.clamp(look.Y, -0.95, 0.95))
+		if not firstPerson then
+			camera.CameraType = Enum.CameraType.Custom
+		end
 	end
 	UserInputService.MouseBehavior = if firstPerson then Enum.MouseBehavior.LockCenter else Enum.MouseBehavior.Default
 end
@@ -263,7 +332,6 @@ function CameraController.start()
 		if not camera or not character or not root or not root:IsA("BasePart") then
 			return
 		end
-		camera.CameraType = Enum.CameraType.Scriptable
 		if humanoid then
 			camera.CameraSubject = humanoid
 		end
@@ -280,12 +348,20 @@ function CameraController.start()
 		local head = if headPart and headPart:IsA("BasePart") then headPart.Position else root.Position + Vector3.new(0, 1.5, 0)
 
 		if firstPerson then
+			camera.CameraType = Enum.CameraType.Scriptable
+			UserInputService.MouseBehavior = if menuOpen(player) then Enum.MouseBehavior.Default else Enum.MouseBehavior.LockCenter
 			local eye = pullOut(head, root, ignore)
 			local look = CFrame.fromEulerAnglesYXZ(pitch, yaw, 0)
+			local ahead = eye + look.LookVector * 1.2
+			local hit = castHit(eye, ahead, ignore)
+			if hit and hit < SKIN then
+				eye = pullOut(eye - look.LookVector * (SKIN - hit + 0.05), root, ignore)
+			end
 			camera.CFrame = CFrame.new(eye) * look
 			return
 		end
 
+		camera.CameraType = Enum.CameraType.Custom
 		local desired = camera.CFrame.Position
 		local safePos = placeThird(root, desired, ignore)
 		if phase == "Descent" or phase == "CollapseWarning" then
@@ -296,7 +372,16 @@ function CameraController.start()
 		end
 		safePos = pullOut(safePos, root, ignore)
 		local ahead = head + root.CFrame.LookVector * 7
-		camera.CFrame = CFrame.lookAt(safePos, ahead)
+		if (safePos - desired).Magnitude > 0.35 or blocked(safePos, ignore) then
+			camera.CFrame = CFrame.lookAt(safePos, ahead)
+		else
+			camera.CFrame = CFrame.new(safePos) * (camera.CFrame - camera.CFrame.Position)
+			local look = camera.CFrame.LookVector
+			local toRoom = ahead - safePos
+			if toRoom.Magnitude > 0.1 and look:Dot(toRoom.Unit) < 0.05 then
+				camera.CFrame = CFrame.lookAt(safePos, ahead)
+			end
+		end
 	end)
 end
 

@@ -2,6 +2,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local GuiService = game:GetService("GuiService")
+local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Net = require(ReplicatedStorage.Shared.Net)
@@ -485,6 +486,14 @@ function HudController.start()
 		end
 		if room.Visible and not phone then
 			shopBtn.Position = UDim2.new(1, -176, 1, -340)
+		end
+		viewBtn.Visible = not UserInputService.TouchEnabled
+		if phone and viewBtn.Visible then
+			viewBtn.Size = UDim2.fromOffset(96, 96)
+			viewBtn.Position = UDim2.new(0, 12, 0, 108)
+		else
+			viewBtn.Size = UDim2.fromOffset(112, 42)
+			viewBtn.Position = UDim2.new(0, 16, 0, 64)
 		end
 		for _, frame in ipairs({ top, left, right, room, shop, overlay }) do
 			frame:SetAttribute("BaseY", frame.Position.Y.Offset)
