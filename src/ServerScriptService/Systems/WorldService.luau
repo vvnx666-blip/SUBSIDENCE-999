@@ -7,6 +7,23 @@ local ElevatorSystem = require(script.Parent.ElevatorSystem)
 local WorldService = {}
 
 local world: Folder
+local floaters: { { part: BasePart, base: CFrame, phase: number } } = {}
+
+local function rememberFloat(part: BasePart, phase: number)
+	table.insert(floaters, { part = part, base = part.CFrame, phase = phase })
+end
+
+local function glowDisc(parent: Instance, name: string, diameter: number, cf: CFrame, color: Color3, transparency: number): BasePart
+	local disc = WorldKit.part(parent, name, Vector3.new(0.12, diameter, diameter), cf, color, Enum.Material.SmoothPlastic, {
+		CanCollide = false,
+		Transparency = transparency,
+	})
+	disc.Shape = Enum.PartType.Cylinder
+	disc.Size = Vector3.new(0.12, diameter, diameter)
+	disc.CFrame = cf
+	disc.CastShadow = false
+	return disc
+end
 
 function WorldService.folder(): Folder
 	return world
@@ -35,35 +52,43 @@ local function lighting()
 	Lighting.OutdoorAmbient = Color3.fromRGB(58, 62, 68)
 	Lighting.ColorShift_Top = Color3.fromRGB(48, 56, 64)
 	Lighting.ColorShift_Bottom = Color3.fromRGB(8, 8, 10)
-	Lighting.EnvironmentDiffuseScale = 0.28
+	Lighting.EnvironmentDiffuseScale = 0.36
 	-- Specular stays below the previous 0.72 so lobby stone and avatars do not wash white.
 	Lighting.EnvironmentSpecularScale = 0.24
 	Lighting.FogColor = Color3.fromRGB(36, 40, 44)
 	Lighting.FogStart = 8
 	Lighting.FogEnd = 96
 	Lighting.GlobalShadows = true
-	Lighting.ShadowSoftness = 0.28
-	Lighting.ExposureCompensation = 0
+	Lighting.ShadowSoftness = 0.18
+	Lighting.ExposureCompensation = 0.14
 
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
-	atmosphere.Density = 0.48
+	atmosphere.Density = 0.4
 	atmosphere.Offset = 0.12
-	atmosphere.Haze = 2.15
-	atmosphere.Glare = 0.08
+	atmosphere.Haze = 1.7
+	atmosphere.Glare = 0.06
 	atmosphere.Color = Color3.fromRGB(92, 100, 108)
 	atmosphere.Decay = Color3.fromRGB(54, 58, 64)
 	atmosphere.Parent = Lighting
 
 	local grade = ensureEffect("ColorCorrectionEffect", "Grade") :: ColorCorrectionEffect
-	grade.Brightness = -0.03
-	grade.Contrast = 0.16
-	grade.Saturation = -0.12
+	grade.Brightness = -0.01
+	grade.Contrast = 0.18
+	grade.Saturation = -0.04
 	grade.TintColor = Color3.fromRGB(214, 224, 232)
+	local legacyGrade = Lighting:FindFirstChild("ColorCorrection")
+	if legacyGrade and legacyGrade:IsA("ColorCorrectionEffect") then
+		legacyGrade.Enabled = false
+	end
 
 	local bloom = ensureEffect("BloomEffect", "SoftBloom") :: BloomEffect
-	bloom.Intensity = 0.22
-	bloom.Size = 18
-	bloom.Threshold = 1.35
+	bloom.Intensity = 0.34
+	bloom.Size = 22
+	bloom.Threshold = 1.12
+	local legacyBloom = Lighting:FindFirstChild("Bloom")
+	if legacyBloom and legacyBloom:IsA("BloomEffect") then
+		legacyBloom.Enabled = false
+	end
 
 	local dof = ensureEffect("DepthOfFieldEffect", "NearDepth") :: DepthOfFieldEffect
 	dof.FarIntensity = 0.12
@@ -83,7 +108,7 @@ function WorldService.applyRaidMood(collapsing: boolean)
 		Lighting.FogStart = 6
 		Lighting.FogEnd = 72
 		Lighting.Ambient = Color3.fromRGB(42, 28, 26)
-		Lighting.ExposureCompensation = -0.08
+		Lighting.ExposureCompensation = -0.02
 		if grade and grade:IsA("ColorCorrectionEffect") then
 			grade.TintColor = Color3.fromRGB(255, 206, 190)
 			grade.Contrast = 0.22
@@ -93,15 +118,16 @@ function WorldService.applyRaidMood(collapsing: boolean)
 		Lighting.FogStart = 8
 		Lighting.FogEnd = 96
 		Lighting.Ambient = Color3.fromRGB(46, 48, 52)
-		Lighting.ExposureCompensation = 0
+		Lighting.ExposureCompensation = 0.14
 		if grade and grade:IsA("ColorCorrectionEffect") then
 			grade.TintColor = Color3.fromRGB(214, 224, 232)
-			grade.Contrast = 0.16
+			grade.Contrast = 0.18
 		end
 	end
 end
 
 function WorldService.buildLobby()
+	table.clear(floaters)
 	world = Instance.new("Folder")
 	world.Name = "SubsidenceWorld"
 	world.Parent = Workspace
@@ -168,14 +194,25 @@ function WorldService.buildLobby()
 		{ id = "Sonar", x = 8, label = "Sonar Scout" },
 		{ id = "Medic", x = 16, label = "Field Medic" },
 	}
-	for _, info in ipairs(classes) do
-		local pad = WorldKit.part(lobby, "Class_" .. info.id, Vector3.new(5, 0.25, 5), CFrame.new(info.x, 0.15, -40), Color3.fromRGB(32, 48, 52), Enum.Material.Metal)
+	local classGlow = {
+		Engineer = Color3.fromRGB(92, 148, 176),
+		Hauler = Color3.fromRGB(176, 138, 78),
+		Sonar = Color3.fromRGB(72, 168, 154),
+		Medic = Color3.fromRGB(176, 96, 96),
+	}
+	for index, info in ipairs(classes) do
+		local yaw = CFrame.Angles(0, 0, math.rad(90))
+		local halo = glowDisc(lobby, "ClassHalo_" .. info.id, 6.1, CFrame.new(info.x, 0.22, -40) * yaw, classGlow[info.id], 0.62)
+		local pad = glowDisc(lobby, "Class_" .. info.id, 5.1, CFrame.new(info.x, 0.34, -40) * yaw, classGlow[info.id], 0.18)
 		pad:SetAttribute("ClassId", info.id)
-		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(180, 220, 210), Vector2.new(6.8, 2.1))
-		classLabel.StudsOffset = Vector3.new(0, 3.4, 0)
+		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(214, 236, 228), Vector2.new(6.8, 2.1))
+		classLabel.StudsOffset = Vector3.new(0, 3.2, 0)
 		classLabel.MaxDistance = 26
 		classLabel:SetAttribute("ClassId", info.id)
-		WorldKit.pointLight(pad, Color3.fromRGB(70, 140, 130), 0.28, 8)
+		local light = WorldKit.pointLight(pad, classGlow[info.id], 0.48, 9)
+		light.Shadows = false
+		rememberFloat(halo, index * 0.7)
+		rememberFloat(pad, index * 0.7)
 	end
 
 	local ready = WorldKit.part(lobby, "ReadyConsole", Vector3.new(2.2, 3.2, 1.2), CFrame.new(0, 1.6, -20), Color3.fromRGB(28, 32, 34), Enum.Material.Metal)
@@ -235,10 +272,10 @@ function WorldService.buildLobby()
 	seal:SetAttribute("ShaftSeal", true)
 	WorldKit.surfaceText(seal, Enum.NormalId.Front, "LOWER FLOORS CLOSED", Color3.fromRGB(196, 168, 110), Color3.fromRGB(16, 16, 18))
 
-	local hum = WorldKit.sound(seal, "rbxasset://sounds/bass.wav", 0.22, true, 0.38)
+	local hum = WorldKit.sound(seal, "rbxasset://sounds/bass.wav", 0.06, true, 0.38)
 	hum.RollOffMaxDistance = 70
 	hum:Play()
-	local rainBed = WorldKit.sound(rainAnchor, "rbxasset://sounds/HalloweenThunder.wav", 0.16, true, 0.42)
+	local rainBed = WorldKit.sound(rainAnchor, "rbxasset://sounds/HalloweenThunder.wav", 0.045, true, 0.42)
 	rainBed.RollOffMaxDistance = 90
 	rainBed:Play()
 
@@ -260,6 +297,11 @@ function WorldService.buildLobby()
 		warn("[SUBSIDENCE 999] lobby dress failed: ", dressErr)
 	end
 	require(script.Parent.MatchService).build(lobby)
+	for _, inst in ipairs(lobby:GetChildren()) do
+		if inst:IsA("BasePart") and (string.sub(inst.Name, 1, 11) == "MatchCircle" or string.sub(inst.Name, 1, 9) == "MatchHalo") then
+			rememberFloat(inst, tonumber(inst:GetAttribute("FloatPhase")) or 0)
+		end
+	end
 
 	return world
 end
@@ -269,6 +311,19 @@ function WorldService.setSealVisible(visible: boolean)
 	if seal and seal:IsA("BasePart") then
 		seal.Transparency = if visible then 0 else 1
 		seal.CanCollide = visible
+	end
+end
+
+function WorldService.floatLobby()
+	if not world then
+		return
+	end
+	local t = os.clock()
+	for _, item in ipairs(floaters) do
+		if item.part.Parent then
+			local bob = math.sin(t * 1.35 + item.phase) * 0.07
+			item.part.CFrame = item.base + Vector3.new(0, bob, 0)
+		end
 	end
 end
 

@@ -350,21 +350,34 @@ function MatchService.build(parent: Instance)
 	barrier.CollisionGroup = "MatchBarrier"
 
 	for _, circle in ipairs(CIRCLES) do
-		local pad = WorldKit.part(parent, "MatchCircle" .. circle.id, Vector3.new(0.18, 6.2, 6.2), CFrame.new(circle.x, 0.12, circle.z) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(62, 138, 128), Enum.Material.SmoothPlastic, {
+		local yaw = CFrame.Angles(0, 0, math.rad(90))
+		local halo = WorldKit.part(parent, "MatchHalo" .. circle.id, Vector3.new(0.08, 7.1, 7.1), CFrame.new(circle.x, 0.2, circle.z) * yaw, Color3.fromRGB(78, 176, 160), Enum.Material.SmoothPlastic, {
 			CanCollide = false,
-			Transparency = 0.22,
+			Transparency = 0.58,
+		})
+		halo.Shape = Enum.PartType.Cylinder
+		halo.Size = Vector3.new(0.08, 7.1, 7.1)
+		halo.CFrame = CFrame.new(circle.x, 0.2, circle.z) * yaw
+		halo.CastShadow = false
+		local pad = WorldKit.part(parent, "MatchCircle" .. circle.id, Vector3.new(0.12, 6.2, 6.2), CFrame.new(circle.x, 0.32, circle.z) * yaw, Color3.fromRGB(86, 188, 170), Enum.Material.SmoothPlastic, {
+			CanCollide = false,
+			Transparency = 0.16,
 		})
 		pad.Shape = Enum.PartType.Cylinder
-		pad.Size = Vector3.new(0.18, 6.2, 6.2)
-		pad.CFrame = CFrame.new(circle.x, 0.12, circle.z) * CFrame.Angles(0, 0, math.rad(90))
+		pad.Size = Vector3.new(0.12, 6.2, 6.2)
+		pad.CFrame = CFrame.new(circle.x, 0.32, circle.z) * yaw
 		pad.Reflectance = 0
+		pad.CastShadow = false
 		pad:SetAttribute("MatchCircle", circle.id)
-		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(190, 230, 220), Vector2.new(6.4, 1.8))
-		labelGui.StudsOffset = Vector3.new(0, 2.6, 0)
+		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(214, 242, 232), Vector2.new(6.4, 1.8))
+		labelGui.StudsOffset = Vector3.new(0, 2.5, 0)
 		labelGui.MaxDistance = 26
 		labelGui.AlwaysOnTop = false
-		WorldKit.pointLight(pad, Color3.fromRGB(90, 180, 160), 0.26, 8)
+		local light = WorldKit.pointLight(pad, Color3.fromRGB(110, 210, 190), 0.46, 10)
+		light.Shadows = false
 		pads[circle.id] = pad
+		pad:SetAttribute("FloatPhase", circle.id)
+		halo:SetAttribute("FloatPhase", circle.id + 0.15)
 	end
 end
 

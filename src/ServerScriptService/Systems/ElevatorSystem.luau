@@ -131,7 +131,7 @@ function ElevatorSystem.build(parent: Instance)
 	WorldKit.part(rig, "ShaftL", Vector3.new(1, 40, 18), CFrame.new(-9.2, 16, -8), Color3.fromRGB(32, 33, 35), Enum.Material.Concrete)
 	WorldKit.part(rig, "ShaftR", Vector3.new(1, 40, 18), CFrame.new(9.2, 16, -8), Color3.fromRGB(32, 33, 35), Enum.Material.Concrete)
 
-	local hum = WorldKit.sound(cargoPad, "rbxasset://sounds/bass.wav", 0.18, true, 0.45)
+	local hum = WorldKit.sound(cargoPad, "rbxasset://sounds/bass.wav", 0.055, true, 0.45)
 	hum:Play()
 
 	doorsOpen = true

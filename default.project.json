@@ -45,11 +45,11 @@
         "OutdoorAmbient": [0.23, 0.24, 0.27],
         "ColorShift_Top": [0.18, 0.2, 0.22],
         "ColorShift_Bottom": [0.04, 0.04, 0.05],
-        "EnvironmentDiffuseScale": 0.28,
+        "EnvironmentDiffuseScale": 0.36,
         "EnvironmentSpecularScale": 0.24,
         "GlobalShadows": true,
-        "ShadowSoftness": 0.28,
-        "ExposureCompensation": 0,
+        "ShadowSoftness": 0.18,
+        "ExposureCompensation": 0.14,
         "FogColor": [0.14, 0.16, 0.17],
         "FogStart": 8,
         "FogEnd": 96
@@ -77,9 +77,9 @@
       "Bloom": {
         "$className": "BloomEffect",
         "$properties": {
-          "Intensity": 0.22,
-          "Size": 18,
-          "Threshold": 1.35
+          "Intensity": 0.34,
+          "Size": 22,
+          "Threshold": 1.12
         }
       },
       "SunRays": {

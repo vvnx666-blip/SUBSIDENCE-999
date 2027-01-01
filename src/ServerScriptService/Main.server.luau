@@ -68,6 +68,7 @@ RunService.Heartbeat:Connect(function(dt)
 	local descending = phase == "Descent"
 	ElevatorSystem.tick(dt, descending)
 	PlayerService.tickSpeeds()
+	WorldService.floatLobby()
 	flickerAcc += dt
 	if flickerAcc > 0.18 then
 		flickerAcc = 0
