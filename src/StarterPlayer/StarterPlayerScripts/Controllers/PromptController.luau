@@ -99,7 +99,7 @@ local function choose(): (string?, boolean)
 					if pad:IsA("BasePart") and pad:GetAttribute("MatchCircle") then
 						local dx = root.Position.X - pad.Position.X
 						local dz = root.Position.Z - pad.Position.Z
-						if dx * dx + dz * dz <= CIRCLE_RANGE * CIRCLE_RANGE then
+						if math.abs(dx) <= 2.6 and math.abs(dz) <= 2.2 then
 							return Locale.text("prompt.walkCircle"), false
 						end
 					end

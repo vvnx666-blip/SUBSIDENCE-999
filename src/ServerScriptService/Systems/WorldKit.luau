@@ -21,7 +21,7 @@ local function wornColor(color: Color3, key: string): Color3
 	for i = 1, #key do
 		n += string.byte(key, i)
 	end
-	local d = ((n % 11) - 5) / 255
+	local d = ((n % 15) - 7) / 220
 	return Color3.new(math.clamp(color.R + d, 0, 1), math.clamp(color.G + d * 0.92, 0, 1), math.clamp(color.B + d * 0.84, 0, 1))
 end
 

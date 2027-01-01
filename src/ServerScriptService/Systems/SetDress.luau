@@ -65,7 +65,7 @@ function SetDress.lobby(lobby: Model)
 	trim(lobby, "DeadPlant", Vector3.new(0.2, 1.6, 0.2), CFrame.new(-22, 1.7, -24), Color3.fromRGB(62, 70, 48), Enum.Material.Grass)
 
 	local board = WorldKit.part(lobby, "Notice", Vector3.new(4.5, 2.6, 0.12), CFrame.new(18, 7.2, -51.2), Color3.fromRGB(54, 48, 40), Enum.Material.Wood)
-	WorldKit.surfaceText(board, Enum.NormalId.Front, "Room circles\nEnter a circle to create a room\nLeave only with Leave", Color3.fromRGB(220, 200, 150), Color3.fromRGB(36, 32, 28))
+	WorldKit.surfaceText(board, Enum.NormalId.Front, "Room gates\nEnter a gate to create a room\nLeave only with Leave", Color3.fromRGB(220, 200, 150), Color3.fromRGB(36, 32, 28))
 	local locked = WorldKit.part(lobby, "LockedSign", Vector3.new(5.2, 1.1, 0.12), CFrame.new(-18, 8.4, -51.2), Color3.fromRGB(36, 32, 28), Enum.Material.Metal)
 	WorldKit.surfaceText(locked, Enum.NormalId.Front, "Floors 4 and deeper remain closed", Color3.fromRGB(210, 170, 120), Color3.fromRGB(24, 22, 20))
 

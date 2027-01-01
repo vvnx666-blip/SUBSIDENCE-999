@@ -39,7 +39,7 @@ function GameStateService.init()
 	state:SetAttribute("Timer", 0)
 	state:SetAttribute("Score", 0)
 	state:SetAttribute("LootValue", 0)
-	state:SetAttribute("Message", "Choose a character, then enter a circle.\nWalking out does not leave. Use Leave.\nThe host starts a 30 second countdown.")
+	state:SetAttribute("Message", "Choose a character on a raised platform.\nEnter a room gate. Walking out does not leave. Use Leave.\nConfirm, wait for the countdown, then search the floor.\nReturn to the elevator before the alarm.")
 	state:SetAttribute("ThreatAwake", false)
 	state:SetAttribute("ContinueVotes", 0)
 end

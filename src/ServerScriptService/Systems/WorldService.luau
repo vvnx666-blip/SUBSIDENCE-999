@@ -13,22 +13,6 @@ local function rememberFloat(part: BasePart, phase: number)
 	table.insert(floaters, { part = part, base = part.CFrame, phase = phase })
 end
 
-local function hazeCircle(parent: Instance, prefix: string, diameter: number, origin: CFrame, color: Color3, phase: number): BasePart
-	local yaw = CFrame.Angles(0, 0, math.rad(90))
-	local haze = WorldKit.hazeDisc(parent, prefix .. "Haze", diameter * 1.34, origin * CFrame.new(0, 0.14, 0) * yaw, color, 0.88)
-	local halo = WorldKit.hazeDisc(parent, prefix .. "Halo", diameter * 1.16, origin * CFrame.new(0, 0.2, 0) * yaw, color, 0.76)
-	local pad = WorldKit.hazeDisc(parent, prefix, diameter, origin * CFrame.new(0, 0.28, 0) * yaw, color, 0.46)
-	local core = WorldKit.hazeDisc(parent, prefix .. "Core", diameter * 0.48, origin * CFrame.new(0, 0.34, 0) * yaw, color, 0.64)
-	WorldKit.hazeMist(pad, color)
-	for _, disc in ipairs({ haze, pad, core }) do
-		disc:SetAttribute("FloatPhase", phase)
-		rememberFloat(disc, phase)
-	end
-	halo:SetAttribute("FloatPhase", phase + 0.12)
-	rememberFloat(halo, phase + 0.12)
-	return pad
-end
-
 function WorldService.folder(): Folder
 	return world
 end
@@ -57,9 +41,8 @@ local function lighting()
 	Lighting.ColorShift_Top = Color3.fromRGB(86, 80, 70)
 	-- Pale shadows. Emergency lamps still warm the collapse.
 	Lighting.ColorShift_Bottom = Color3.fromRGB(58, 56, 52)
-	Lighting.EnvironmentDiffuseScale = 0.58
-	-- Specular stays modest so lobby stone and avatars do not wash white.
-	Lighting.EnvironmentSpecularScale = 0.18
+	Lighting.EnvironmentDiffuseScale = 0.74
+	Lighting.EnvironmentSpecularScale = 0.22
 	Lighting.FogColor = Color3.fromRGB(92, 88, 80)
 	Lighting.FogStart = 22
 	Lighting.FogEnd = 96
@@ -69,10 +52,10 @@ local function lighting()
 	Lighting.ExposureCompensation = 0.34
 
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
-	atmosphere.Density = 0.38
-	atmosphere.Offset = 0.12
-	atmosphere.Haze = 2.4
-	atmosphere.Glare = 0.16
+	atmosphere.Density = 0.42
+	atmosphere.Offset = 0.14
+	atmosphere.Haze = 2.8
+	atmosphere.Glare = 0.18
 	atmosphere.Color = Color3.fromRGB(196, 188, 172)
 	atmosphere.Decay = Color3.fromRGB(120, 114, 104)
 	atmosphere.Parent = Lighting
@@ -127,11 +110,11 @@ function WorldService.applyRaidMood(collapsing: boolean)
 		Lighting.FogColor = Color3.fromRGB(92, 88, 80)
 		Lighting.FogStart = 22
 		Lighting.FogEnd = 96
-		Lighting.Ambient = Color3.fromRGB(86, 82, 76)
-		Lighting.OutdoorAmbient = Color3.fromRGB(96, 92, 84)
-		Lighting.ExposureCompensation = 0.08
+		Lighting.Ambient = Color3.fromRGB(108, 104, 96)
+		Lighting.OutdoorAmbient = Color3.fromRGB(118, 112, 102)
+		Lighting.ExposureCompensation = 0.28
 		if grade and grade:IsA("ColorCorrectionEffect") then
-			grade.Brightness = 0.02
+			grade.Brightness = 0.06
 			grade.TintColor = Color3.fromRGB(242, 234, 220)
 			grade.Contrast = 0.08
 			grade.Saturation = -0.02
@@ -219,21 +202,22 @@ function WorldService.buildLobby()
 	}
 	local pale = Color3.fromRGB(246, 240, 226)
 	for index, info in ipairs(classes) do
-		local pad = hazeCircle(lobby, "Class_" .. info.id, 5.1, CFrame.new(info.x, 0, -40), pale, index * 0.7)
+		WorldKit.part(lobby, "ClassBase_" .. info.id, Vector3.new(5.2, 0.28, 5.2), CFrame.new(info.x, 0.16, -40), Color3.fromRGB(118, 110, 98), Enum.Material.Limestone)
+		local pad = WorldKit.part(lobby, "Class_" .. info.id, Vector3.new(4.4, 0.55, 4.4), CFrame.new(info.x, 0.52, -40), Color3.fromRGB(168, 158, 142), Enum.Material.Marble)
 		pad:SetAttribute("ClassId", info.id)
-		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(244, 234, 210), Vector2.new(4.4, 1.15))
-		classLabel.StudsOffset = Vector3.new(0, 2.4, 0)
-		classLabel.MaxDistance = 10
+		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(244, 234, 210), Vector2.new(4.2, 0.9))
+		classLabel.StudsOffset = Vector3.new(0, 2.8, 0)
+		classLabel.MaxDistance = 16
 		classLabel:SetAttribute("UsePrompt", true)
 		classLabel:SetAttribute("ClassId", info.id)
-		local light = WorldKit.pointLight(pad, pale, 0.2, 6)
+		local light = WorldKit.pointLight(pad, pale, 0.16, 5)
 		light.Shadows = false
 	end
 
 	local ready = WorldKit.part(lobby, "ReadyConsole", Vector3.new(2.2, 3.2, 1.2), CFrame.new(0, 1.6, -20), Color3.fromRGB(28, 32, 34), Enum.Material.Metal)
 	ready:SetAttribute("ReadyConsole", true)
 	WorldKit.surfaceText(ready, Enum.NormalId.Front, "ROOMS", Color3.fromRGB(244, 234, 210), Color3.fromRGB(48, 44, 38))
-	local readyLabel = WorldKit.billboard(ready, "Enter a circle to create a room", Color3.fromRGB(244, 234, 210), Vector2.new(5.2, 1.15))
+	local readyLabel = WorldKit.billboard(ready, "Enter a room gate", Color3.fromRGB(244, 234, 210), Vector2.new(4.4, 0.9))
 	readyLabel.StudsOffset = Vector3.new(0, 2.4, 0)
 	readyLabel.MaxDistance = 7
 

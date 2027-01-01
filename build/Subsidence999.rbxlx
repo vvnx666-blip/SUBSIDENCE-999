@@ -19,8 +19,8 @@
         <G>0.314</G>
         <B>0.275</B>
       </Color3>
-      <float name="EnvironmentDiffuseScale">0.58</float>
-      <float name="EnvironmentSpecularScale">0.18</float>
+      <float name="EnvironmentDiffuseScale">0.74</float>
+      <float name="EnvironmentSpecularScale">0.22</float>
       <float name="ExposureCompensation">0.34</float>
       <Color3 name="FogColor">
         <R>0.361</R>
@@ -54,10 +54,10 @@
           <G>0.447</G>
           <B>0.408</B>
         </Color3>
-        <float name="Density">0.38</float>
-        <float name="Glare">0.16</float>
-        <float name="Haze">2.4</float>
-        <float name="Offset">0.12</float>
+        <float name="Density">0.42</float>
+        <float name="Glare">0.18</float>
+        <float name="Haze">2.8</float>
+        <float name="Offset">0.14</float>
       </Properties>
     </Item>
     <Item class="BloomEffect" referent="2">
@@ -916,7 +916,7 @@ LocaleData.Locales = {
 LocaleData.Rows = {
 	{ "ui.shop", "Character Shop", "职业商店", "職業商店", "キャラクターショップ", "캐릭터 상점", "Tienda de personajes", "Loja de personagens", "Boutique de personnages", "Charaktershop", "Магазин персонажей", "Toko karakter", "ร้านตัวละคร", "Cửa hàng nhân vật", "Karakter dükkanı", "Sklep postaci", "Negozio personaggi", "कैरेक्टर शॉप", "متجر الشخصيات" },
 	{ "ui.room", "Room", "房间", "房間", "ルーム", "방", "Sala", "Sala", "Salle", "Raum", "Комната", "Ruang", "ห้อง", "Phòng", "Oda", "Pokój", "Stanza", "कमरा", "غرفة" },
-	{ "ui.start", "Start Descent", "开始下潜", "開始下潛", "降下を開始", "하강 시작", "Iniciar descenso", "Iniciar descida", "Lancer la descente", "Abstieg starten", "Начать спуск", "Mulai turun", "เริ่มการลง", "Bắt đầu đi xuống", "İnişi başlat", "Rozpocznij zejście", "Avvia la discesa", "अवरोहण शुरू करें", "بدء النزول" },
+	{ "ui.start", "Confirm", "确认", "確認", "確認", "확인", "Confirmar", "Confirmar", "Confirmer", "Bestätigen", "Подтвердить", "Konfirmasi", "ยืนยัน", "Xác nhận", "Onayla", "Potwierdź", "Conferma", "पुष्टि करें", "تأكيد" },
 	{ "ui.leave", "Leave Room", "离开房间", "離開房間", "ルームを退出", "방 나가기", "Salir de la sala", "Sair da sala", "Quitter la salle", "Raum verlassen", "Покинуть комнату", "Keluar ruang", "ออกจากห้อง", "Rời phòng", "Odadan ayrıl", "Opuść pokój", "Lascia la stanza", "कमरा छोड़ें", "مغادرة الغرفة" },
 	{ "ui.startsIn", "Starts in", "即将开始", "即將開始", "開始まで", "시작까지", "Empieza en", "Começa em", "Départ dans", "Start in", "Старт через", "Mulai dalam", "เริ่มใน", "Bắt đầu sau", "Başlamasına", "Start za", "Inizia tra", "शुरू होने में", "يبدأ خلال" },
 	{ "ui.close", "Close", "关闭", "關閉", "閉じる", "닫기", "Cerrar", "Fechar", "Fermer", "Schließen", "Закрыть", "Tutup", "ปิด", "Đóng", "Kapat", "Zamknij", "Chiudi", "बंद करें", "إغلاق" },
@@ -951,10 +951,10 @@ LocaleData.Rows = {
 	{ "class.Hauler", "Heavy Hauler", "重装搬运工", "重裝搬運工", "重運搬役", "중량 운반원", "Cargador pesado", "Carregador pesado", "Porteur lourd", "Schwerträger", "Грузчик", "Pengangkut berat", "คนขนของหนัก", "Người khuân nặng", "Ağır taşıyıcı", "Ciężki tragarz", "Portatore pesante", "भारी ढोने वाला", "حمّال ثقيل" },
 	{ "class.Sonar", "Sonar Scout", "声呐侦察兵", "聲吶偵察兵", "ソナー斥候", "소나 정찰병", "Explorador de sónar", "Batedor de sonar", "Éclaireur sonar", "Sonar-Späher", "Сонарный разведчик", "Pengintai sonar", "หน่วยลาดตระเวนโซนาร์", "Trinh sát sonar", "Sonar izci", "Zwiadowca sonaru", "Esploratore sonar", "सोनार स्काउट", "كشاف السونار" },
 	{ "class.Medic", "Field Medic", "战地医疗兵", "戰地醫療兵", "野戦衛生兵", "야전 의무병", "Médico de campo", "Médico de campo", "Médecin de terrain", "Feldsanitäter", "Полевой медик", "Medis lapangan", "แพทย์สนาม", "Quân y", "Sıhhiyeci", "Medyk polowy", "Medico da campo", "फील्ड मेडिक", "مسعف ميداني" },
-	{ "world.enterCircle", "Enter a circle to create a room", "走进光圈创建房间", "走進光圈建立房間", "円に入ってルーム作成", "원에 들어가 방 만들기", "Entra en un círculo para crear una sala", "Entre em um círculo para criar uma sala", "Entrez dans un cercle pour créer une salle", "Kreis betreten, um einen Raum zu erstellen", "Войдите в круг, чтобы создать комнату", "Masuk lingkaran untuk membuat ruang", "เข้าวงเพื่อสร้างห้อง", "Vào vòng để tạo phòng", "Oda kurmak için daireye gir", "Wejdź w krąg, aby utworzyć pokój", "Entra in un cerchio per creare una stanza", "कमरा बनाने के लिए वृत्त में जाएँ", "ادخل دائرة لإنشاء غرفة" },
+	{ "world.enterCircle", "Enter a room gate", "走进房间门", "走進房間門", "ルームゲートに入る", "방 게이트로 들어가기", "Entra por la puerta de la sala", "Entre pelo portão da sala", "Entrez par la porte de salle", "Durch das Raumtor gehen", "Войдите в ворота комнаты", "Masuk gerbang ruang", "เข้าประตูห้อง", "Vào cổng phòng", "Oda kapısından gir", "Wejdź przez bramę pokoju", "Entra dal cancello della stanza", "कमरे के द्वार से जाएँ", "ادخل بوابة الغرفة" },
 	{ "world.chooseClass", "Select character", "选择职业", "選擇職業", "キャラクターを選択", "캐릭터 선택", "Elegir personaje", "Escolher personagem", "Choisir un personnage", "Charakter wählen", "Выбрать персонажа", "Pilih karakter", "เลือกตัวละคร", "Chọn nhân vật", "Karakter seç", "Wybierz postać", "Scegli personaggio", "कैरेक्टर चुनें", "اختر الشخصية" },
-	{ "msg.lobby", "Choose a character, then enter a circle.\nWalking out does not leave. Use Leave.\nThe host starts a 30 second countdown.", "选择职业，走进光圈组队。走出光圈不会离开，请用离开按钮。房主开始后有 30 秒倒计时。", "選擇職業，走進光圈組隊。走出光圈不會離開，請用離開按鈕。房主開始後有 30 秒倒數。", "キャラクターを選び、円に入ってルームを作ります。円から出ても退出しません。退出は退出ボタンです。ホストが30秒のカウントダウンを始めます。", "캐릭터를 고른 뒤 원에 들어가 방을 만드세요. 원에서 나가도 방을 떠나지 않습니다. 나가기는 나가기 버튼입니다. 방장이 30초 카운트다운을 시작합니다.", "Elige un personaje y entra en un círculo para formar una sala. Salir del círculo no te saca. Usa Salir. El anfitrión inicia una cuenta de 30 segundos.", "Escolha um personagem e entre em um círculo para formar uma sala. Sair do círculo não deixa a sala. Use Sair. O anfitrião inicia uma contagem de 30 segundos.", "Choisissez un personnage, puis entrez dans un cercle pour former une salle. Sortir du cercle ne quitte pas. Utilisez Quitter. L'hôte lance un compte à rebours de 30 secondes.", "Charakter wählen und einen Kreis betreten, um einen Raum zu bilden. Den Kreis zu verlassen reicht nicht. Nutzen Sie Verlassen. Der Host startet 30 Sekunden Countdown.", "Выберите персонажа и войдите в круг, чтобы создать комнату. Выход из круга не покидает комнату. Используйте кнопку выхода. Хост запускает отсчёт 30 секунд.", "Pilih karakter, lalu masuk lingkaran untuk membuat ruang. Keluar dari lingkaran tidak meninggalkan ruang. Gunakan Keluar. Tuan rumah memulai hitungan 30 detik.", "เลือกตัวละคร แล้วเข้าวงเพื่อตั้งห้อง ออกจากวงไม่ได้ทำให้คุณออกจากห้อง ใช้ปุ่มออก หัวหน้าห้องเริ่มนับถอยหลัง 30 วินาที", "Chọn nhân vật, rồi vào vòng để lập phòng. Ra khỏi vòng không rời phòng. Dùng nút Rời. Chủ phòng bắt đầu đếm ngược 30 giây.", "Bir karakter seçin ve oda kurmak için daireye girin. Daireden çıkmak odadan ayrılmaz. Ayrıl düğmesini kullanın. Ev sahibi 30 saniyelik geri sayımı başlatır.", "Wybierz postać i wejdź w krąg, aby utworzyć pokój. Wyjście z kręgu nie opuszcza pokoju. Użyj Opuść. Gospodarz uruchamia 30-sekundowe odliczanie.", "Scegli un personaggio ed entra in un cerchio per formare una stanza. Uscire dal cerchio non fa uscire dalla stanza. Usa Lascia. L'host avvia un conto alla rovescia di 30 secondi.", "कैरेक्टर चुनें, फिर कमरा बनाने के लिए वृत्त में जाएँ। वृत्त से निकलने पर कमरा नहीं छूटता। छोड़ें बटन इस्तेमाल करें। मेज़बान 30 सेकंड की उलटी गिनती शुरू करता है।", "اختر شخصية ثم ادخل دائرة لتكوين غرفة. الخروج من الدائرة لا يغادر الغرفة. استخدم زر المغادرة. يبدأ المضيف عدًا تنازليًا لمدة 30 ثانية." },
-	{ "msg.roomCreated", "Room created. Set the player count. Other players join by entering the same circle. Walking out does not leave. Use Leave.", "房间已创建。设置人数。其他玩家走进同一个光圈即可加入。走出光圈不会离开，请用离开按钮。", "房間已建立。設定人數。其他玩家走進同一個光圈即可加入。走出光圈不會離開，請用離開按鈕。", "ルームを作成しました。人数を設定してください。他のプレイヤーは同じ円に入ると参加できます。円から出ても退出しません。退出ボタンを使ってください。", "방이 생성되었습니다. 인원을 설정하세요. 다른 플레이어는 같은 원에 들어가면 참가합니다. 원에서 나가도 떠나지 않습니다. 나가기 버튼을 사용하세요.", "Sala creada. Elige el número de jugadores. Otros entran al mismo círculo para unirse. Salir del círculo no te saca. Usa Salir.", "Sala criada. Defina o número de jogadores. Outros entram no mesmo círculo para participar. Sair do círculo não deixa a sala. Use Sair.", "Salle créée. Choisissez le nombre de joueurs. Les autres rejoignent en entrant dans le même cercle. Sortir du cercle ne quitte pas. Utilisez Quitter.", "Raum erstellt. Spielerzahl festlegen. Andere treten bei, wenn sie denselben Kreis betreten. Den Kreis zu verlassen reicht nicht. Nutzen Sie Verlassen.", "Комната создана. Задайте число игроков. Другие входят в тот же круг, чтобы присоединиться. Выход из круга не покидает комнату. Используйте кнопку выхода.", "Ruang dibuat. Atur jumlah pemain. Pemain lain bergabung dengan masuk lingkaran yang sama. Keluar dari lingkaran tidak meninggalkan ruang. Gunakan Keluar.", "สร้างห้องแล้ว ตั้งจำนวนผู้เล่น ผู้เล่นอื่นเข้าวงเดียวกันเพื่อเข้าร่วม ออกจากวงไม่ได้ทำให้คุณออกจากห้อง ใช้ปุ่มออก", "Đã tạo phòng. Đặt số người chơi. Người khác vào cùng vòng để tham gia. Ra khỏi vòng không rời phòng. Dùng nút Rời.", "Oda kuruldu. Oyuncu sayısını seçin. Diğerleri aynı daireye girerek katılır. Daireden çıkmak odadan ayrılmaz. Ayrıl düğmesini kullanın.", "Pokój utworzony. Ustaw liczbę graczy. Inni dołączają, wchodząc w ten sam krąg. Wyjście z kręgu nie opuszcza pokoju. Użyj Opuść.", "Stanza creata. Imposta il numero di giocatori. Gli altri entrano nello stesso cerchio per unirsi. Uscire dal cerchio non fa uscire dalla stanza. Usa Lascia.", "कमरा बन गया। खिलाड़ी संख्या सेट करें। अन्य उसी वृत्त में आकर जुड़ते हैं। वृत्त से निकलने पर कमरा नहीं छूटता। छोड़ें बटन इस्तेमाल करें।", "تم إنشاء الغرفة. حدد عدد اللاعبين. ينضم الآخرون بدخول الدائرة نفسها. الخروج من الدائرة لا يغادر الغرفة. استخدم زر المغادرة." },
+	{ "msg.lobby", "Choose a character on a raised platform.\nEnter a room gate. Walking out does not leave. Use Leave.\nConfirm, wait for the countdown, then search the floor.\nReturn to the elevator before the alarm.", "在抬高的平台上选择职业。\n走进房间门。走出门外不会离开，请用离开按钮。\n确认后等待倒计时，然后在楼层搜索。\n警报前回到电梯。", "在抬高的平台上選擇職業。\n走進房間門。走出門外不會離開，請用離開按鈕。\n確認後等待倒數，然後在樓層搜索。\n警報前回到電梯。", "高い台でキャラクターを選びます。\nルームゲートに入ります。外に出ても退出しません。退出ボタンを使います。\n確認してカウントダウンを待ち、フロアを探索します。\n警報の前にエレベーターへ戻ります。", "높은 단에서 캐릭터를 고르세요.\n방 게이트로 들어가세요. 밖으로 나가도 떠나지 않습니다. 나가기 버튼을 쓰세요.\n확인한 뒤 카운트다운을 기다린 다음 층을 수색하세요.\n경보 전에 엘리베이터로 돌아가세요.", "Elige un personaje en una plataforma elevada.\nEntra por la puerta de la sala. Salir no te saca. Usa Salir.\nConfirma, espera la cuenta y busca en la planta.\nVuelve al ascensor antes de la alarma.", "Escolha um personagem em uma plataforma elevada.\nEntre pelo portão da sala. Sair não deixa a sala. Use Sair.\nConfirme, espere a contagem e vasculhe o andar.\nVolte ao elevador antes do alarme.", "Choisissez un personnage sur une plateforme surélevée.\nEntrez par la porte de salle. Sortir ne quitte pas. Utilisez Quitter.\nConfirmez, attendez le compte à rebours, puis fouillez l'étage.\nRevenez à l'ascenseur avant l'alarme.", "Wählen Sie eine Figur auf einer erhöhten Plattform.\nGehen Sie durch das Raumtor. Hinausgehen verlässt den Raum nicht. Nutzen Sie Verlassen.\nBestätigen, Countdown abwarten, dann die Etage durchsuchen.\nVor dem Alarm zum Aufzug zurückkehren.", "Выберите персонажа на возвышении.\nВойдите в ворота комнаты. Выход не покидает комнату. Используйте кнопку выхода.\nПодтвердите, дождитесь отсчёта и обыщите этаж.\nВернитесь в лифт до тревоги.", "Pilih karakter di panggung yang ditinggikan.\nMasuk gerbang ruang. Keluar tidak meninggalkan ruang. Gunakan Keluar.\nKonfirmasi, tunggu hitungan, lalu geledah lantai.\nKembali ke elevator sebelum alarm.", "เลือกตัวละครบนแท่นยก\nเข้าประตูห้อง ออกไปไม่ได้ทำให้คุณออกจากห้อง ใช้ปุ่มออก\nยืนยัน รอการนับ แล้วค้นชั้น\nกลับลิฟต์ก่อนสัญญาณเตือน", "Chọn nhân vật trên bệ cao.\nVào cổng phòng. Ra ngoài không rời phòng. Dùng nút Rời.\nXác nhận, chờ đếm ngược, rồi lục soát tầng.\nTrở lại thang máy trước khi báo động.", "Yükseltilmiş platformda bir karakter seçin.\nOda kapısından girin. Dışarı çıkmak odadan ayrılmaz. Ayrıl düğmesini kullanın.\nOnaylayın, geri sayımı bekleyin, sonra katı arayın.\nAlarmdan önce asansöre dönün.", "Wybierz postać na podwyższeniu.\nWejdź przez bramę pokoju. Wyjście nie opuszcza pokoju. Użyj Opuść.\nPotwierdź, poczekaj na odliczanie i przeszukaj piętro.\nWróć do windy przed alarmem.", "Scegli un personaggio su una piattaforma rialzata.\nEntra dal cancello della stanza. Uscire non lascia la stanza. Usa Lascia.\nConferma, attendi il conto alla rovescia e cerca al piano.\nTorna all'ascensore prima dell'allarme.", "ऊँचे मंच पर किरदार चुनें।\nकमरे के द्वार से जाएँ। बाहर जाने से कमरा नहीं छूटता। छोड़ें बटन इस्तेमाल करें।\nपुष्टि करें, उलटी गिनती का इंतज़ार करें, फिर मंजिल खोजें।\nअलार्म से पहले लिफ्ट पर लौटें।", "اختر شخصية على منصة مرتفعة.\nادخل بوابة الغرفة. الخروج لا يغادر الغرفة. استخدم زر المغادرة.\nأكّد وانتظر العد ثم فتش الطابق.\nعد إلى المصعد قبل الإنذار." },
+	{ "msg.roomCreated", "Room created. Set the player count. Other players join through the same gate. Walking out does not leave. Use Leave.", "房间已创建。设置人数。其他玩家走进同一扇门即可加入。走出门外不会离开，请用离开按钮。", "房間已建立。設定人數。其他玩家走進同一扇門即可加入。走出門外不會離開，請用離開按鈕。", "ルームを作成しました。人数を設定してください。他のプレイヤーは同じ円に入ると参加できます。円から出ても退出しません。退出ボタンを使ってください。", "방이 생성되었습니다. 인원을 설정하세요. 다른 플레이어는 같은 원에 들어가면 참가합니다. 원에서 나가도 떠나지 않습니다. 나가기 버튼을 사용하세요.", "Sala creada. Elige el número de jugadores. Otros entran al mismo círculo para unirse. Salir del círculo no te saca. Usa Salir.", "Sala criada. Defina o número de jogadores. Outros entram no mesmo círculo para participar. Sair do círculo não deixa a sala. Use Sair.", "Salle créée. Choisissez le nombre de joueurs. Les autres rejoignent en entrant dans le même cercle. Sortir du cercle ne quitte pas. Utilisez Quitter.", "Raum erstellt. Spielerzahl festlegen. Andere treten bei, wenn sie denselben Kreis betreten. Den Kreis zu verlassen reicht nicht. Nutzen Sie Verlassen.", "Комната создана. Задайте число игроков. Другие входят в тот же круг, чтобы присоединиться. Выход из круга не покидает комнату. Используйте кнопку выхода.", "Ruang dibuat. Atur jumlah pemain. Pemain lain bergabung dengan masuk lingkaran yang sama. Keluar dari lingkaran tidak meninggalkan ruang. Gunakan Keluar.", "สร้างห้องแล้ว ตั้งจำนวนผู้เล่น ผู้เล่นอื่นเข้าวงเดียวกันเพื่อเข้าร่วม ออกจากวงไม่ได้ทำให้คุณออกจากห้อง ใช้ปุ่มออก", "Đã tạo phòng. Đặt số người chơi. Người khác vào cùng vòng để tham gia. Ra khỏi vòng không rời phòng. Dùng nút Rời.", "Oda kuruldu. Oyuncu sayısını seçin. Diğerleri aynı daireye girerek katılır. Daireden çıkmak odadan ayrılmaz. Ayrıl düğmesini kullanın.", "Pokój utworzony. Ustaw liczbę graczy. Inni dołączają, wchodząc w ten sam krąg. Wyjście z kręgu nie opuszcza pokoju. Użyj Opuść.", "Stanza creata. Imposta il numero di giocatori. Gli altri entrano nello stesso cerchio per unirsi. Uscire dal cerchio non fa uscire dalla stanza. Usa Lascia.", "कमरा बन गया। खिलाड़ी संख्या सेट करें। अन्य उसी वृत्त में आकर जुड़ते हैं। वृत्त से निकलने पर कमरा नहीं छूटता। छोड़ें बटन इस्तेमाल करें।", "تم إنشاء الغرفة. حدد عدد اللاعبين. ينضم الآخرون بدخول الدائرة نفسها. الخروج من الدائرة لا يغادر الغرفة. استخدم زر المغادرة." },
 	{ "msg.roomCountdown", "The room is ready. Descent starts in 30 seconds.", "房间已就绪。30 秒后开始下降。", "房間已就緒。30 秒後開始下降。", "ルームの準備ができました。30秒後に降下を開始します。", "방이 준비되었습니다. 30초 후 하강을 시작합니다.", "La sala está lista. El descenso empieza en 30 segundos.", "A sala está pronta. A descida começa em 30 segundos.", "La salle est prête. La descente commence dans 30 secondes.", "Der Raum ist bereit. Der Abstieg beginnt in 30 Sekunden.", "Комната готова. Спуск начнётся через 30 секунд.", "Ruang siap. Penurunan dimulai dalam 30 detik.", "ห้องพร้อมแล้ว จะเริ่มลงใน 30 วินาที", "Phòng đã sẵn sàng. Bắt đầu đi xuống sau 30 giây.", "Oda hazır. İniş 30 saniye içinde başlar.", "Pokój jest gotowy. Zejście zacznie się za 30 sekund.", "La stanza è pronta. La discesa inizia tra 30 secondi.", "कमरा तैयार है। 30 सेकंड में उतरना शुरू होगा।", "الغرفة جاهزة. يبدأ النزول بعد 30 ثانية." },
 	{ "msg.leftRoom", "You left the room. Step off the circle before entering again.", "已离开房间。走开光圈后可以再走进去。", "已離開房間。走開光圈後可以再走進去。", "ルームを退出しました。もう一度入る前に円から出てください。", "방에서 나왔습니다. 다시 들어가기 전에 원에서 벗어나세요.", "Saliste de la sala. Aléjate del círculo antes de volver a entrar.", "Você saiu da sala. Afaste-se do círculo antes de entrar de novo.", "Vous avez quitté la salle. Sortez du cercle avant d'y revenir.", "Raum verlassen. Kreis verlassen, bevor Sie erneut eintreten.", "Вы вышли из комнаты. Сойдите с круга, прежде чем войти снова.", "Anda keluar dari ruang. Menjauh dari lingkaran sebelum masuk lagi.", "ออกจากห้องแล้ว ออกจากวงก่อนเข้าอีกครั้ง", "Bạn đã rời phòng. Ra khỏi vòng rồi mới vào lại.", "Odadan ayrıldınız. Yeniden girmeden önce daireden çıkın.", "Opuszczono pokój. Zejdź z kręgu, zanim wejdziesz ponownie.", "Hai lasciato la stanza. Esci dal cerchio prima di rientrare.", "आप कमरे से निकल गए। फिर प्रवेश करने से पहले वृत्त से हटें.", "غادرت الغرفة. ابتعد عن الدائرة قبل الدخول مرة أخرى." },
 	{ "msg.saveBlocked", "Saving is unavailable. Purchases are closed.", "存档不可用，不能购买。", "存檔不可用，不能購買。", "保存できないため、購入できません。", "저장할 수 없어 구매할 수 없습니다.", "El guardado no está disponible. Las compras están cerradas.", "O salvamento está indisponível. As compras estão fechadas.", "La sauvegarde est indisponible. Les achats sont fermés.", "Speichern ist nicht verfügbar. Käufe sind geschlossen.", "Сохранение недоступно. Покупки закрыты.", "Penyimpanan tidak tersedia. Pembelian ditutup.", "บันทึกไม่ได้ จึงซื้อไม่ได้", "Không lưu được. Không thể mua.", "Kayıt kullanılamıyor. Satın alma kapalı.", "Zapis niedostępny. Zakupy są zamknięte.", "Salvataggio non disponibile. Acquisti chiusi.", "सहेजना उपलब्ध नहीं है। खरीद बंद है.", "الحفظ غير متاح. الشراء مغلق." },
@@ -973,7 +973,7 @@ LocaleData.Rows = {
 	{ "world.locked", "LOWER FLOORS CLOSED", "下层封闭", "下層封閉", "下層は閉鎖", "하층 폐쇄", "PLANTAS INFERIORES CERRADAS", "ANDARES INFERIORES FECHADOS", "ÉTAGES INFÉRIEURS FERMÉS", "UNTERE ETAGEN GESCHLOSSEN", "НИЖНИЕ ЭТАЖИ ЗАКРЫТЫ", "LANTAI BAWAH DITUTUP", "ชั้นล่างปิด", "TẦNG DƯỚI ĐÃ ĐÓNG", "ALT KATLAR KAPALI", "NIŻSZE PIĘTRA ZAMKNIĘTE", "PIANI INFERIORI CHIUSI", "निचली मंजिलें बंद", "الطوابق السفلية مغلقة" },
 	{ "world.exit", "EXIT", "出口", "出口", "出口", "출구", "SALIDA", "SAÍDA", "SORTIE", "AUSGANG", "ВЫХОД", "KELUAR", "ทางออก", "LỐI RA", "ÇIKIŞ", "WYJŚCIE", "USCITA", "निकास", "خروج" },
 	{ "world.column", "Support column", "承重柱", "承重柱", "支柱", "지지 기둥", "Columna de soporte", "Coluna de suporte", "Colonne porteuse", "Stützsäule", "Опорная колонна", "Pilar penyangga", "เสาค้ำ", "Cột chịu lực", "Taşıyıcı kolon", "Kolumna nośna", "Colonna portante", "सहायक स्तंभ", "عمود داعم" },
-	{ "world.notice", "Room circles\nEnter a circle to create a room", "组队光圈\n走进圆圈创建房间", "組隊光圈\n走進圓圈建立房間", "ルーム円\n円に入って作成", "방 원\n원에 들어가 만들기", "Círculos de sala\nEntra para crear una sala", "Círculos de sala\nEntre para criar uma sala", "Cercles de salle\nEntrez pour créer une salle", "Raumkreise\nKreis betreten, um einen Raum zu erstellen", "Круги комнат\nВойдите в круг, чтобы создать комнату", "Lingkaran ruang\nMasuk untuk membuat ruang", "วงห้อง\nเข้าวงเพื่อสร้างห้อง", "Vòng phòng\nVào vòng để tạo phòng", "Oda daireleri\nOda kurmak için daireye gir", "Kręgi pokoi\nWejdź, aby utworzyć pokój", "Cerchi stanza\nEntra per creare una stanza", "कमरे के वृत्त\nकमरा बनाने के लिए वृत्त में जाएँ", "دوائر الغرف\nادخل دائرة لإنشاء غرفة" },
+	{ "world.notice", "Room gates\nEnter a gate to create a room", "组队光圈\n走进圆圈创建房间", "組隊光圈\n走進圓圈建立房間", "ルーム円\n円に入って作成", "방 원\n원에 들어가 만들기", "Círculos de sala\nEntra para crear una sala", "Círculos de sala\nEntre para criar uma sala", "Cercles de salle\nEntrez pour créer une salle", "Raumkreise\nKreis betreten, um einen Raum zu erstellen", "Круги комнат\nВойдите в круг, чтобы создать комнату", "Lingkaran ruang\nMasuk untuk membuat ruang", "วงห้อง\nเข้าวงเพื่อสร้างห้อง", "Vòng phòng\nVào vòng để tạo phòng", "Oda daireleri\nOda kurmak için daireye gir", "Kręgi pokoi\nWejdź, aby utworzyć pokój", "Cerchi stanza\nEntra per creare una stanza", "कमरे के वृत्त\nकमरा बनाने के लिए वृत्त में जाएँ", "دوائر الغرف\nادخل دائرة لإنشاء غرفة" },
 	{ "world.floorsClosed", "Floors 4 and deeper remain closed", "4层及以下仍未开放", "4層及以下仍未開放", "4階以降は未開放", "4층 이하는 아직 닫혀 있습니다", "Las plantas 4 y siguientes siguen cerradas", "Os andares 4 e mais fundos seguem fechados", "Les étages 4 et plus profonds restent fermés", "Etage 4 und tiefer bleiben geschlossen", "Этажи с 4-го остаются закрытыми", "Lantai 4 ke bawah masih tertutup", "ชั้น 4 ลงไปยังปิดอยู่", "Tầng 4 trở xuống vẫn đóng", "4. kat ve daha derin katlar kapalı kalır", "Piętra od 4 w dół pozostają zamknięte", "I piani dal 4 in giù restano chiusi", "मंजिल 4 और गहरी मंजिलें बंद हैं", "الطوابق 4 والأعمق تبقى مغلقة" },
 	{ "world.directory", "Floor index\n01 Office\n02 Office\n03 Office\n04 Closed", "楼层索引\n01 办公\n02 办公\n03 办公\n04 封闭", "樓層索引\n01 辦公\n02 辦公\n03 辦公\n04 封閉", "階層案内\n01 オフィス\n02 オフィス\n03 オフィス\n04 閉鎖", "층 안내\n01 사무\n02 사무\n03 사무\n04 폐쇄", "Índice de plantas\n01 Oficina\n02 Oficina\n03 Oficina\n04 Cerrada", "Índice de andares\n01 Escritório\n02 Escritório\n03 Escritório\n04 Fechado", "Index des étages\n01 Bureau\n02 Bureau\n03 Bureau\n04 Fermé", "Etagenverzeichnis\n01 Büro\n02 Büro\n03 Büro\n04 Geschlossen", "Указатель этажей\n01 Офис\n02 Офис\n03 Офис\n04 Закрыт", "Indeks lantai\n01 Kantor\n02 Kantor\n03 Kantor\n04 Tertutup", "สารบัญชั้น\n01 สำนักงาน\n02 สำนักงาน\n03 สำนักงาน\n04 ปิด", "Mục lục tầng\n01 Văn phòng\n02 Văn phòng\n03 Văn phòng\n04 Đóng", "Kat dizini\n01 Ofis\n02 Ofis\n03 Ofis\n04 Kapalı", "Spis pięter\n01 Biuro\n02 Biuro\n03 Biuro\n04 Zamknięte", "Indice piani\n01 Ufficio\n02 Ufficio\n03 Ufficio\n04 Chiuso", "मंजिल सूची\n01 कार्यालय\n02 कार्यालय\n03 कार्यालय\n04 बंद", "فهرس الطوابق\n01 مكتب\n02 مكتب\n03 مكتب\n04 مغلق" },
 	{ "world.manager", "Manager", "经理室", "經理室", "マネジャー室", "관리실", "Gerencia", "Gerência", "Direction", "Leitung", "Кабинет", "Manajer", "ผู้จัดการ", "Quản lý", "Müdür", "Kierownik", "Direzione", "प्रबंधक", "المدير" },
@@ -1046,7 +1046,7 @@ LocaleData.Rows = {
 	{ "classShort.Sonar", "Scout", "侦察兵", "偵察兵", "斥候", "정찰병", "Explorador", "Batedor", "Éclaireur", "Späher", "Разведчик", "Pengintai", "หน่วยลาดตระเวน", "Trinh sát", "İzci", "Zwiadowca", "Esploratore", "स्काउट", "كشاف" },
 	{ "classShort.Medic", "Medic", "医疗兵", "醫療兵", "衛生兵", "의무병", "Médico", "Médico", "Médecin", "Sanitäter", "Медик", "Medis", "แพทย์", "Quân y", "Sıhhiyeci", "Medyk", "Medico", "मेडिक", "مسعف" },
 	{ "prompt.selectClass", "Select this character", "选择该职业", "選擇該職業", "このキャラクターを選ぶ", "이 캐릭터 선택", "Elegir este personaje", "Selecionar este personagem", "Choisir ce personnage", "Diesen Charakter wählen", "Выбрать этого персонажа", "Pilih karakter ini", "เลือกตัวละครนี้", "Chọn nhân vật này", "Bu karakteri seç", "Wybierz tę postać", "Scegli questo personaggio", "यह किरदार चुनें", "اختر هذه الشخصية" },
-	{ "prompt.walkCircle", "Walk into the circle", "走进光圈", "走進光圈", "円の中に入る", "원 안으로 들어가기", "Entra en el círculo", "Entre no círculo", "Entrez dans le cercle", "In den Kreis gehen", "Войдите в круг", "Masuk ke lingkaran", "เดินเข้าไปในวง", "Đi vào vòng", "Dairenin içine gir", "Wejdź do kręgu", "Entra nel cerchio", "वृत्त में जाएँ", "ادخل الدائرة" },
+	{ "prompt.walkCircle", "Enter the room gate", "走进房间门", "走進房間門", "ルームゲートに入る", "방 게이트로 들어가기", "Entra por la puerta de la sala", "Entre pelo portão da sala", "Entrez par la porte de salle", "Durch das Raumtor gehen", "Войдите в ворота комнаты", "Masuk gerbang ruang", "เข้าประตูห้อง", "Vào cổng phòng", "Oda kapısından gir", "Wejdź przez bramę pokoju", "Entra dal cancello della stanza", "कमरे के द्वार से जाएँ", "ادخل بوابة الغرفة" },
 	{ "prompt.pickup", "Pick up", "拾取", "拾取", "拾う", "줍기", "Recoger", "Pegar", "Ramasser", "Aufheben", "Подобрать", "Ambil", "เก็บ", "Nhặt", "Al", "Podnieś", "Raccogli", "उठाएँ", "التقط" },
 	{ "prompt.stow", "Stow the cargo", "存放货物", "存放貨物", "荷物を置く", "화물 보관", "Guardar la carga", "Guardar a carga", "Ranger la cargaison", "Fracht verstauen", "Убрать груз", "Simpan muatan", "เก็บสินค้า", "Cất hàng", "Yükü yerleştir", "Odłóż ładunek", "Riponi il carico", "माल रखें", "ضع الحمولة" },
 	{ "prompt.column", "Break the support column", "拆除承重柱", "拆除承重柱", "支柱を壊す", "지지 기둥 파괴", "Romper la columna", "Quebrar a coluna", "Briser la colonne", "Stützsäule brechen", "Сломать опорную колонну", "Hancurkan pilar", "ทำลายเสาค้ำ", "Phá cột chịu lực", "Taşıyıcı kolonu kır", "Złam kolumnę nośną", "Rompi la colonna", "सहायक स्तंभ तोड़ें", "اكسر العمود الداعم" },
@@ -1354,7 +1354,7 @@ function GameStateService.init()
 	state:SetAttribute("Timer", 0)
 	state:SetAttribute("Score", 0)
 	state:SetAttribute("LootValue", 0)
-	state:SetAttribute("Message", "Choose a character, then enter a circle.\nWalking out does not leave. Use Leave.\nThe host starts a 30 second countdown.")
+	state:SetAttribute("Message", "Choose a character on a raised platform.\nEnter a room gate. Walking out does not leave. Use Leave.\nConfirm, wait for the countdown, then search the floor.\nReturn to the elevator before the alarm.")
 	state:SetAttribute("ThreatAwake", false)
 	state:SetAttribute("ContinueVotes", 0)
 end
@@ -1851,7 +1851,7 @@ function RoundDirector.onReady(player: Player)
 	if GameState.phase() ~= "Lobby" then
 		return
 	end
-	notify("Choose a character, then enter a circle.\nWalking out does not leave. Use Leave.\nThe host starts a 30 second countdown.")
+	notify("Choose a character on a raised platform.\nEnter a room gate. Walking out does not leave. Use Leave.\nConfirm, wait for the countdown, then search the floor.\nReturn to the elevator before the alarm.")
 end
 
 function RoundDirector.onInteract(player: Player)
@@ -2143,10 +2143,12 @@ local function hook(player: Player)
 	player.CharacterAdded:Connect(function(character)
 		PlayerService.onCharacter(player, character)
 		MatchService.applyCharacter(player)
+		MatchService.syncPlayer(player)
 	end)
 	if player.Character then
 		PlayerService.onCharacter(player, player.Character)
 		MatchService.applyCharacter(player)
+		MatchService.syncPlayer(player)
 	end
 end
 
@@ -2619,9 +2621,9 @@ local function ceilingLamp(parent: Instance, x: number, z: number, dead: boolean
 	if not dead then
 		fixture:SetAttribute("Flicker", math.random() < 0.35)
 		WorldKit.softGlow(parent, "FluoroGlow", Vector3.new(4.1, 0.05, 0.38), CFrame.new(x, 12.02, z), Color3.fromRGB(246, 238, 220))
-		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(244, 232, 208), 0.62, 22, 74)
+		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(244, 232, 208), 0.92, 24, 76)
 		light.Shadows = true
-		WorldKit.pointLight(fixture, Color3.fromRGB(246, 236, 216), 0.28, 16)
+		WorldKit.pointLight(fixture, Color3.fromRGB(246, 236, 216), 0.42, 18)
 	end
 	return fixture
 end
@@ -2880,7 +2882,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 			Transparency = 1,
 			CanCollide = false,
 		})
-		local light = WorldKit.pointLight(fill, Color3.fromRGB(240, 230, 212), 0.28, 18)
+		local light = WorldKit.pointLight(fill, Color3.fromRGB(240, 230, 212), 0.38, 20)
 		light.Shadows = false
 	end
 	for _, pos in ipairs({ Vector3.new(0, 6.2, 18), Vector3.new(0, 6.2, 46) }) do
@@ -3447,7 +3449,7 @@ local function setPadIdle(id: number)
 	local gui = pad:FindFirstChild("Label")
 	local label = gui and gui:FindFirstChildOfClass("TextLabel")
 	if label then
-		label.Text = "Enter a circle to create a room"
+		label.Text = "Enter a room gate"
 		label.AutoLocalize = true
 	end
 end
@@ -3518,6 +3520,17 @@ function MatchService.members(): { Player }
 	return list
 end
 
+function MatchService.syncPlayer(player: Player)
+	for _, room in pairs(rooms) do
+		for _, userId in ipairs(room.members) do
+			if userId == player.UserId then
+				publishRoom(room)
+				return
+			end
+		end
+	end
+end
+
 function MatchService.applyCharacter(player: Player)
 	if matchActive and matchMembers[player.UserId] then
 		setCharacterGroup(player, "MatchCrew")
@@ -3577,11 +3590,9 @@ function MatchService.beginMatch(players: { Player })
 	setBarrier(true)
 end
 
-local function onAnyCircle(position: Vector3): boolean
+local function onAnyGate(position: Vector3): boolean
 	for _, circle in ipairs(CIRCLES) do
-		local dx = position.X - circle.x
-		local dz = position.Z - circle.z
-		if dx * dx + dz * dz <= 12 then
+		if math.abs(position.X - circle.x) <= 2.4 and math.abs(position.Z - circle.z) <= 1.8 then
 			return true
 		end
 	end
@@ -3615,7 +3626,7 @@ local function tryJoin(player: Player, circleId: number)
 		}
 		rooms[circleId] = room
 		publishRoom(room)
-		Net.event("Notify"):FireClient(player, "Room created. Set the player count. Other players join by entering the same circle. Walking out does not leave. Use Leave.")
+		Net.event("Notify"):FireClient(player, "Room created. Set the player count. Other players join through the same gate. Walking out does not leave. Use Leave.")
 		return
 	end
 	if room.state ~= "Open" then
@@ -3742,27 +3753,24 @@ function MatchService.build(parent: Instance)
 	barrier.CollisionGroup = "MatchBarrier"
 
 	for _, circle in ipairs(CIRCLES) do
-		local yaw = CFrame.Angles(0, 0, math.rad(90))
-		local glow = Color3.fromRGB(246, 236, 214)
+		local pale = Color3.fromRGB(246, 236, 214)
 		local origin = CFrame.new(circle.x, 0, circle.z)
-		local haze = WorldKit.hazeDisc(parent, "MatchHaze" .. circle.id, 8.4, origin * CFrame.new(0, 0.14, 0) * yaw, glow, 0.88)
-		local halo = WorldKit.hazeDisc(parent, "MatchHalo" .. circle.id, 7.3, origin * CFrame.new(0, 0.2, 0) * yaw, glow, 0.76)
-		local pad = WorldKit.hazeDisc(parent, "MatchCircle" .. circle.id, 6.2, origin * CFrame.new(0, 0.28, 0) * yaw, glow, 0.44)
-		local core = WorldKit.hazeDisc(parent, "MatchCore" .. circle.id, 2.8, origin * CFrame.new(0, 0.34, 0) * yaw, glow, 0.62)
-		WorldKit.hazeMist(pad, glow)
+		WorldKit.part(parent, "GatePostL" .. circle.id, Vector3.new(0.38, 5.4, 0.38), origin * CFrame.new(-2.15, 2.7, 0), Color3.fromRGB(92, 84, 72), Enum.Material.Metal)
+		WorldKit.part(parent, "GatePostR" .. circle.id, Vector3.new(0.38, 5.4, 0.38), origin * CFrame.new(2.15, 2.7, 0), Color3.fromRGB(92, 84, 72), Enum.Material.Metal)
+		WorldKit.part(parent, "GateLintel" .. circle.id, Vector3.new(4.7, 0.34, 0.42), origin * CFrame.new(0, 5.35, 0), Color3.fromRGB(108, 98, 82), Enum.Material.Metal)
+		local pad = WorldKit.part(parent, "MatchGate" .. circle.id, Vector3.new(4.2, 0.16, 2.6), origin * CFrame.new(0, 0.12, 0), pale, Enum.Material.SmoothPlastic, {
+			CanCollide = false,
+			Transparency = 0.28,
+		})
 		pad:SetAttribute("MatchCircle", circle.id)
-		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(244, 234, 210), Vector2.new(4.6, 1.15))
-		labelGui.StudsOffset = Vector3.new(0, 2.2, 0)
-		labelGui.MaxDistance = 8
+		local labelGui = WorldKit.billboard(pad, "Room gate", Color3.fromRGB(244, 234, 210), Vector2.new(3.4, 0.8))
+		labelGui.StudsOffset = Vector3.new(0, 5.6, 0)
+		labelGui.MaxDistance = 14
 		labelGui:SetAttribute("UsePrompt", true)
 		labelGui.AlwaysOnTop = false
-		local light = WorldKit.pointLight(pad, Color3.fromRGB(246, 236, 214), 0.22, 7)
+		local light = WorldKit.pointLight(pad, pale, 0.18, 6)
 		light.Shadows = false
 		pads[circle.id] = pad
-		for _, disc in ipairs({ haze, halo, pad, core }) do
-			disc:SetAttribute("FloatPhase", circle.id)
-		end
-		halo:SetAttribute("FloatPhase", circle.id + 0.15)
 	end
 end
 
@@ -3792,14 +3800,16 @@ function MatchService.bind(onStart: ({ Player }) -> ())
 		for _, player in ipairs(Players:GetPlayers()) do
 			local root = Security.root(player)
 			if root then
-				if rejoinBlocked[player.UserId] and not onAnyCircle(root.Position) then
+				if rejoinBlocked[player.UserId] and not onAnyGate(root.Position) then
 					rejoinBlocked[player.UserId] = nil
 				end
-				-- Walking off a circle does not leave the room. Leave is the Leave button.
+				local held = roomOf(player)
+				if held then
+					publishRoom(held)
+				end
+				-- Walking off a gate does not leave the room. Leave is the Leave button.
 				for _, circle in ipairs(CIRCLES) do
-					local dx = root.Position.X - circle.x
-					local dz = root.Position.Z - circle.z
-					if dx * dx + dz * dz <= 9 then
+					if math.abs(root.Position.X - circle.x) <= 1.9 and math.abs(root.Position.Z - circle.z) <= 1.35 then
 						tryJoin(player, circle.id)
 					end
 				end
@@ -4444,7 +4454,7 @@ function SetDress.lobby(lobby: Model)
 	trim(lobby, "DeadPlant", Vector3.new(0.2, 1.6, 0.2), CFrame.new(-22, 1.7, -24), Color3.fromRGB(62, 70, 48), Enum.Material.Grass)
 
 	local board = WorldKit.part(lobby, "Notice", Vector3.new(4.5, 2.6, 0.12), CFrame.new(18, 7.2, -51.2), Color3.fromRGB(54, 48, 40), Enum.Material.Wood)
-	WorldKit.surfaceText(board, Enum.NormalId.Front, "Room circles\nEnter a circle to create a room\nLeave only with Leave", Color3.fromRGB(220, 200, 150), Color3.fromRGB(36, 32, 28))
+	WorldKit.surfaceText(board, Enum.NormalId.Front, "Room gates\nEnter a gate to create a room\nLeave only with Leave", Color3.fromRGB(220, 200, 150), Color3.fromRGB(36, 32, 28))
 	local locked = WorldKit.part(lobby, "LockedSign", Vector3.new(5.2, 1.1, 0.12), CFrame.new(-18, 8.4, -51.2), Color3.fromRGB(36, 32, 28), Enum.Material.Metal)
 	WorldKit.surfaceText(locked, Enum.NormalId.Front, "Floors 4 and deeper remain closed", Color3.fromRGB(210, 170, 120), Color3.fromRGB(24, 22, 20))
 
@@ -4851,7 +4861,7 @@ local function wornColor(color: Color3, key: string): Color3
 	for i = 1, #key do
 		n += string.byte(key, i)
 	end
-	local d = ((n % 11) - 5) / 255
+	local d = ((n % 15) - 7) / 220
 	return Color3.new(math.clamp(color.R + d, 0, 1), math.clamp(color.G + d * 0.92, 0, 1), math.clamp(color.B + d * 0.84, 0, 1))
 end
 
@@ -5093,22 +5103,6 @@ local function rememberFloat(part: BasePart, phase: number)
 	table.insert(floaters, { part = part, base = part.CFrame, phase = phase })
 end
 
-local function hazeCircle(parent: Instance, prefix: string, diameter: number, origin: CFrame, color: Color3, phase: number): BasePart
-	local yaw = CFrame.Angles(0, 0, math.rad(90))
-	local haze = WorldKit.hazeDisc(parent, prefix .. "Haze", diameter * 1.34, origin * CFrame.new(0, 0.14, 0) * yaw, color, 0.88)
-	local halo = WorldKit.hazeDisc(parent, prefix .. "Halo", diameter * 1.16, origin * CFrame.new(0, 0.2, 0) * yaw, color, 0.76)
-	local pad = WorldKit.hazeDisc(parent, prefix, diameter, origin * CFrame.new(0, 0.28, 0) * yaw, color, 0.46)
-	local core = WorldKit.hazeDisc(parent, prefix .. "Core", diameter * 0.48, origin * CFrame.new(0, 0.34, 0) * yaw, color, 0.64)
-	WorldKit.hazeMist(pad, color)
-	for _, disc in ipairs({ haze, pad, core }) do
-		disc:SetAttribute("FloatPhase", phase)
-		rememberFloat(disc, phase)
-	end
-	halo:SetAttribute("FloatPhase", phase + 0.12)
-	rememberFloat(halo, phase + 0.12)
-	return pad
-end
-
 function WorldService.folder(): Folder
 	return world
 end
@@ -5137,9 +5131,8 @@ local function lighting()
 	Lighting.ColorShift_Top = Color3.fromRGB(86, 80, 70)
 	-- Pale shadows. Emergency lamps still warm the collapse.
 	Lighting.ColorShift_Bottom = Color3.fromRGB(58, 56, 52)
-	Lighting.EnvironmentDiffuseScale = 0.58
-	-- Specular stays modest so lobby stone and avatars do not wash white.
-	Lighting.EnvironmentSpecularScale = 0.18
+	Lighting.EnvironmentDiffuseScale = 0.74
+	Lighting.EnvironmentSpecularScale = 0.22
 	Lighting.FogColor = Color3.fromRGB(92, 88, 80)
 	Lighting.FogStart = 22
 	Lighting.FogEnd = 96
@@ -5149,10 +5142,10 @@ local function lighting()
 	Lighting.ExposureCompensation = 0.34
 
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
-	atmosphere.Density = 0.38
-	atmosphere.Offset = 0.12
-	atmosphere.Haze = 2.4
-	atmosphere.Glare = 0.16
+	atmosphere.Density = 0.42
+	atmosphere.Offset = 0.14
+	atmosphere.Haze = 2.8
+	atmosphere.Glare = 0.18
 	atmosphere.Color = Color3.fromRGB(196, 188, 172)
 	atmosphere.Decay = Color3.fromRGB(120, 114, 104)
 	atmosphere.Parent = Lighting
@@ -5207,11 +5200,11 @@ function WorldService.applyRaidMood(collapsing: boolean)
 		Lighting.FogColor = Color3.fromRGB(92, 88, 80)
 		Lighting.FogStart = 22
 		Lighting.FogEnd = 96
-		Lighting.Ambient = Color3.fromRGB(86, 82, 76)
-		Lighting.OutdoorAmbient = Color3.fromRGB(96, 92, 84)
-		Lighting.ExposureCompensation = 0.08
+		Lighting.Ambient = Color3.fromRGB(108, 104, 96)
+		Lighting.OutdoorAmbient = Color3.fromRGB(118, 112, 102)
+		Lighting.ExposureCompensation = 0.28
 		if grade and grade:IsA("ColorCorrectionEffect") then
-			grade.Brightness = 0.02
+			grade.Brightness = 0.06
 			grade.TintColor = Color3.fromRGB(242, 234, 220)
 			grade.Contrast = 0.08
 			grade.Saturation = -0.02
@@ -5299,21 +5292,22 @@ function WorldService.buildLobby()
 	}
 	local pale = Color3.fromRGB(246, 240, 226)
 	for index, info in ipairs(classes) do
-		local pad = hazeCircle(lobby, "Class_" .. info.id, 5.1, CFrame.new(info.x, 0, -40), pale, index * 0.7)
+		WorldKit.part(lobby, "ClassBase_" .. info.id, Vector3.new(5.2, 0.28, 5.2), CFrame.new(info.x, 0.16, -40), Color3.fromRGB(118, 110, 98), Enum.Material.Limestone)
+		local pad = WorldKit.part(lobby, "Class_" .. info.id, Vector3.new(4.4, 0.55, 4.4), CFrame.new(info.x, 0.52, -40), Color3.fromRGB(168, 158, 142), Enum.Material.Marble)
 		pad:SetAttribute("ClassId", info.id)
-		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(244, 234, 210), Vector2.new(4.4, 1.15))
-		classLabel.StudsOffset = Vector3.new(0, 2.4, 0)
-		classLabel.MaxDistance = 10
+		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(244, 234, 210), Vector2.new(4.2, 0.9))
+		classLabel.StudsOffset = Vector3.new(0, 2.8, 0)
+		classLabel.MaxDistance = 16
 		classLabel:SetAttribute("UsePrompt", true)
 		classLabel:SetAttribute("ClassId", info.id)
-		local light = WorldKit.pointLight(pad, pale, 0.2, 6)
+		local light = WorldKit.pointLight(pad, pale, 0.16, 5)
 		light.Shadows = false
 	end
 
 	local ready = WorldKit.part(lobby, "ReadyConsole", Vector3.new(2.2, 3.2, 1.2), CFrame.new(0, 1.6, -20), Color3.fromRGB(28, 32, 34), Enum.Material.Metal)
 	ready:SetAttribute("ReadyConsole", true)
 	WorldKit.surfaceText(ready, Enum.NormalId.Front, "ROOMS", Color3.fromRGB(244, 234, 210), Color3.fromRGB(48, 44, 38))
-	local readyLabel = WorldKit.billboard(ready, "Enter a circle to create a room", Color3.fromRGB(244, 234, 210), Vector2.new(5.2, 1.15))
+	local readyLabel = WorldKit.billboard(ready, "Enter a room gate", Color3.fromRGB(244, 234, 210), Vector2.new(4.4, 0.9))
 	readyLabel.StudsOffset = Vector3.new(0, 2.4, 0)
 	readyLabel.MaxDistance = 7
 
@@ -5608,9 +5602,9 @@ local Workspace = game:GetService("Workspace")
 
 local CameraController = {}
 
-local MIN_DISTANCE = 9.2
-local CLEARANCE = 1.15
-local FLOOR_CAMERA_Y = 8.2
+local CLEARANCE = 0.85
+local CABIN_MIN = 3.4
+local OPEN_MIN = 6.2
 
 local function cameraParams(ignore: { Instance }): RaycastParams
 	local params = RaycastParams.new()
@@ -5635,13 +5629,12 @@ local function isCameraBlocker(part: BasePart): boolean
 	if part.Name == "CorrPanel" or part.Name == "WainscotL" or part.Name == "WainscotR" then
 		return true
 	end
-	-- Signs and trim sit in the camera path and must not pull the view into the character.
 	if part.CanCollide == false then
 		return false
 	end
 	local size = part.Size
 	local longest = math.max(size.X, size.Y, size.Z)
-	return longest >= 1.4
+	return longest >= 1.2
 end
 
 local function castHit(origin: Vector3, target: Vector3, ignore: { Instance }): number?
@@ -5659,7 +5652,7 @@ local function castHit(origin: Vector3, target: Vector3, ignore: { Instance }): 
 		end
 	end
 	local ok, sphereHit = pcall(function()
-		return Workspace:Spherecast(origin, 0.42, direction, params)
+		return Workspace:Spherecast(origin, 0.35, direction, params)
 	end)
 	if ok then
 		consider(sphereHit)
@@ -5669,7 +5662,7 @@ local function castHit(origin: Vector3, target: Vector3, ignore: { Instance }): 
 end
 
 local function blocked(position: Vector3, ignore: { Instance }): boolean
-	local parts = Workspace:GetPartBoundsInBox(CFrame.new(position), Vector3.new(1.25, 1.25, 1.25), overlapParams(ignore))
+	local parts = Workspace:GetPartBoundsInBox(CFrame.new(position), Vector3.new(1.05, 1.05, 1.05), overlapParams(ignore))
 	for _, part in ipairs(parts) do
 		if part:IsA("BasePart") and isCameraBlocker(part) then
 			return true
@@ -5687,6 +5680,10 @@ local function insideCabin(position: Vector3): boolean
 		and position.Y < 11
 end
 
+local function inLobby(position: Vector3): boolean
+	return position.Z < -13.2 and position.Z > -52.5 and math.abs(position.X) < 28.5
+end
+
 local function inCorridor(root: BasePart): boolean
 	local p = root.Position
 	return p.Z > 14 and p.Z < 74 and math.abs(p.X) < 6.4
@@ -5698,98 +5695,124 @@ local function behindPoint(root: BasePart, distance: number): Vector3
 	if flat.Magnitude < 0.05 then
 		flat = Vector3.new(0, 0, -1)
 	end
-	return root.Position - flat.Unit * distance + Vector3.new(0, 2.2, 0)
+	return root.Position - flat.Unit * distance + Vector3.new(0, 2.15, 0)
 end
 
-local function holdDistance(position: Vector3, root: BasePart): Vector3
-	local flat = Vector3.new(position.X - root.Position.X, 0, position.Z - root.Position.Z)
-	if flat.Magnitude >= MIN_DISTANCE - 0.15 then
-		return position
-	end
-	local back = behindPoint(root, MIN_DISTANCE + 1.4)
-	return Vector3.new(back.X, position.Y, back.Z)
-end
-
-local function clampPlayable(position: Vector3, root: BasePart): Vector3
-	local y = math.clamp(position.Y, 2.6, FLOOR_CAMERA_Y)
-	local clamped: Vector3
+local function clampToRoom(position: Vector3, root: BasePart): Vector3
 	if insideCabin(root.Position) then
-		clamped = Vector3.new(math.clamp(position.X, -5.5, 5.5), math.clamp(y, 2.6, 9.6), math.clamp(position.Z, -14.3, -1.6))
-	elseif root.Position.Z < -14 then
-		clamped = Vector3.new(position.X, math.clamp(position.Y, 2.2, 14.2), position.Z)
+		return Vector3.new(
+			math.clamp(position.X, -6.05, 6.05),
+			math.clamp(position.Y, 1.8, 10.1),
+			math.clamp(position.Z, -14.85, -1.55)
+		)
+	end
+	if inLobby(root.Position) then
+		return Vector3.new(
+			math.clamp(position.X, -26.6, 26.6),
+			math.clamp(position.Y, 1.7, 15.1),
+			math.clamp(position.Z, -50.7, -16.7)
+		)
+	end
+	local x = position.X
+	local z = position.Z
+	if inCorridor(root) then
+		x = math.clamp(x, -4.55, 4.55)
+		z = math.clamp(z, 2.4, 72.5)
 	elseif root.Position.Z < 16 then
-		-- Keep enough depth behind a player standing in the doorway.
-		local zMin = math.min(-13.8, root.Position.Z - MIN_DISTANCE - 2)
-		local zMax = math.max(18.5, root.Position.Z + MIN_DISTANCE + 2)
-		clamped = Vector3.new(math.clamp(position.X, -8.8, 8.8), y, math.clamp(position.Z, zMin, zMax))
+		x = math.clamp(x, -12.2, 12.2)
+		z = math.clamp(z, -0.4, 15.4)
 	else
-		local x = position.X
-		if inCorridor(root) then
-			x = math.clamp(x, -3.55, 3.55)
-		else
-			x = math.clamp(x, -31.2, 39.2)
-		end
-		clamped = Vector3.new(x, y, math.clamp(position.Z, 2.2, 96.4))
+		x = math.clamp(x, -31.4, 39.4)
+		z = math.clamp(z, 2.4, 97.2)
 	end
-	return holdDistance(clamped, root)
+	return Vector3.new(x, math.clamp(position.Y, 2.2, 11.4), z)
 end
 
-local function usable(position: Vector3, origin: Vector3, ignore: { Instance }): boolean
-	return not blocked(position, ignore) and (position - origin).Magnitude >= MIN_DISTANCE - 0.35
+local function minDistance(root: BasePart): number
+	if insideCabin(root.Position) then
+		return CABIN_MIN
+	end
+	return OPEN_MIN
 end
 
-local function placeCamera(root: BasePart, desired: Vector3, ignore: { Instance }): (Vector3, boolean)
-	local origin = root.Position + Vector3.new(0, 1.6, 0)
-	local delta = desired - origin
-	if delta.Magnitude < 0.25 then
-		desired = behindPoint(root, MIN_DISTANCE + 0.8)
-		delta = desired - origin
-	end
-	local distance = delta.Magnitude
-	local unit = delta.Unit
+local function shortenToWall(origin: Vector3, desired: Vector3, ignore: { Instance }): Vector3
 	local hit = castHit(origin, desired, ignore)
-	local safe = distance
-	if hit then
-		safe = math.max(hit - CLEARANCE, 0.4)
+	if not hit then
+		return desired
 	end
-	safe = math.max(safe, MIN_DISTANCE)
-	if hit and hit - CLEARANCE < MIN_DISTANCE then
-		safe = MIN_DISTANCE
+	local delta = desired - origin
+	local distance = delta.Magnitude
+	if distance < 0.05 then
+		return desired
 	end
-	local placed = clampPlayable(origin + unit * safe, root)
-	local relocated = hit ~= nil or blocked(placed, ignore) or (placed - origin).Magnitude < MIN_DISTANCE - 0.2
-	if usable(placed, origin, ignore) then
-		return placed, relocated
+	local safe = math.max(hit - CLEARANCE, 1.5)
+	return origin + delta.Unit * math.min(safe, distance)
+end
+
+local function usable(position: Vector3, root: BasePart, ignore: { Instance }): boolean
+	local room = clampToRoom(position, root)
+	if (room - position).Magnitude > 0.05 then
+		return false
+	end
+	return not blocked(position, ignore)
+end
+
+local function placeCamera(root: BasePart, desired: Vector3, ignore: { Instance }): Vector3
+	local origin = root.Position + Vector3.new(0, 1.55, 0)
+	local floorMin = minDistance(root)
+	if (desired - origin).Magnitude < 0.4 then
+		desired = behindPoint(root, floorMin + 1.2)
+	end
+	local pulled = shortenToWall(origin, desired, ignore)
+	local placed = clampToRoom(pulled, root)
+	placed = shortenToWall(origin, placed, ignore)
+	placed = clampToRoom(placed, root)
+	if usable(placed, root, ignore) and (placed - origin).Magnitude >= 2.2 then
+		return placed
 	end
 
-	local side = Vector3.new(-unit.Z, 0, unit.X)
-	if side.Magnitude < 0.05 then
-		side = Vector3.new(1, 0, 0)
+	local look = root.CFrame.LookVector
+	local flat = Vector3.new(look.X, 0, look.Z)
+	if flat.Magnitude < 0.05 then
+		flat = Vector3.new(0, 0, -1)
 	end
-	side = side.Unit
+	flat = flat.Unit
+	local side = Vector3.new(-flat.Z, 0, flat.X)
 	local candidates = {
-		behindPoint(root, MIN_DISTANCE + 0.6),
-		Vector3.new(0, origin.Y + 1.1, placed.Z),
-		origin + side * 2.4 + Vector3.new(0, 0.8, 0) - Vector3.new(unit.X, 0, unit.Z) * MIN_DISTANCE,
-		origin - side * 2.4 + Vector3.new(0, 0.8, 0) - Vector3.new(unit.X, 0, unit.Z) * MIN_DISTANCE,
-		origin + Vector3.new(0, 1.8, 0) - Vector3.new(unit.X, 0, unit.Z) * MIN_DISTANCE,
-		Vector3.new(math.clamp(root.Position.X * 0.25, -2.2, 2.2), origin.Y + 1.2, placed.Z),
+		behindPoint(root, floorMin),
+		behindPoint(root, floorMin * 0.72),
+		root.Position - flat * (floorMin * 0.55) + side * 1.6 + Vector3.new(0, 2.4, 0),
+		root.Position - flat * (floorMin * 0.55) - side * 1.6 + Vector3.new(0, 2.4, 0),
+		root.Position - flat * 2.8 + Vector3.new(0, 3.1, 0),
+		root.Position + Vector3.new(0, 3.4, 0) - flat * 3.2,
 	}
+	local best: Vector3? = nil
+	local bestDist = -1
 	for _, candidate in ipairs(candidates) do
-		local nextPos = clampPlayable(candidate, root)
-		if usable(nextPos, origin, ignore) then
-			return nextPos, true
+		local nextPos = clampToRoom(shortenToWall(origin, candidate, ignore), root)
+		nextPos = clampToRoom(nextPos, root)
+		local dist = (nextPos - origin).Magnitude
+		if usable(nextPos, root, ignore) and dist > bestDist and dist >= 2.2 then
+			best = nextPos
+			bestDist = dist
 		end
 	end
-	local fallback = clampPlayable(behindPoint(root, MIN_DISTANCE + 1.4) + Vector3.new(0, 0.6, 0), root)
-	return holdDistance(fallback, root), true
+	if best then
+		return best
+	end
+	local fallback = clampToRoom(behindPoint(root, math.max(2.6, floorMin * 0.5)), root)
+	fallback = clampToRoom(shortenToWall(origin, fallback, ignore), root)
+	if blocked(fallback, ignore) then
+		fallback = clampToRoom(root.Position + Vector3.new(0, 3.2, 0) - flat * 2.4, root)
+	end
+	return fallback
 end
 
 function CameraController.start()
 	local player = Players.LocalPlayer
 	local state = ReplicatedStorage:WaitForChild("RunState")
 	player.CameraMode = Enum.CameraMode.Classic
-	player.CameraMinZoomDistance = 9
+	player.CameraMinZoomDistance = 4
 	player.CameraMaxZoomDistance = 14
 
 	RunService:BindToRenderStep("SubsidenceCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
@@ -5811,37 +5834,28 @@ function CameraController.start()
 		camera.FieldOfView += (targetFov - camera.FieldOfView) * math.clamp(dt * 7, 0, 1)
 
 		local ignore = { character }
-		local origin = root.Position + Vector3.new(0, 1.7, 0)
 		local desired = camera.CFrame.Position
-		if (desired - origin).Magnitude < MIN_DISTANCE then
-			desired = behindPoint(root, MIN_DISTANCE + 1.1)
-		end
-		local safePos, relocated = placeCamera(root, desired, ignore)
-		if (safePos - origin).Magnitude < MIN_DISTANCE - 0.3 then
-			safePos = behindPoint(root, MIN_DISTANCE + 1.4)
-			relocated = true
-		end
-		safePos = holdDistance(safePos, root)
+		local safePos = placeCamera(root, desired, ignore)
 		if phase == "Descent" or phase == "CollapseWarning" then
-			local shake = if phase == "CollapseWarning" then 0.06 else 0.03
+			local shake = if phase == "CollapseWarning" then 0.05 else 0.025
 			local t = os.clock()
-			safePos += Vector3.new(math.sin(t * 18) * shake, math.cos(t * 14) * shake * 0.5, 0)
-			safePos = clampPlayable(safePos, root)
+			safePos += Vector3.new(math.sin(t * 18) * shake, math.cos(t * 14) * shake * 0.4, 0)
+			safePos = clampToRoom(safePos, root)
+			safePos = placeCamera(root, safePos, ignore)
 		end
-		local ahead = origin + root.CFrame.LookVector * 8 + Vector3.new(0, 0.4, 0)
-		if relocated or blocked(safePos, ignore) or (safePos - origin).Magnitude < MIN_DISTANCE then
+		local origin = root.Position + Vector3.new(0, 1.6, 0)
+		local ahead = origin + root.CFrame.LookVector * 7
+		if (safePos - desired).Magnitude > 1.2 or blocked(safePos, ignore) then
 			camera.CFrame = CFrame.lookAt(safePos, ahead)
 		else
 			camera.CFrame = CFrame.new(safePos) * (camera.CFrame - camera.CFrame.Position)
 			local look = camera.CFrame.LookVector
 			local toRoom = ahead - safePos
-			if toRoom.Magnitude > 0.1 and look:Dot(toRoom.Unit) < 0.15 then
+			if toRoom.Magnitude > 0.1 and look:Dot(toRoom.Unit) < 0.05 then
 				camera.CFrame = CFrame.lookAt(safePos, ahead)
 			end
 		end
 	end)
-
-	UserInputService.MouseIconEnabled = true
 end
 
 return CameraController
@@ -5871,9 +5885,10 @@ local state: Folder
 
 local function safeFont(weight: Enum.FontWeight): Font
 	for _, family in ipairs({
+		"rbxasset://fonts/families/Montserrat.json",
 		"rbxasset://fonts/families/BuilderSans.json",
 		"rbxasset://fonts/families/GothamSSm.json",
-		"rbxasset://fonts/families/SourceSansPro.json",
+		"rbxasset://fonts/families/SourceHanSansCN.json",
 	}) do
 		local ok, font = pcall(function()
 			return Font.new(family, weight)
@@ -5936,34 +5951,34 @@ local function panel(parent, name, size, pos)
 	f.Name = name
 	f.Size = size
 	f.Position = pos
-	f.BackgroundColor3 = Color3.fromRGB(12, 14, 16)
-	f.BackgroundTransparency = 0.16
+	f.BackgroundColor3 = Color3.fromRGB(232, 236, 238)
+	f.BackgroundTransparency = 0.46
 	f.BorderSizePixel = 0
 	f.ClipsDescendants = false
 	f.Parent = parent
-	corner(f, 14)
-	stroke(f, Color3.fromRGB(214, 196, 150), 0.28)
+	corner(f, 18)
+	stroke(f, Color3.fromRGB(236, 232, 220), 0.42)
 
 	local shadow = Instance.new("Frame")
 	shadow.Name = "Drop"
-	shadow.BackgroundColor3 = Color3.new(0, 0, 0)
-	shadow.BackgroundTransparency = 0.62
+	shadow.BackgroundColor3 = Color3.fromRGB(8, 8, 10)
+	shadow.BackgroundTransparency = 0.55
 	shadow.BorderSizePixel = 0
-	shadow.Size = UDim2.new(1, 8, 1, 8)
-	shadow.Position = UDim2.fromOffset(-4, 3)
+	shadow.Size = UDim2.new(1, 14, 1, 14)
+	shadow.Position = UDim2.fromOffset(-7, 6)
 	shadow.ZIndex = 0
 	shadow.Parent = f
-	corner(shadow, 18)
+	corner(shadow, 22)
 
 	local wash = Instance.new("Frame")
 	wash.Name = "Wash"
-	wash.BackgroundColor3 = Color3.fromRGB(28, 32, 34)
-	wash.BackgroundTransparency = 0.28
+	wash.BackgroundColor3 = Color3.fromRGB(22, 24, 28)
+	wash.BackgroundTransparency = 0.38
 	wash.BorderSizePixel = 0
 	wash.Size = UDim2.fromScale(1, 1)
 	wash.ZIndex = 1
 	wash.Parent = f
-	corner(wash, 16)
+	corner(wash, 18)
 	local grad = Instance.new("UIGradient")
 	grad.Transparency = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, 0.08),
@@ -6140,8 +6155,13 @@ function HudController.start()
 
 	local top = panel(gui, "Top", UDim2.fromOffset(420, 108), UDim2.new(0.5, -210, 0, topInset))
 	local title = label(top, "Title", "SUBSIDENCE 999", UDim2.new(1, -20, 0, 22), UDim2.fromOffset(16, 4), true, 18)
-	title.TextColor3 = Color3.fromRGB(226, 206, 154)
+	title.TextColor3 = Color3.fromRGB(236, 220, 176)
 	title.AutoLocalize = false
+	local titleGlow = Instance.new("UIStroke")
+	titleGlow.Color = Color3.fromRGB(246, 232, 196)
+	titleGlow.Transparency = 0.45
+	titleGlow.Thickness = 1.2
+	titleGlow.Parent = title
 	label(top, "Phase", "", UDim2.new(1, -20, 0, 18), UDim2.fromOffset(16, 32), false, 15)
 	label(top, "Timer", "", UDim2.new(1, -20, 0, 18), UDim2.fromOffset(16, 54), true, 15)
 
@@ -6159,7 +6179,7 @@ function HudController.start()
 	label(right, "Carry", "", UDim2.new(1, -22, 0, 18), UDim2.fromOffset(16, 50), false, 14)
 	label(right, "Class", "", UDim2.new(1, -22, 0, 18), UDim2.fromOffset(16, 72), false, 14)
 
-	local msg = label(gui, "Message", "", UDim2.new(0.72, 0, 0, 58), UDim2.new(0.14, 0, 0, 118), false, 14)
+	local msg = label(gui, "Message", "", UDim2.new(0.72, 0, 0, 78), UDim2.new(0.14, 0, 0, 118), false, 14)
 	msg.TextXAlignment = Enum.TextXAlignment.Center
 	msg.TextYAlignment = Enum.TextYAlignment.Top
 	msg.TextWrapped = true
@@ -6265,11 +6285,12 @@ function HudController.start()
 		local camera = Workspace.CurrentCamera
 		local view = if camera then camera.ViewportSize else Vector2.new(1280, 720)
 		local phone = view.X < 900 or view.Y < 520
+		local tablet = not phone and (view.X < 1180 or view.Y < 760)
 		if phone then
 			top.Size = UDim2.fromOffset(280, 92)
 			top.Position = UDim2.new(0.5, -140, 0, 6)
 			msg.Position = UDim2.new(0.06, 0, 0, 100)
-			msg.Size = UDim2.new(0.88, 0, 0, 60)
+			msg.Size = UDim2.new(0.88, 0, 0, 78)
 			msg.TextSize = 12
 			msg.TextWrapped = true
 			local pointsH = 96
@@ -6282,8 +6303,8 @@ function HudController.start()
 			right.Position = UDim2.fromOffset(8, pointsY)
 			shopBtn.Size = UDim2.fromOffset(140, 44)
 			shopBtn.Position = UDim2.new(0.5, -70, 1, if room.Visible then -304 else -56)
-			room.Size = UDim2.fromOffset(280, 236)
-			room.Position = UDim2.new(0.5, -140, 1, -252)
+			room.Size = UDim2.fromOffset(280, 268)
+			room.Position = UDim2.new(0.5, -140, 1, -284)
 			shop.Size = UDim2.fromOffset(300, 320)
 			shop.Position = UDim2.new(0.5, -150, 0.5, -160)
 			overlay.Size = UDim2.fromOffset(320, 268)
@@ -6316,12 +6337,20 @@ function HudController.start()
 			btnB.Size = UDim2.new(0.78, 0, 0, 42)
 			btnB.Position = UDim2.new(0.11, 0, 1, -52)
 			msg.Position = UDim2.new(0.12, 0, 0, topInset + 112)
-			msg.Size = UDim2.new(0.76, 0, 0, 58)
-			msg.TextSize = 15
+			msg.Size = UDim2.new(0.76, 0, 0, 82)
+			msg.TextSize = if tablet then 14 else 15
 			msg.TextWrapped = true
+			if tablet then
+				room.Size = UDim2.fromOffset(320, 260)
+				room.Position = UDim2.new(1, -336, 1, -276)
+				shop.Size = UDim2.fromOffset(340, 332)
+			end
 		end
 		if room.Visible and not phone then
 			shopBtn.Position = UDim2.new(1, -176, 1, -340)
+		end
+		for _, frame in ipairs({ top, left, right, room, shop, overlay }) do
+			frame:SetAttribute("BaseY", frame.Position.Y.Offset)
 		end
 	end
 	layout()
@@ -6485,6 +6514,17 @@ function HudController.start()
 		player:GetAttributeChangedSignal(attr):Connect(refresh)
 	end
 	refresh()
+
+	local RunService = game:GetService("RunService")
+	RunService.RenderStepped:Connect(function()
+		local bob = math.sin(os.clock() * 1.4) * 3
+		for _, frame in ipairs({ top, left, right, room, shop, overlay }) do
+			local base = frame:GetAttribute("BaseY")
+			if typeof(base) == "number" then
+				frame.Position = UDim2.new(frame.Position.X.Scale, frame.Position.X.Offset, frame.Position.Y.Scale, base + bob)
+			end
+		end
+	end)
 
 	Net.event("Notify").OnClientEvent:Connect(function(text)
 		if typeof(text) == "string" and tostring(state:GetAttribute("Phase")) ~= "CollapseWarning" then
@@ -6780,7 +6820,7 @@ local function choose(): (string?, boolean)
 					if pad:IsA("BasePart") and pad:GetAttribute("MatchCircle") then
 						local dx = root.Position.X - pad.Position.X
 						local dz = root.Position.Z - pad.Position.Z
-						if dx * dx + dz * dz <= CIRCLE_RANGE * CIRCLE_RANGE then
+						if math.abs(dx) <= 2.6 and math.abs(dz) <= 2.2 then
 							return Locale.text("prompt.walkCircle"), false
 						end
 					end

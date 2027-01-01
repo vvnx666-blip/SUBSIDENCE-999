@@ -243,7 +243,7 @@ function RoundDirector.onReady(player: Player)
 	if GameState.phase() ~= "Lobby" then
 		return
 	end
-	notify("Choose a character, then enter a circle.\nWalking out does not leave. Use Leave.\nThe host starts a 30 second countdown.")
+	notify("Choose a character on a raised platform.\nEnter a room gate. Walking out does not leave. Use Leave.\nConfirm, wait for the countdown, then search the floor.\nReturn to the elevator before the alarm.")
 end
 
 function RoundDirector.onInteract(player: Player)

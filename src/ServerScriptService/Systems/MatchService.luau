@@ -108,7 +108,7 @@ local function setPadIdle(id: number)
 	local gui = pad:FindFirstChild("Label")
 	local label = gui and gui:FindFirstChildOfClass("TextLabel")
 	if label then
-		label.Text = "Enter a circle to create a room"
+		label.Text = "Enter a room gate"
 		label.AutoLocalize = true
 	end
 end
@@ -179,6 +179,17 @@ function MatchService.members(): { Player }
 	return list
 end
 
+function MatchService.syncPlayer(player: Player)
+	for _, room in pairs(rooms) do
+		for _, userId in ipairs(room.members) do
+			if userId == player.UserId then
+				publishRoom(room)
+				return
+			end
+		end
+	end
+end
+
 function MatchService.applyCharacter(player: Player)
 	if matchActive and matchMembers[player.UserId] then
 		setCharacterGroup(player, "MatchCrew")
@@ -238,11 +249,9 @@ function MatchService.beginMatch(players: { Player })
 	setBarrier(true)
 end
 
-local function onAnyCircle(position: Vector3): boolean
+local function onAnyGate(position: Vector3): boolean
 	for _, circle in ipairs(CIRCLES) do
-		local dx = position.X - circle.x
-		local dz = position.Z - circle.z
-		if dx * dx + dz * dz <= 12 then
+		if math.abs(position.X - circle.x) <= 2.4 and math.abs(position.Z - circle.z) <= 1.8 then
 			return true
 		end
 	end
@@ -276,7 +285,7 @@ local function tryJoin(player: Player, circleId: number)
 		}
 		rooms[circleId] = room
 		publishRoom(room)
-		Net.event("Notify"):FireClient(player, "Room created. Set the player count. Other players join by entering the same circle. Walking out does not leave. Use Leave.")
+		Net.event("Notify"):FireClient(player, "Room created. Set the player count. Other players join through the same gate. Walking out does not leave. Use Leave.")
 		return
 	end
 	if room.state ~= "Open" then
@@ -403,27 +412,24 @@ function MatchService.build(parent: Instance)
 	barrier.CollisionGroup = "MatchBarrier"
 
 	for _, circle in ipairs(CIRCLES) do
-		local yaw = CFrame.Angles(0, 0, math.rad(90))
-		local glow = Color3.fromRGB(246, 236, 214)
+		local pale = Color3.fromRGB(246, 236, 214)
 		local origin = CFrame.new(circle.x, 0, circle.z)
-		local haze = WorldKit.hazeDisc(parent, "MatchHaze" .. circle.id, 8.4, origin * CFrame.new(0, 0.14, 0) * yaw, glow, 0.88)
-		local halo = WorldKit.hazeDisc(parent, "MatchHalo" .. circle.id, 7.3, origin * CFrame.new(0, 0.2, 0) * yaw, glow, 0.76)
-		local pad = WorldKit.hazeDisc(parent, "MatchCircle" .. circle.id, 6.2, origin * CFrame.new(0, 0.28, 0) * yaw, glow, 0.44)
-		local core = WorldKit.hazeDisc(parent, "MatchCore" .. circle.id, 2.8, origin * CFrame.new(0, 0.34, 0) * yaw, glow, 0.62)
-		WorldKit.hazeMist(pad, glow)
+		WorldKit.part(parent, "GatePostL" .. circle.id, Vector3.new(0.38, 5.4, 0.38), origin * CFrame.new(-2.15, 2.7, 0), Color3.fromRGB(92, 84, 72), Enum.Material.Metal)
+		WorldKit.part(parent, "GatePostR" .. circle.id, Vector3.new(0.38, 5.4, 0.38), origin * CFrame.new(2.15, 2.7, 0), Color3.fromRGB(92, 84, 72), Enum.Material.Metal)
+		WorldKit.part(parent, "GateLintel" .. circle.id, Vector3.new(4.7, 0.34, 0.42), origin * CFrame.new(0, 5.35, 0), Color3.fromRGB(108, 98, 82), Enum.Material.Metal)
+		local pad = WorldKit.part(parent, "MatchGate" .. circle.id, Vector3.new(4.2, 0.16, 2.6), origin * CFrame.new(0, 0.12, 0), pale, Enum.Material.SmoothPlastic, {
+			CanCollide = false,
+			Transparency = 0.28,
+		})
 		pad:SetAttribute("MatchCircle", circle.id)
-		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(244, 234, 210), Vector2.new(4.6, 1.15))
-		labelGui.StudsOffset = Vector3.new(0, 2.2, 0)
-		labelGui.MaxDistance = 8
+		local labelGui = WorldKit.billboard(pad, "Room gate", Color3.fromRGB(244, 234, 210), Vector2.new(3.4, 0.8))
+		labelGui.StudsOffset = Vector3.new(0, 5.6, 0)
+		labelGui.MaxDistance = 14
 		labelGui:SetAttribute("UsePrompt", true)
 		labelGui.AlwaysOnTop = false
-		local light = WorldKit.pointLight(pad, Color3.fromRGB(246, 236, 214), 0.22, 7)
+		local light = WorldKit.pointLight(pad, pale, 0.18, 6)
 		light.Shadows = false
 		pads[circle.id] = pad
-		for _, disc in ipairs({ haze, halo, pad, core }) do
-			disc:SetAttribute("FloatPhase", circle.id)
-		end
-		halo:SetAttribute("FloatPhase", circle.id + 0.15)
 	end
 end
 
@@ -453,14 +459,16 @@ function MatchService.bind(onStart: ({ Player }) -> ())
 		for _, player in ipairs(Players:GetPlayers()) do
 			local root = Security.root(player)
 			if root then
-				if rejoinBlocked[player.UserId] and not onAnyCircle(root.Position) then
+				if rejoinBlocked[player.UserId] and not onAnyGate(root.Position) then
 					rejoinBlocked[player.UserId] = nil
 				end
-				-- Walking off a circle does not leave the room. Leave is the Leave button.
+				local held = roomOf(player)
+				if held then
+					publishRoom(held)
+				end
+				-- Walking off a gate does not leave the room. Leave is the Leave button.
 				for _, circle in ipairs(CIRCLES) do
-					local dx = root.Position.X - circle.x
-					local dz = root.Position.Z - circle.z
-					if dx * dx + dz * dz <= 9 then
+					if math.abs(root.Position.X - circle.x) <= 1.9 and math.abs(root.Position.Z - circle.z) <= 1.35 then
 						tryJoin(player, circle.id)
 					end
 				end

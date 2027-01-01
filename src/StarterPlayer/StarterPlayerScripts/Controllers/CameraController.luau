@@ -6,9 +6,9 @@ local Workspace = game:GetService("Workspace")
 
 local CameraController = {}
 
-local MIN_DISTANCE = 9.2
-local CLEARANCE = 1.15
-local FLOOR_CAMERA_Y = 8.2
+local CLEARANCE = 0.85
+local CABIN_MIN = 3.4
+local OPEN_MIN = 6.2
 
 local function cameraParams(ignore: { Instance }): RaycastParams
 	local params = RaycastParams.new()
@@ -33,13 +33,12 @@ local function isCameraBlocker(part: BasePart): boolean
 	if part.Name == "CorrPanel" or part.Name == "WainscotL" or part.Name == "WainscotR" then
 		return true
 	end
-	-- Signs and trim sit in the camera path and must not pull the view into the character.
 	if part.CanCollide == false then
 		return false
 	end
 	local size = part.Size
 	local longest = math.max(size.X, size.Y, size.Z)
-	return longest >= 1.4
+	return longest >= 1.2
 end
 
 local function castHit(origin: Vector3, target: Vector3, ignore: { Instance }): number?
@@ -57,7 +56,7 @@ local function castHit(origin: Vector3, target: Vector3, ignore: { Instance }): 
 		end
 	end
 	local ok, sphereHit = pcall(function()
-		return Workspace:Spherecast(origin, 0.42, direction, params)
+		return Workspace:Spherecast(origin, 0.35, direction, params)
 	end)
 	if ok then
 		consider(sphereHit)
@@ -67,7 +66,7 @@ local function castHit(origin: Vector3, target: Vector3, ignore: { Instance }): 
 end
 
 local function blocked(position: Vector3, ignore: { Instance }): boolean
-	local parts = Workspace:GetPartBoundsInBox(CFrame.new(position), Vector3.new(1.25, 1.25, 1.25), overlapParams(ignore))
+	local parts = Workspace:GetPartBoundsInBox(CFrame.new(position), Vector3.new(1.05, 1.05, 1.05), overlapParams(ignore))
 	for _, part in ipairs(parts) do
 		if part:IsA("BasePart") and isCameraBlocker(part) then
 			return true
@@ -85,6 +84,10 @@ local function insideCabin(position: Vector3): boolean
 		and position.Y < 11
 end
 
+local function inLobby(position: Vector3): boolean
+	return position.Z < -13.2 and position.Z > -52.5 and math.abs(position.X) < 28.5
+end
+
 local function inCorridor(root: BasePart): boolean
 	local p = root.Position
 	return p.Z > 14 and p.Z < 74 and math.abs(p.X) < 6.4
@@ -96,98 +99,124 @@ local function behindPoint(root: BasePart, distance: number): Vector3
 	if flat.Magnitude < 0.05 then
 		flat = Vector3.new(0, 0, -1)
 	end
-	return root.Position - flat.Unit * distance + Vector3.new(0, 2.2, 0)
+	return root.Position - flat.Unit * distance + Vector3.new(0, 2.15, 0)
 end
 
-local function holdDistance(position: Vector3, root: BasePart): Vector3
-	local flat = Vector3.new(position.X - root.Position.X, 0, position.Z - root.Position.Z)
-	if flat.Magnitude >= MIN_DISTANCE - 0.15 then
-		return position
-	end
-	local back = behindPoint(root, MIN_DISTANCE + 1.4)
-	return Vector3.new(back.X, position.Y, back.Z)
-end
-
-local function clampPlayable(position: Vector3, root: BasePart): Vector3
-	local y = math.clamp(position.Y, 2.6, FLOOR_CAMERA_Y)
-	local clamped: Vector3
+local function clampToRoom(position: Vector3, root: BasePart): Vector3
 	if insideCabin(root.Position) then
-		clamped = Vector3.new(math.clamp(position.X, -5.5, 5.5), math.clamp(y, 2.6, 9.6), math.clamp(position.Z, -14.3, -1.6))
-	elseif root.Position.Z < -14 then
-		clamped = Vector3.new(position.X, math.clamp(position.Y, 2.2, 14.2), position.Z)
+		return Vector3.new(
+			math.clamp(position.X, -6.05, 6.05),
+			math.clamp(position.Y, 1.8, 10.1),
+			math.clamp(position.Z, -14.85, -1.55)
+		)
+	end
+	if inLobby(root.Position) then
+		return Vector3.new(
+			math.clamp(position.X, -26.6, 26.6),
+			math.clamp(position.Y, 1.7, 15.1),
+			math.clamp(position.Z, -50.7, -16.7)
+		)
+	end
+	local x = position.X
+	local z = position.Z
+	if inCorridor(root) then
+		x = math.clamp(x, -4.55, 4.55)
+		z = math.clamp(z, 2.4, 72.5)
 	elseif root.Position.Z < 16 then
-		-- Keep enough depth behind a player standing in the doorway.
-		local zMin = math.min(-13.8, root.Position.Z - MIN_DISTANCE - 2)
-		local zMax = math.max(18.5, root.Position.Z + MIN_DISTANCE + 2)
-		clamped = Vector3.new(math.clamp(position.X, -8.8, 8.8), y, math.clamp(position.Z, zMin, zMax))
+		x = math.clamp(x, -12.2, 12.2)
+		z = math.clamp(z, -0.4, 15.4)
 	else
-		local x = position.X
-		if inCorridor(root) then
-			x = math.clamp(x, -3.55, 3.55)
-		else
-			x = math.clamp(x, -31.2, 39.2)
-		end
-		clamped = Vector3.new(x, y, math.clamp(position.Z, 2.2, 96.4))
+		x = math.clamp(x, -31.4, 39.4)
+		z = math.clamp(z, 2.4, 97.2)
 	end
-	return holdDistance(clamped, root)
+	return Vector3.new(x, math.clamp(position.Y, 2.2, 11.4), z)
 end
 
-local function usable(position: Vector3, origin: Vector3, ignore: { Instance }): boolean
-	return not blocked(position, ignore) and (position - origin).Magnitude >= MIN_DISTANCE - 0.35
+local function minDistance(root: BasePart): number
+	if insideCabin(root.Position) then
+		return CABIN_MIN
+	end
+	return OPEN_MIN
 end
 
-local function placeCamera(root: BasePart, desired: Vector3, ignore: { Instance }): (Vector3, boolean)
-	local origin = root.Position + Vector3.new(0, 1.6, 0)
-	local delta = desired - origin
-	if delta.Magnitude < 0.25 then
-		desired = behindPoint(root, MIN_DISTANCE + 0.8)
-		delta = desired - origin
-	end
-	local distance = delta.Magnitude
-	local unit = delta.Unit
+local function shortenToWall(origin: Vector3, desired: Vector3, ignore: { Instance }): Vector3
 	local hit = castHit(origin, desired, ignore)
-	local safe = distance
-	if hit then
-		safe = math.max(hit - CLEARANCE, 0.4)
+	if not hit then
+		return desired
 	end
-	safe = math.max(safe, MIN_DISTANCE)
-	if hit and hit - CLEARANCE < MIN_DISTANCE then
-		safe = MIN_DISTANCE
+	local delta = desired - origin
+	local distance = delta.Magnitude
+	if distance < 0.05 then
+		return desired
 	end
-	local placed = clampPlayable(origin + unit * safe, root)
-	local relocated = hit ~= nil or blocked(placed, ignore) or (placed - origin).Magnitude < MIN_DISTANCE - 0.2
-	if usable(placed, origin, ignore) then
-		return placed, relocated
+	local safe = math.max(hit - CLEARANCE, 1.5)
+	return origin + delta.Unit * math.min(safe, distance)
+end
+
+local function usable(position: Vector3, root: BasePart, ignore: { Instance }): boolean
+	local room = clampToRoom(position, root)
+	if (room - position).Magnitude > 0.05 then
+		return false
+	end
+	return not blocked(position, ignore)
+end
+
+local function placeCamera(root: BasePart, desired: Vector3, ignore: { Instance }): Vector3
+	local origin = root.Position + Vector3.new(0, 1.55, 0)
+	local floorMin = minDistance(root)
+	if (desired - origin).Magnitude < 0.4 then
+		desired = behindPoint(root, floorMin + 1.2)
+	end
+	local pulled = shortenToWall(origin, desired, ignore)
+	local placed = clampToRoom(pulled, root)
+	placed = shortenToWall(origin, placed, ignore)
+	placed = clampToRoom(placed, root)
+	if usable(placed, root, ignore) and (placed - origin).Magnitude >= 2.2 then
+		return placed
 	end
 
-	local side = Vector3.new(-unit.Z, 0, unit.X)
-	if side.Magnitude < 0.05 then
-		side = Vector3.new(1, 0, 0)
+	local look = root.CFrame.LookVector
+	local flat = Vector3.new(look.X, 0, look.Z)
+	if flat.Magnitude < 0.05 then
+		flat = Vector3.new(0, 0, -1)
 	end
-	side = side.Unit
+	flat = flat.Unit
+	local side = Vector3.new(-flat.Z, 0, flat.X)
 	local candidates = {
-		behindPoint(root, MIN_DISTANCE + 0.6),
-		Vector3.new(0, origin.Y + 1.1, placed.Z),
-		origin + side * 2.4 + Vector3.new(0, 0.8, 0) - Vector3.new(unit.X, 0, unit.Z) * MIN_DISTANCE,
-		origin - side * 2.4 + Vector3.new(0, 0.8, 0) - Vector3.new(unit.X, 0, unit.Z) * MIN_DISTANCE,
-		origin + Vector3.new(0, 1.8, 0) - Vector3.new(unit.X, 0, unit.Z) * MIN_DISTANCE,
-		Vector3.new(math.clamp(root.Position.X * 0.25, -2.2, 2.2), origin.Y + 1.2, placed.Z),
+		behindPoint(root, floorMin),
+		behindPoint(root, floorMin * 0.72),
+		root.Position - flat * (floorMin * 0.55) + side * 1.6 + Vector3.new(0, 2.4, 0),
+		root.Position - flat * (floorMin * 0.55) - side * 1.6 + Vector3.new(0, 2.4, 0),
+		root.Position - flat * 2.8 + Vector3.new(0, 3.1, 0),
+		root.Position + Vector3.new(0, 3.4, 0) - flat * 3.2,
 	}
+	local best: Vector3? = nil
+	local bestDist = -1
 	for _, candidate in ipairs(candidates) do
-		local nextPos = clampPlayable(candidate, root)
-		if usable(nextPos, origin, ignore) then
-			return nextPos, true
+		local nextPos = clampToRoom(shortenToWall(origin, candidate, ignore), root)
+		nextPos = clampToRoom(nextPos, root)
+		local dist = (nextPos - origin).Magnitude
+		if usable(nextPos, root, ignore) and dist > bestDist and dist >= 2.2 then
+			best = nextPos
+			bestDist = dist
 		end
 	end
-	local fallback = clampPlayable(behindPoint(root, MIN_DISTANCE + 1.4) + Vector3.new(0, 0.6, 0), root)
-	return holdDistance(fallback, root), true
+	if best then
+		return best
+	end
+	local fallback = clampToRoom(behindPoint(root, math.max(2.6, floorMin * 0.5)), root)
+	fallback = clampToRoom(shortenToWall(origin, fallback, ignore), root)
+	if blocked(fallback, ignore) then
+		fallback = clampToRoom(root.Position + Vector3.new(0, 3.2, 0) - flat * 2.4, root)
+	end
+	return fallback
 end
 
 function CameraController.start()
 	local player = Players.LocalPlayer
 	local state = ReplicatedStorage:WaitForChild("RunState")
 	player.CameraMode = Enum.CameraMode.Classic
-	player.CameraMinZoomDistance = 9
+	player.CameraMinZoomDistance = 4
 	player.CameraMaxZoomDistance = 14
 
 	RunService:BindToRenderStep("SubsidenceCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
@@ -209,37 +238,28 @@ function CameraController.start()
 		camera.FieldOfView += (targetFov - camera.FieldOfView) * math.clamp(dt * 7, 0, 1)
 
 		local ignore = { character }
-		local origin = root.Position + Vector3.new(0, 1.7, 0)
 		local desired = camera.CFrame.Position
-		if (desired - origin).Magnitude < MIN_DISTANCE then
-			desired = behindPoint(root, MIN_DISTANCE + 1.1)
-		end
-		local safePos, relocated = placeCamera(root, desired, ignore)
-		if (safePos - origin).Magnitude < MIN_DISTANCE - 0.3 then
-			safePos = behindPoint(root, MIN_DISTANCE + 1.4)
-			relocated = true
-		end
-		safePos = holdDistance(safePos, root)
+		local safePos = placeCamera(root, desired, ignore)
 		if phase == "Descent" or phase == "CollapseWarning" then
-			local shake = if phase == "CollapseWarning" then 0.06 else 0.03
+			local shake = if phase == "CollapseWarning" then 0.05 else 0.025
 			local t = os.clock()
-			safePos += Vector3.new(math.sin(t * 18) * shake, math.cos(t * 14) * shake * 0.5, 0)
-			safePos = clampPlayable(safePos, root)
+			safePos += Vector3.new(math.sin(t * 18) * shake, math.cos(t * 14) * shake * 0.4, 0)
+			safePos = clampToRoom(safePos, root)
+			safePos = placeCamera(root, safePos, ignore)
 		end
-		local ahead = origin + root.CFrame.LookVector * 8 + Vector3.new(0, 0.4, 0)
-		if relocated or blocked(safePos, ignore) or (safePos - origin).Magnitude < MIN_DISTANCE then
+		local origin = root.Position + Vector3.new(0, 1.6, 0)
+		local ahead = origin + root.CFrame.LookVector * 7
+		if (safePos - desired).Magnitude > 1.2 or blocked(safePos, ignore) then
 			camera.CFrame = CFrame.lookAt(safePos, ahead)
 		else
 			camera.CFrame = CFrame.new(safePos) * (camera.CFrame - camera.CFrame.Position)
 			local look = camera.CFrame.LookVector
 			local toRoom = ahead - safePos
-			if toRoom.Magnitude > 0.1 and look:Dot(toRoom.Unit) < 0.15 then
+			if toRoom.Magnitude > 0.1 and look:Dot(toRoom.Unit) < 0.05 then
 				camera.CFrame = CFrame.lookAt(safePos, ahead)
 			end
 		end
 	end)
-
-	UserInputService.MouseIconEnabled = true
 end
 
 return CameraController

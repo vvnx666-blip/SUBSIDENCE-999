@@ -45,10 +45,12 @@ local function hook(player: Player)
 	player.CharacterAdded:Connect(function(character)
 		PlayerService.onCharacter(player, character)
 		MatchService.applyCharacter(player)
+		MatchService.syncPlayer(player)
 	end)
 	if player.Character then
 		PlayerService.onCharacter(player, player.Character)
 		MatchService.applyCharacter(player)
+		MatchService.syncPlayer(player)
 	end
 end
 

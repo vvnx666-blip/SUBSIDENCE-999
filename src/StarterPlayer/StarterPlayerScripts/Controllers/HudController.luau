@@ -18,9 +18,10 @@ local state: Folder
 
 local function safeFont(weight: Enum.FontWeight): Font
 	for _, family in ipairs({
+		"rbxasset://fonts/families/Montserrat.json",
 		"rbxasset://fonts/families/BuilderSans.json",
 		"rbxasset://fonts/families/GothamSSm.json",
-		"rbxasset://fonts/families/SourceSansPro.json",
+		"rbxasset://fonts/families/SourceHanSansCN.json",
 	}) do
 		local ok, font = pcall(function()
 			return Font.new(family, weight)
@@ -83,34 +84,34 @@ local function panel(parent, name, size, pos)
 	f.Name = name
 	f.Size = size
 	f.Position = pos
-	f.BackgroundColor3 = Color3.fromRGB(12, 14, 16)
-	f.BackgroundTransparency = 0.16
+	f.BackgroundColor3 = Color3.fromRGB(232, 236, 238)
+	f.BackgroundTransparency = 0.46
 	f.BorderSizePixel = 0
 	f.ClipsDescendants = false
 	f.Parent = parent
-	corner(f, 14)
-	stroke(f, Color3.fromRGB(214, 196, 150), 0.28)
+	corner(f, 18)
+	stroke(f, Color3.fromRGB(236, 232, 220), 0.42)
 
 	local shadow = Instance.new("Frame")
 	shadow.Name = "Drop"
-	shadow.BackgroundColor3 = Color3.new(0, 0, 0)
-	shadow.BackgroundTransparency = 0.62
+	shadow.BackgroundColor3 = Color3.fromRGB(8, 8, 10)
+	shadow.BackgroundTransparency = 0.55
 	shadow.BorderSizePixel = 0
-	shadow.Size = UDim2.new(1, 8, 1, 8)
-	shadow.Position = UDim2.fromOffset(-4, 3)
+	shadow.Size = UDim2.new(1, 14, 1, 14)
+	shadow.Position = UDim2.fromOffset(-7, 6)
 	shadow.ZIndex = 0
 	shadow.Parent = f
-	corner(shadow, 18)
+	corner(shadow, 22)
 
 	local wash = Instance.new("Frame")
 	wash.Name = "Wash"
-	wash.BackgroundColor3 = Color3.fromRGB(28, 32, 34)
-	wash.BackgroundTransparency = 0.28
+	wash.BackgroundColor3 = Color3.fromRGB(22, 24, 28)
+	wash.BackgroundTransparency = 0.38
 	wash.BorderSizePixel = 0
 	wash.Size = UDim2.fromScale(1, 1)
 	wash.ZIndex = 1
 	wash.Parent = f
-	corner(wash, 16)
+	corner(wash, 18)
 	local grad = Instance.new("UIGradient")
 	grad.Transparency = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, 0.08),
@@ -287,8 +288,13 @@ function HudController.start()
 
 	local top = panel(gui, "Top", UDim2.fromOffset(420, 108), UDim2.new(0.5, -210, 0, topInset))
 	local title = label(top, "Title", "SUBSIDENCE 999", UDim2.new(1, -20, 0, 22), UDim2.fromOffset(16, 4), true, 18)
-	title.TextColor3 = Color3.fromRGB(226, 206, 154)
+	title.TextColor3 = Color3.fromRGB(236, 220, 176)
 	title.AutoLocalize = false
+	local titleGlow = Instance.new("UIStroke")
+	titleGlow.Color = Color3.fromRGB(246, 232, 196)
+	titleGlow.Transparency = 0.45
+	titleGlow.Thickness = 1.2
+	titleGlow.Parent = title
 	label(top, "Phase", "", UDim2.new(1, -20, 0, 18), UDim2.fromOffset(16, 32), false, 15)
 	label(top, "Timer", "", UDim2.new(1, -20, 0, 18), UDim2.fromOffset(16, 54), true, 15)
 
@@ -306,7 +312,7 @@ function HudController.start()
 	label(right, "Carry", "", UDim2.new(1, -22, 0, 18), UDim2.fromOffset(16, 50), false, 14)
 	label(right, "Class", "", UDim2.new(1, -22, 0, 18), UDim2.fromOffset(16, 72), false, 14)
 
-	local msg = label(gui, "Message", "", UDim2.new(0.72, 0, 0, 58), UDim2.new(0.14, 0, 0, 118), false, 14)
+	local msg = label(gui, "Message", "", UDim2.new(0.72, 0, 0, 78), UDim2.new(0.14, 0, 0, 118), false, 14)
 	msg.TextXAlignment = Enum.TextXAlignment.Center
 	msg.TextYAlignment = Enum.TextYAlignment.Top
 	msg.TextWrapped = true
@@ -412,11 +418,12 @@ function HudController.start()
 		local camera = Workspace.CurrentCamera
 		local view = if camera then camera.ViewportSize else Vector2.new(1280, 720)
 		local phone = view.X < 900 or view.Y < 520
+		local tablet = not phone and (view.X < 1180 or view.Y < 760)
 		if phone then
 			top.Size = UDim2.fromOffset(280, 92)
 			top.Position = UDim2.new(0.5, -140, 0, 6)
 			msg.Position = UDim2.new(0.06, 0, 0, 100)
-			msg.Size = UDim2.new(0.88, 0, 0, 60)
+			msg.Size = UDim2.new(0.88, 0, 0, 78)
 			msg.TextSize = 12
 			msg.TextWrapped = true
 			local pointsH = 96
@@ -429,8 +436,8 @@ function HudController.start()
 			right.Position = UDim2.fromOffset(8, pointsY)
 			shopBtn.Size = UDim2.fromOffset(140, 44)
 			shopBtn.Position = UDim2.new(0.5, -70, 1, if room.Visible then -304 else -56)
-			room.Size = UDim2.fromOffset(280, 236)
-			room.Position = UDim2.new(0.5, -140, 1, -252)
+			room.Size = UDim2.fromOffset(280, 268)
+			room.Position = UDim2.new(0.5, -140, 1, -284)
 			shop.Size = UDim2.fromOffset(300, 320)
 			shop.Position = UDim2.new(0.5, -150, 0.5, -160)
 			overlay.Size = UDim2.fromOffset(320, 268)
@@ -463,12 +470,20 @@ function HudController.start()
 			btnB.Size = UDim2.new(0.78, 0, 0, 42)
 			btnB.Position = UDim2.new(0.11, 0, 1, -52)
 			msg.Position = UDim2.new(0.12, 0, 0, topInset + 112)
-			msg.Size = UDim2.new(0.76, 0, 0, 58)
-			msg.TextSize = 15
+			msg.Size = UDim2.new(0.76, 0, 0, 82)
+			msg.TextSize = if tablet then 14 else 15
 			msg.TextWrapped = true
+			if tablet then
+				room.Size = UDim2.fromOffset(320, 260)
+				room.Position = UDim2.new(1, -336, 1, -276)
+				shop.Size = UDim2.fromOffset(340, 332)
+			end
 		end
 		if room.Visible and not phone then
 			shopBtn.Position = UDim2.new(1, -176, 1, -340)
+		end
+		for _, frame in ipairs({ top, left, right, room, shop, overlay }) do
+			frame:SetAttribute("BaseY", frame.Position.Y.Offset)
 		end
 	end
 	layout()
@@ -632,6 +647,17 @@ function HudController.start()
 		player:GetAttributeChangedSignal(attr):Connect(refresh)
 	end
 	refresh()
+
+	local RunService = game:GetService("RunService")
+	RunService.RenderStepped:Connect(function()
+		local bob = math.sin(os.clock() * 1.4) * 3
+		for _, frame in ipairs({ top, left, right, room, shop, overlay }) do
+			local base = frame:GetAttribute("BaseY")
+			if typeof(base) == "number" then
+				frame.Position = UDim2.new(frame.Position.X.Scale, frame.Position.X.Offset, frame.Position.Y.Scale, base + bob)
+			end
+		end
+	end)
 
 	Net.event("Notify").OnClientEvent:Connect(function(text)
 		if typeof(text) == "string" and tostring(state:GetAttribute("Phase")) ~= "CollapseWarning" then
