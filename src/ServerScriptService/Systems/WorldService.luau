@@ -34,20 +34,20 @@ local function lighting()
 		Lighting.LightingStyle = Enum.LightingStyle.Realistic
 		Lighting.PrioritizeLightingQuality = true
 	end)
-	Lighting.Brightness = 2.05
+	Lighting.Brightness = 2.2
 	Lighting.ClockTime = 18.6
 	Lighting.Ambient = Color3.fromRGB(112, 108, 100)
 	Lighting.OutdoorAmbient = Color3.fromRGB(124, 118, 108)
 	Lighting.ColorShift_Top = Color3.fromRGB(86, 80, 70)
 	-- Pale shadows. Emergency lamps still warm the collapse.
 	Lighting.ColorShift_Bottom = Color3.fromRGB(58, 56, 52)
-	Lighting.EnvironmentDiffuseScale = 0.74
-	Lighting.EnvironmentSpecularScale = 0.22
+	Lighting.EnvironmentDiffuseScale = 0.84
+	Lighting.EnvironmentSpecularScale = 0.26
 	Lighting.FogColor = Color3.fromRGB(92, 88, 80)
 	Lighting.FogStart = 22
 	Lighting.FogEnd = 96
 	Lighting.GlobalShadows = true
-	Lighting.ShadowSoftness = 0.34
+	Lighting.ShadowSoftness = 0.16
 	-- Soft exposure. The hall stays readable under the pale haze.
 	Lighting.ExposureCompensation = 0.34
 
@@ -166,6 +166,8 @@ function WorldService.buildLobby()
 	-- Step from the lobby up to the cabin floor.
 	WorldKit.part(lobby, "CabApron", Vector3.new(12, 0.6, 2.4), CFrame.new(0, 0.3, -15.6), Color3.fromRGB(96, 98, 100), Enum.Material.DiamondPlate)
 	WorldKit.part(lobby, "FloorWear", Vector3.new(18, 0.04, 22), CFrame.new(0, 0.03, -28), Color3.fromRGB(96, 90, 82), Enum.Material.Concrete, { CanCollide = false })
+	WorldKit.part(lobby, "FloorWearB", Vector3.new(10, 0.03, 8), CFrame.new(-16, 0.02, -42), Color3.fromRGB(108, 100, 90), Enum.Material.Slate, { CanCollide = false, Transparency = 0.28 })
+	WorldKit.part(lobby, "FloorWearC", Vector3.new(8, 0.03, 7), CFrame.new(14, 0.02, -22), Color3.fromRGB(92, 86, 78), Enum.Material.Ground, { CanCollide = false, Transparency = 0.32 })
 	WorldKit.part(lobby, "Ceiling", Vector3.new(56, 1, 36), CFrame.new(0, 16.5, -34), Color3.fromRGB(164, 156, 144), Enum.Material.Limestone)
 	WorldKit.part(lobby, "Back", Vector3.new(56, 17, 1), CFrame.new(0, 8, -52), wall, Enum.Material.Plaster)
 	WorldKit.part(lobby, "Left", Vector3.new(1, 17, 36), CFrame.new(-28, 8, -34), wall, Enum.Material.Sandstone)

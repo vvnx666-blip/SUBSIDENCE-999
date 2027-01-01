@@ -46,6 +46,7 @@ LocaleData.Rows = {
 	{ "ui.free", "Free", "免费", "免費", "無料", "무료", "Gratis", "Grátis", "Gratuit", "Kostenlos", "Бесплатно", "Gratis", "ฟรี", "Miễn phí", "Ücretsiz", "Darmowe", "Gratis", "मुफ़्त", "مجاني" },
 	{ "ui.interact", "Use", "交互", "互動", "使う", "사용", "Usar", "Usar", "Utiliser", "Nutzen", "Действие", "Pakai", "ใช้", "Dùng", "Kullan", "Użyj", "Usa", "उपयोग", "استخدام" },
 	{ "ui.drop", "Drop", "放下", "放下", "置く", "내려놓기", "Soltar", "Largar", "Lâcher", "Ablegen", "Бросить", "Letakkan", "วาง", "Thả", "Bırak", "Upuść", "Lascia", "रखें", "إسقاط" },
+	{ "ui.view", "View", "视角", "視角", "視点", "시점", "Vista", "Vista", "Vue", "Ansicht", "Вид", "Tampilan", "มุมมอง", "Góc nhìn", "Görünüm", "Widok", "Vista", "दृश्य", "منظور" },
 	{ "ui.flash", "Light", "手电", "手電", "ライト", "조명", "Luz", "Luz", "Lampe", "Licht", "Фонарь", "Lampu", "ไฟ", "Đèn", "Işık", "Latarka", "Luce", "रोशनी", "ضوء" },
 	{ "ui.sprint", "Sprint", "冲刺", "衝刺", "ダッシュ", "질주", "Correr", "Correr", "Sprint", "Sprint", "Бег", "Lari", "วิ่ง", "Chạy", "Koş", "Sprint", "Scatto", "दौड़", "عدو" },
 	{ "ui.returnLobby", "Return to Lobby", "返回大厅", "返回大廳", "ロビーに戻る", "로비로 돌아가기", "Volver al vestíbulo", "Voltar ao saguão", "Retour au hall", "Zurück zur Lobby", "Вернуться в лобби", "Kembali ke lobi", "กลับล็อบบี้", "Về sảnh", "Lobiye dön", "Wróć do holu", "Torna alla lobby", "लॉबी पर लौटें", "العودة إلى الردهة" },

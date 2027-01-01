@@ -323,6 +323,10 @@ function HudController.start()
 	msg.TextStrokeTransparency = 0.35
 
 	local shopBtn = button(gui, "ShopOpen", Locale.source("ui.shop"), UDim2.fromOffset(156, 42), UDim2.new(1, -176, 1, -176), Color3.fromRGB(42, 52, 48))
+	local viewBtn = button(gui, "ViewToggle", Locale.source("ui.view"), UDim2.fromOffset(112, 42), UDim2.new(0, 16, 0, 64), Color3.fromRGB(42, 48, 52))
+	viewBtn.Activated:Connect(function()
+		require(script.Parent.CameraController).toggle()
+	end)
 
 	local room = panel(gui, "Room", UDim2.fromOffset(340, 292), UDim2.new(1, -360, 1, -308))
 	setShown(room, false)
@@ -555,6 +559,7 @@ function HudController.start()
 		end
 
 		shopBtn.Text = Locale.text("ui.shop")
+		viewBtn.Text = Locale.text("ui.view")
 		startBtn.Text = Locale.text("ui.start")
 		leaveBtn.Text = Locale.text("ui.leave")
 		closeShop.Text = Locale.text("ui.close")

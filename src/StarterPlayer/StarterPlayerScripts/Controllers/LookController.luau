@@ -8,11 +8,11 @@ local function corner(parent: Instance, name: string, anchor: Vector2, position:
 	local frame = Instance.new("Frame")
 	frame.Name = name
 	frame.BackgroundColor3 = Color3.fromRGB(255, 246, 226)
-	frame.BackgroundTransparency = 0.78
+	frame.BackgroundTransparency = 0.68
 	frame.BorderSizePixel = 0
 	frame.AnchorPoint = anchor
 	frame.Position = position
-	frame.Size = UDim2.fromScale(0.38, 0.42)
+	frame.Size = UDim2.fromScale(0.42, 0.46)
 	frame.Active = false
 	frame.ZIndex = 1
 	frame.Parent = parent
