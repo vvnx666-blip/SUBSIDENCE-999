@@ -48,43 +48,48 @@ local function lighting()
 	end)
 	Lighting.Brightness = 1.6
 	Lighting.ClockTime = 19.2
-	Lighting.Ambient = Color3.fromRGB(46, 48, 52)
-	Lighting.OutdoorAmbient = Color3.fromRGB(58, 62, 68)
-	Lighting.ColorShift_Top = Color3.fromRGB(48, 56, 64)
-	Lighting.ColorShift_Bottom = Color3.fromRGB(8, 8, 10)
+	Lighting.Ambient = Color3.fromRGB(42, 54, 56)
+	Lighting.OutdoorAmbient = Color3.fromRGB(52, 66, 68)
+	Lighting.ColorShift_Top = Color3.fromRGB(58, 62, 60)
+	-- Cool teal in the shadows. Emergency lamps supply the warm contrast.
+	Lighting.ColorShift_Bottom = Color3.fromRGB(10, 28, 30)
 	Lighting.EnvironmentDiffuseScale = 0.36
 	-- Specular stays below the previous 0.72 so lobby stone and avatars do not wash white.
 	Lighting.EnvironmentSpecularScale = 0.24
-	Lighting.FogColor = Color3.fromRGB(36, 40, 44)
-	Lighting.FogStart = 8
+	Lighting.FogColor = Color3.fromRGB(32, 46, 48)
+	Lighting.FogStart = 10
 	Lighting.FogEnd = 96
 	Lighting.GlobalShadows = true
 	Lighting.ShadowSoftness = 0.18
+	-- Keep the hazy exposure that left the hall readable.
 	Lighting.ExposureCompensation = 0.14
 
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
-	atmosphere.Density = 0.4
-	atmosphere.Offset = 0.12
-	atmosphere.Haze = 1.7
-	atmosphere.Glare = 0.06
-	atmosphere.Color = Color3.fromRGB(92, 100, 108)
-	atmosphere.Decay = Color3.fromRGB(54, 58, 64)
+	atmosphere.Density = 0.46
+	atmosphere.Offset = 0.14
+	atmosphere.Haze = 2.05
+	atmosphere.Glare = 0.07
+	atmosphere.Color = Color3.fromRGB(86, 112, 114)
+	atmosphere.Decay = Color3.fromRGB(48, 62, 64)
 	atmosphere.Parent = Lighting
 
 	local grade = ensureEffect("ColorCorrectionEffect", "Grade") :: ColorCorrectionEffect
+	grade.Enabled = true
 	grade.Brightness = -0.01
-	grade.Contrast = 0.1
-	grade.Saturation = -0.04
-	grade.TintColor = Color3.fromRGB(214, 224, 232)
+	grade.Contrast = 0.14
+	grade.Saturation = 0.04
+	grade.TintColor = Color3.fromRGB(188, 216, 212)
 	local legacyGrade = Lighting:FindFirstChild("ColorCorrection")
 	if legacyGrade and legacyGrade:IsA("ColorCorrectionEffect") then
 		legacyGrade.Enabled = false
 	end
 
+	-- Threshold stays above lit clothing. A lower Future threshold bloomed the lobby avatar white.
 	local bloom = ensureEffect("BloomEffect", "SoftBloom") :: BloomEffect
-	bloom.Intensity = 0.34
-	bloom.Size = 22
-	bloom.Threshold = 1.12
+	bloom.Enabled = true
+	bloom.Intensity = 0.3
+	bloom.Size = 24
+	bloom.Threshold = 1.8
 	local legacyBloom = Lighting:FindFirstChild("Bloom")
 	if legacyBloom and legacyBloom:IsA("BloomEffect") then
 		legacyBloom.Enabled = false
@@ -104,24 +109,26 @@ end
 function WorldService.applyRaidMood(collapsing: boolean)
 	local grade = Lighting:FindFirstChild("Grade")
 	if collapsing then
-		Lighting.FogColor = Color3.fromRGB(62, 26, 22)
+		Lighting.FogColor = Color3.fromRGB(72, 32, 16)
 		Lighting.FogStart = 6
 		Lighting.FogEnd = 72
-		Lighting.Ambient = Color3.fromRGB(42, 28, 26)
+		Lighting.Ambient = Color3.fromRGB(58, 32, 18)
 		Lighting.ExposureCompensation = -0.02
 		if grade and grade:IsA("ColorCorrectionEffect") then
-			grade.TintColor = Color3.fromRGB(255, 206, 190)
-			grade.Contrast = 0.22
+			grade.TintColor = Color3.fromRGB(255, 168, 96)
+			grade.Contrast = 0.24
+			grade.Saturation = 0.08
 		end
 	else
-		Lighting.FogColor = Color3.fromRGB(36, 40, 44)
-		Lighting.FogStart = 8
+		Lighting.FogColor = Color3.fromRGB(32, 46, 48)
+		Lighting.FogStart = 10
 		Lighting.FogEnd = 96
-		Lighting.Ambient = Color3.fromRGB(46, 48, 52)
+		Lighting.Ambient = Color3.fromRGB(42, 54, 56)
 		Lighting.ExposureCompensation = 0.14
 		if grade and grade:IsA("ColorCorrectionEffect") then
-			grade.TintColor = Color3.fromRGB(214, 224, 232)
-			grade.Contrast = 0.1
+			grade.TintColor = Color3.fromRGB(188, 216, 212)
+			grade.Contrast = 0.14
+			grade.Saturation = 0.04
 		end
 	end
 end
@@ -230,6 +237,9 @@ function WorldService.buildLobby()
 		local center = x == 0
 		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), if center then 0.22 else 0.46, if center then 14 else 20)
 		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), if center then 0.1 else 0.2, if center then 12 else 16, 48)
+		if not center then
+			WorldKit.sparks(fixture, 2)
+		end
 	end
 	for _, pos in ipairs({ Vector3.new(-16, 7, -28), Vector3.new(16, 7, -28), Vector3.new(-14, 6, -44), Vector3.new(14, 6, -44) }) do
 		local fill = WorldKit.part(lobby, "LobbyFill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(pos), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {

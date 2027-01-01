@@ -245,8 +245,8 @@ function FloorGenSystem.build(floorIndex: number): Model
 
 	-- Emergency reds, off until collapse
 	for _, pos in ipairs({ Vector3.new(0, 11.5, 12), Vector3.new(0, 11.5, 48), Vector3.new(20, 11.5, 32) }) do
-		local bulb = WorldKit.part(floor, "Emergency", Vector3.new(0.4, 0.4, 0.4), CFrame.new(pos), Color3.fromRGB(80, 16, 12), Enum.Material.Neon, { CanCollide = false })
-		local light = WorldKit.pointLight(bulb, Color3.fromRGB(255, 40, 30), 0, 16)
+		local bulb = WorldKit.part(floor, "Emergency", Vector3.new(0.4, 0.4, 0.4), CFrame.new(pos), Color3.fromRGB(80, 28, 12), Enum.Material.Neon, { CanCollide = false })
+		local light = WorldKit.pointLight(bulb, Color3.fromRGB(255, 118, 42), 0, 16)
 		light.Enabled = false
 		bulb:SetAttribute("Emergency", true)
 	end
@@ -279,6 +279,13 @@ function FloorGenSystem.build(floorIndex: number): Model
 		local light = WorldKit.pointLight(fill, Color3.fromRGB(206, 210, 196), 0.45, 20)
 		light.Shadows = false
 	end
+	for _, pos in ipairs({ Vector3.new(-3.2, 11.4, 22), Vector3.new(3.2, 11.4, 64) }) do
+		local sparkAnchor = WorldKit.part(floor, "SparkAnchor", Vector3.new(0.3, 0.3, 0.3), CFrame.new(pos), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
+			Transparency = 1,
+			CanCollide = false,
+		})
+		WorldKit.sparks(sparkAnchor, 2)
+	end
 
 	local dressed, dressErr = pcall(function()
 		require(script.Parent.SetDress).floor(floor)
@@ -307,11 +314,12 @@ function FloorGenSystem.setEmergency(on: boolean)
 	end
 	for _, inst in ipairs(current:GetDescendants()) do
 		if inst:IsA("BasePart") and inst:GetAttribute("Emergency") == true then
-			inst.Color = if on then Color3.fromRGB(255, 48, 32) else Color3.fromRGB(80, 16, 12)
+			inst.Color = if on then Color3.fromRGB(255, 118, 42) else Color3.fromRGB(80, 28, 12)
 			local light = inst:FindFirstChildOfClass("PointLight")
 			if light then
 				light.Enabled = on
 				light.Brightness = if on then 0.85 else 0
+				light.Color = Color3.fromRGB(255, 118, 42)
 			end
 		end
 	end

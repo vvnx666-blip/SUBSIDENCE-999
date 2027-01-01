@@ -12,13 +12,13 @@ function WorldKit.part(parent: Instance, name: string, size: Vector3, cf: CFrame
 	p.BottomSurface = Enum.SurfaceType.Smooth
 	p.CastShadow = true
 	if material == Enum.Material.Metal or material == Enum.Material.DiamondPlate or material == Enum.Material.Foil then
-		p.Reflectance = 0.06
+		p.Reflectance = 0.12
 	elseif material == Enum.Material.Glass then
 		p.Reflectance = 0.08
 	elseif material == Enum.Material.Marble or material == Enum.Material.Limestone then
 		p.Reflectance = 0.03
 	elseif material == Enum.Material.CorrodedMetal then
-		p.Reflectance = 0.02
+		p.Reflectance = 0.05
 	end
 	if extra then
 		for key, value in pairs(extra) do
@@ -112,6 +112,34 @@ function WorldKit.spot(parent: BasePart, face: Enum.NormalId, color: Color3, bri
 	light.Shadows = true
 	light.Parent = parent
 	return light
+end
+
+function WorldKit.sparks(parent: BasePart, rate: number?)
+	local sparks = Instance.new("ParticleEmitter")
+	sparks.Name = "Sparks"
+	sparks.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	sparks.Rate = rate or 2
+	sparks.Lifetime = NumberRange.new(0.6, 1.2)
+	sparks.Speed = NumberRange.new(0.2, 0.8)
+	sparks.SpreadAngle = Vector2.new(40, 40)
+	sparks.EmissionDirection = Enum.NormalId.Bottom
+	sparks.Rotation = NumberRange.new(0, 360)
+	sparks.RotSpeed = NumberRange.new(-30, 30)
+	sparks.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.05),
+		NumberSequenceKeypoint.new(0.35, 0.1),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	sparks.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.2),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	sparks.Color = ColorSequence.new(Color3.fromRGB(255, 186, 112), Color3.fromRGB(168, 214, 208))
+	sparks.LightEmission = 0.75
+	sparks.LightInfluence = 0
+	sparks.Acceleration = Vector3.new(0, -0.6, 0)
+	sparks.Parent = parent
+	return sparks
 end
 
 function WorldKit.sound(parent: Instance, id: string, volume: number, looped: boolean, speed: number?): Sound

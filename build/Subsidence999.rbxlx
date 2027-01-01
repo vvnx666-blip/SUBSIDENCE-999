@@ -3,39 +3,39 @@
     <Properties>
       <string name="Name">Lighting</string>
       <Color3 name="Ambient">
-        <R>0.18</R>
-        <G>0.19</G>
-        <B>0.2</B>
+        <R>0.165</R>
+        <G>0.212</G>
+        <B>0.22</B>
       </Color3>
       <float name="Brightness">1.6</float>
       <float name="ClockTime">19.2</float>
       <Color3 name="ColorShift_Bottom">
-        <R>0.04</R>
-        <G>0.04</G>
-        <B>0.05</B>
+        <R>0.039</R>
+        <G>0.11</G>
+        <B>0.118</B>
       </Color3>
       <Color3 name="ColorShift_Top">
-        <R>0.18</R>
-        <G>0.2</G>
-        <B>0.22</B>
+        <R>0.227</R>
+        <G>0.243</G>
+        <B>0.235</B>
       </Color3>
       <float name="EnvironmentDiffuseScale">0.36</float>
       <float name="EnvironmentSpecularScale">0.24</float>
       <float name="ExposureCompensation">0.14</float>
       <Color3 name="FogColor">
-        <R>0.14</R>
-        <G>0.16</G>
-        <B>0.17</B>
+        <R>0.125</R>
+        <G>0.18</G>
+        <B>0.188</B>
       </Color3>
       <float name="FogEnd">96</float>
-      <float name="FogStart">8</float>
+      <float name="FogStart">10</float>
       <float name="GeographicLatitude">18</float>
       <bool name="GlobalShadows">true</bool>
       <token name="LightingStyle">0</token>
       <Color3 name="OutdoorAmbient">
-        <R>0.23</R>
-        <G>0.24</G>
-        <B>0.27</B>
+        <R>0.204</R>
+        <G>0.259</G>
+        <B>0.267</B>
       </Color3>
       <bool name="PrioritizeLightingQuality">true</bool>
       <float name="ShadowSoftness">0.18</float>
@@ -45,39 +45,39 @@
       <Properties>
         <string name="Name">Atmosphere</string>
         <Color3 name="Color">
-          <R>0.42</R>
-          <G>0.46</G>
-          <B>0.5</B>
+          <R>0.337</R>
+          <G>0.439</G>
+          <B>0.447</B>
         </Color3>
         <Color3 name="Decay">
-          <R>0.28</R>
-          <G>0.3</G>
-          <B>0.34</B>
+          <R>0.188</R>
+          <G>0.243</G>
+          <B>0.251</B>
         </Color3>
-        <float name="Density">0.42</float>
-        <float name="Glare">0.12</float>
-        <float name="Haze">1.8</float>
-        <float name="Offset">0.15</float>
+        <float name="Density">0.46</float>
+        <float name="Glare">0.07</float>
+        <float name="Haze">2.05</float>
+        <float name="Offset">0.14</float>
       </Properties>
     </Item>
     <Item class="BloomEffect" referent="2">
       <Properties>
         <string name="Name">Bloom</string>
-        <float name="Intensity">0.34</float>
-        <float name="Size">22</float>
-        <float name="Threshold">1.12</float>
+        <float name="Intensity">0.3</float>
+        <float name="Size">24</float>
+        <float name="Threshold">1.8</float>
       </Properties>
     </Item>
     <Item class="ColorCorrectionEffect" referent="3">
       <Properties>
         <string name="Name">ColorCorrection</string>
-        <float name="Brightness">-0.02</float>
-        <float name="Contrast">0.12</float>
-        <float name="Saturation">-0.08</float>
+        <float name="Brightness">-0.01</float>
+        <float name="Contrast">0.14</float>
+        <float name="Saturation">0.04</float>
         <Color3 name="TintColor">
-          <R>0.86</R>
-          <G>0.9</G>
-          <B>0.94</B>
+          <R>0.737</R>
+          <G>0.847</G>
+          <B>0.831</B>
         </Color3>
       </Properties>
     </Item>
@@ -2831,8 +2831,8 @@ function FloorGenSystem.build(floorIndex: number): Model
 
 	-- Emergency reds, off until collapse
 	for _, pos in ipairs({ Vector3.new(0, 11.5, 12), Vector3.new(0, 11.5, 48), Vector3.new(20, 11.5, 32) }) do
-		local bulb = WorldKit.part(floor, "Emergency", Vector3.new(0.4, 0.4, 0.4), CFrame.new(pos), Color3.fromRGB(80, 16, 12), Enum.Material.Neon, { CanCollide = false })
-		local light = WorldKit.pointLight(bulb, Color3.fromRGB(255, 40, 30), 0, 16)
+		local bulb = WorldKit.part(floor, "Emergency", Vector3.new(0.4, 0.4, 0.4), CFrame.new(pos), Color3.fromRGB(80, 28, 12), Enum.Material.Neon, { CanCollide = false })
+		local light = WorldKit.pointLight(bulb, Color3.fromRGB(255, 118, 42), 0, 16)
 		light.Enabled = false
 		bulb:SetAttribute("Emergency", true)
 	end
@@ -2865,6 +2865,13 @@ function FloorGenSystem.build(floorIndex: number): Model
 		local light = WorldKit.pointLight(fill, Color3.fromRGB(206, 210, 196), 0.45, 20)
 		light.Shadows = false
 	end
+	for _, pos in ipairs({ Vector3.new(-3.2, 11.4, 22), Vector3.new(3.2, 11.4, 64) }) do
+		local sparkAnchor = WorldKit.part(floor, "SparkAnchor", Vector3.new(0.3, 0.3, 0.3), CFrame.new(pos), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
+			Transparency = 1,
+			CanCollide = false,
+		})
+		WorldKit.sparks(sparkAnchor, 2)
+	end
 
 	local dressed, dressErr = pcall(function()
 		require(script.Parent.SetDress).floor(floor)
@@ -2893,11 +2900,12 @@ function FloorGenSystem.setEmergency(on: boolean)
 	end
 	for _, inst in ipairs(current:GetDescendants()) do
 		if inst:IsA("BasePart") and inst:GetAttribute("Emergency") == true then
-			inst.Color = if on then Color3.fromRGB(255, 48, 32) else Color3.fromRGB(80, 16, 12)
+			inst.Color = if on then Color3.fromRGB(255, 118, 42) else Color3.fromRGB(80, 28, 12)
 			local light = inst:FindFirstChildOfClass("PointLight")
 			if light then
 				light.Enabled = on
 				light.Brightness = if on then 0.85 else 0
+				light.Color = Color3.fromRGB(255, 118, 42)
 			end
 		end
 	end
@@ -4743,13 +4751,13 @@ function WorldKit.part(parent: Instance, name: string, size: Vector3, cf: CFrame
 	p.BottomSurface = Enum.SurfaceType.Smooth
 	p.CastShadow = true
 	if material == Enum.Material.Metal or material == Enum.Material.DiamondPlate or material == Enum.Material.Foil then
-		p.Reflectance = 0.06
+		p.Reflectance = 0.12
 	elseif material == Enum.Material.Glass then
 		p.Reflectance = 0.08
 	elseif material == Enum.Material.Marble or material == Enum.Material.Limestone then
 		p.Reflectance = 0.03
 	elseif material == Enum.Material.CorrodedMetal then
-		p.Reflectance = 0.02
+		p.Reflectance = 0.05
 	end
 	if extra then
 		for key, value in pairs(extra) do
@@ -4845,6 +4853,34 @@ function WorldKit.spot(parent: BasePart, face: Enum.NormalId, color: Color3, bri
 	return light
 end
 
+function WorldKit.sparks(parent: BasePart, rate: number?)
+	local sparks = Instance.new("ParticleEmitter")
+	sparks.Name = "Sparks"
+	sparks.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	sparks.Rate = rate or 2
+	sparks.Lifetime = NumberRange.new(0.6, 1.2)
+	sparks.Speed = NumberRange.new(0.2, 0.8)
+	sparks.SpreadAngle = Vector2.new(40, 40)
+	sparks.EmissionDirection = Enum.NormalId.Bottom
+	sparks.Rotation = NumberRange.new(0, 360)
+	sparks.RotSpeed = NumberRange.new(-30, 30)
+	sparks.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.05),
+		NumberSequenceKeypoint.new(0.35, 0.1),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	sparks.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.2),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	sparks.Color = ColorSequence.new(Color3.fromRGB(255, 186, 112), Color3.fromRGB(168, 214, 208))
+	sparks.LightEmission = 0.75
+	sparks.LightInfluence = 0
+	sparks.Acceleration = Vector3.new(0, -0.6, 0)
+	sparks.Parent = parent
+	return sparks
+end
+
 function WorldKit.sound(parent: Instance, id: string, volume: number, looped: boolean, speed: number?): Sound
 	local sound = Instance.new("Sound")
 	sound.SoundId = id
@@ -4913,43 +4949,48 @@ local function lighting()
 	end)
 	Lighting.Brightness = 1.6
 	Lighting.ClockTime = 19.2
-	Lighting.Ambient = Color3.fromRGB(46, 48, 52)
-	Lighting.OutdoorAmbient = Color3.fromRGB(58, 62, 68)
-	Lighting.ColorShift_Top = Color3.fromRGB(48, 56, 64)
-	Lighting.ColorShift_Bottom = Color3.fromRGB(8, 8, 10)
+	Lighting.Ambient = Color3.fromRGB(42, 54, 56)
+	Lighting.OutdoorAmbient = Color3.fromRGB(52, 66, 68)
+	Lighting.ColorShift_Top = Color3.fromRGB(58, 62, 60)
+	-- Cool teal in the shadows. Emergency lamps supply the warm contrast.
+	Lighting.ColorShift_Bottom = Color3.fromRGB(10, 28, 30)
 	Lighting.EnvironmentDiffuseScale = 0.36
 	-- Specular stays below the previous 0.72 so lobby stone and avatars do not wash white.
 	Lighting.EnvironmentSpecularScale = 0.24
-	Lighting.FogColor = Color3.fromRGB(36, 40, 44)
-	Lighting.FogStart = 8
+	Lighting.FogColor = Color3.fromRGB(32, 46, 48)
+	Lighting.FogStart = 10
 	Lighting.FogEnd = 96
 	Lighting.GlobalShadows = true
 	Lighting.ShadowSoftness = 0.18
+	-- Keep the hazy exposure that left the hall readable.
 	Lighting.ExposureCompensation = 0.14
 
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
-	atmosphere.Density = 0.4
-	atmosphere.Offset = 0.12
-	atmosphere.Haze = 1.7
-	atmosphere.Glare = 0.06
-	atmosphere.Color = Color3.fromRGB(92, 100, 108)
-	atmosphere.Decay = Color3.fromRGB(54, 58, 64)
+	atmosphere.Density = 0.46
+	atmosphere.Offset = 0.14
+	atmosphere.Haze = 2.05
+	atmosphere.Glare = 0.07
+	atmosphere.Color = Color3.fromRGB(86, 112, 114)
+	atmosphere.Decay = Color3.fromRGB(48, 62, 64)
 	atmosphere.Parent = Lighting
 
 	local grade = ensureEffect("ColorCorrectionEffect", "Grade") :: ColorCorrectionEffect
+	grade.Enabled = true
 	grade.Brightness = -0.01
-	grade.Contrast = 0.1
-	grade.Saturation = -0.04
-	grade.TintColor = Color3.fromRGB(214, 224, 232)
+	grade.Contrast = 0.14
+	grade.Saturation = 0.04
+	grade.TintColor = Color3.fromRGB(188, 216, 212)
 	local legacyGrade = Lighting:FindFirstChild("ColorCorrection")
 	if legacyGrade and legacyGrade:IsA("ColorCorrectionEffect") then
 		legacyGrade.Enabled = false
 	end
 
+	-- Threshold stays above lit clothing. A lower Future threshold bloomed the lobby avatar white.
 	local bloom = ensureEffect("BloomEffect", "SoftBloom") :: BloomEffect
-	bloom.Intensity = 0.34
-	bloom.Size = 22
-	bloom.Threshold = 1.12
+	bloom.Enabled = true
+	bloom.Intensity = 0.3
+	bloom.Size = 24
+	bloom.Threshold = 1.8
 	local legacyBloom = Lighting:FindFirstChild("Bloom")
 	if legacyBloom and legacyBloom:IsA("BloomEffect") then
 		legacyBloom.Enabled = false
@@ -4969,24 +5010,26 @@ end
 function WorldService.applyRaidMood(collapsing: boolean)
 	local grade = Lighting:FindFirstChild("Grade")
 	if collapsing then
-		Lighting.FogColor = Color3.fromRGB(62, 26, 22)
+		Lighting.FogColor = Color3.fromRGB(72, 32, 16)
 		Lighting.FogStart = 6
 		Lighting.FogEnd = 72
-		Lighting.Ambient = Color3.fromRGB(42, 28, 26)
+		Lighting.Ambient = Color3.fromRGB(58, 32, 18)
 		Lighting.ExposureCompensation = -0.02
 		if grade and grade:IsA("ColorCorrectionEffect") then
-			grade.TintColor = Color3.fromRGB(255, 206, 190)
-			grade.Contrast = 0.22
+			grade.TintColor = Color3.fromRGB(255, 168, 96)
+			grade.Contrast = 0.24
+			grade.Saturation = 0.08
 		end
 	else
-		Lighting.FogColor = Color3.fromRGB(36, 40, 44)
-		Lighting.FogStart = 8
+		Lighting.FogColor = Color3.fromRGB(32, 46, 48)
+		Lighting.FogStart = 10
 		Lighting.FogEnd = 96
-		Lighting.Ambient = Color3.fromRGB(46, 48, 52)
+		Lighting.Ambient = Color3.fromRGB(42, 54, 56)
 		Lighting.ExposureCompensation = 0.14
 		if grade and grade:IsA("ColorCorrectionEffect") then
-			grade.TintColor = Color3.fromRGB(214, 224, 232)
-			grade.Contrast = 0.1
+			grade.TintColor = Color3.fromRGB(188, 216, 212)
+			grade.Contrast = 0.14
+			grade.Saturation = 0.04
 		end
 	end
 end
@@ -5095,6 +5138,9 @@ function WorldService.buildLobby()
 		local center = x == 0
 		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), if center then 0.22 else 0.46, if center then 14 else 20)
 		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), if center then 0.1 else 0.2, if center then 12 else 16, 48)
+		if not center then
+			WorldKit.sparks(fixture, 2)
+		end
 	end
 	for _, pos in ipairs({ Vector3.new(-16, 7, -28), Vector3.new(16, 7, -28), Vector3.new(-14, 6, -44), Vector3.new(14, 6, -44) }) do
 		local fill = WorldKit.part(lobby, "LobbyFill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(pos), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
