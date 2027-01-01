@@ -36,7 +36,8 @@ local function lighting()
 	Lighting.ColorShift_Top = Color3.fromRGB(48, 56, 64)
 	Lighting.ColorShift_Bottom = Color3.fromRGB(8, 8, 10)
 	Lighting.EnvironmentDiffuseScale = 0.28
-	Lighting.EnvironmentSpecularScale = 0.72
+	-- Specular stays below the previous 0.72 so lobby stone and avatars do not wash white.
+	Lighting.EnvironmentSpecularScale = 0.16
 	Lighting.FogColor = Color3.fromRGB(36, 40, 44)
 	Lighting.FogStart = 8
 	Lighting.FogEnd = 96
@@ -124,10 +125,11 @@ function WorldService.buildLobby()
 	lobby.Parent = world
 
 	local stone = Color3.fromRGB(38, 40, 44)
-	local wall = Color3.fromRGB(132, 126, 116)
+	local wall = Color3.fromRGB(148, 136, 118)
 	local trim = Color3.fromRGB(86, 70, 48)
 
-	WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(92, 86, 78), Enum.Material.Marble)
+	local lobbyFloor = WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(108, 98, 86), Enum.Material.Limestone)
+	lobbyFloor.Reflectance = 0.02
 	WorldKit.part(lobby, "FloorInlay", Vector3.new(18, 0.06, 22), CFrame.new(0, 0.04, -32), Color3.fromRGB(72, 64, 56), Enum.Material.Slate, { CanCollide = false })
 	-- Step from the lobby up to the cabin floor.
 	WorldKit.part(lobby, "CabApron", Vector3.new(12, 0.6, 2.4), CFrame.new(0, 0.3, -15.6), Color3.fromRGB(96, 98, 100), Enum.Material.DiamondPlate)
@@ -143,7 +145,8 @@ function WorldService.buildLobby()
 
 	-- Reception desk
 	WorldKit.part(lobby, "Desk", Vector3.new(10, 2.4, 2.4), CFrame.new(-14, 1.2, -30), Color3.fromRGB(46, 38, 32), Enum.Material.Wood)
-	WorldKit.part(lobby, "DeskTop", Vector3.new(10.4, 0.2, 2.7), CFrame.new(-14, 2.5, -30), Color3.fromRGB(28, 28, 30), Enum.Material.Marble)
+	local deskTop = WorldKit.part(lobby, "DeskTop", Vector3.new(10.4, 0.2, 2.7), CFrame.new(-14, 2.5, -30), Color3.fromRGB(42, 36, 32), Enum.Material.Wood)
+	deskTop.Reflectance = 0.02
 
 	local sign = WorldKit.part(lobby, "TitleSign", Vector3.new(18, 3.2, 0.3), CFrame.new(0, 12.2, -51.3), Color3.fromRGB(12, 12, 14), Enum.Material.SmoothPlastic)
 	local titleGui = WorldKit.surfaceText(sign, Enum.NormalId.Front, "SUBSIDENCE 999", Color3.fromRGB(230, 210, 160), Color3.fromRGB(10, 10, 12))
@@ -155,7 +158,7 @@ function WorldService.buildLobby()
 	-- Windows with night city hint
 	for i = -2, 2 do
 		local glass = WorldKit.part(lobby, "Window", Vector3.new(4.2, 5.5, 0.2), CFrame.new(i * 6.5, 8.2, -51.4), Color3.fromRGB(40, 55, 70), Enum.Material.Glass, { Transparency = 0.45 })
-		WorldKit.pointLight(glass, Color3.fromRGB(80, 110, 140), 0.4, 10)
+		WorldKit.pointLight(glass, Color3.fromRGB(80, 110, 140), 0.18, 8)
 	end
 
 	-- Class pads
@@ -168,23 +171,23 @@ function WorldService.buildLobby()
 	for _, info in ipairs(classes) do
 		local pad = WorldKit.part(lobby, "Class_" .. info.id, Vector3.new(5, 0.25, 5), CFrame.new(info.x, 0.15, -40), Color3.fromRGB(32, 48, 52), Enum.Material.Metal)
 		pad:SetAttribute("ClassId", info.id)
-		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(180, 220, 210), Vector2.new(150, 28))
+		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(180, 220, 210), Vector2.new(280, 64))
 		classLabel.StudsOffset = Vector3.new(0, 3.4, 0)
 		classLabel.MaxDistance = 16
-		WorldKit.pointLight(pad, Color3.fromRGB(70, 140, 130), 0.5, 8)
+		WorldKit.pointLight(pad, Color3.fromRGB(70, 140, 130), 0.16, 6)
 	end
 
 	local ready = WorldKit.part(lobby, "ReadyConsole", Vector3.new(2.2, 3.2, 1.2), CFrame.new(0, 1.6, -20), Color3.fromRGB(28, 32, 34), Enum.Material.Metal)
 	ready:SetAttribute("ReadyConsole", true)
 	WorldKit.surfaceText(ready, Enum.NormalId.Front, "ROOMS", Color3.fromRGB(140, 230, 170), Color3.fromRGB(8, 12, 10))
-	WorldKit.billboard(ready, "Enter a circle to create a room", Color3.fromRGB(180, 255, 200), Vector2.new(180, 32))
+	WorldKit.billboard(ready, "Enter a circle to create a room", Color3.fromRGB(180, 255, 200), Vector2.new(400, 96))
 
-	-- Lobby lights
+	-- Lobby lights. SmoothPlastic fixtures keep the dusk hall without Neon blowout on avatars.
 	for _, x in ipairs({ -16, 0, 16 }) do
-		local fixture = WorldKit.part(lobby, "LobbyLamp", Vector3.new(5.2, 0.28, 0.7), CFrame.new(x, 15.6, -34), Color3.fromRGB(232, 224, 196), Enum.Material.Neon)
+		local fixture = WorldKit.part(lobby, "LobbyLamp", Vector3.new(5.2, 0.28, 0.7), CFrame.new(x, 15.6, -34), Color3.fromRGB(214, 204, 176), Enum.Material.SmoothPlastic)
 		fixture:SetAttribute("Flicker", true)
-		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), 1.35, 30)
-		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), 1.15, 26, 78)
+		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), 0.38, 20)
+		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), 0.28, 16, 64)
 	end
 
 	-- Rain sheets outside back windows

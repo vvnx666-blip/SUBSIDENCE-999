@@ -199,7 +199,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	local column = WorldKit.part(floor, "SupportColumn", Vector3.new(2.2, 12.4, 2.2), CFrame.new(34, 6.3, 86), Color3.fromRGB(120, 112, 100), Enum.Material.Concrete)
 	column:SetAttribute("SupportColumn", true)
 	column:SetAttribute("Broken", false)
-	WorldKit.billboard(column, "Support column", Color3.fromRGB(255, 170, 90), Vector2.new(170, 32))
+	WorldKit.billboard(column, "Support column", Color3.fromRGB(255, 170, 90), Vector2.new(280, 64))
 	WorldKit.pointLight(column, Color3.fromRGB(180, 90, 40), 0.45, 10)
 	ceilingLamp(floor, 34, 86, false)
 

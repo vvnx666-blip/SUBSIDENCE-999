@@ -89,8 +89,8 @@ function SetDress.lobby(lobby: Model)
 	trim(lobby, "DeskPlaque", Vector3.new(4.2, 0.45, 0.08), CFrame.new(-14, 2.85, -28.75), Color3.fromRGB(168, 142, 72), Enum.Material.Metal)
 	WorldKit.part(lobby, "Planter", Vector3.new(1.6, 1.1, 1.6), CFrame.new(22, 0.6, -46), Color3.fromRGB(70, 58, 46), Enum.Material.Concrete)
 	trim(lobby, "PlanterLeaf", Vector3.new(0.22, 1.8, 0.22), CFrame.new(22, 1.9, -46), Color3.fromRGB(58, 68, 46), Enum.Material.Grass)
-	trim(lobby, "FloorBorder", Vector3.new(52, 0.05, 0.28), CFrame.new(0, 0.06, -18.4), Color3.fromRGB(48, 42, 36), Enum.Material.Marble)
-	trim(lobby, "FloorBorder", Vector3.new(52, 0.05, 0.28), CFrame.new(0, 0.06, -50.4), Color3.fromRGB(48, 42, 36), Enum.Material.Marble)
+	trim(lobby, "FloorBorder", Vector3.new(52, 0.05, 0.28), CFrame.new(0, 0.06, -18.4), Color3.fromRGB(48, 42, 36), Enum.Material.Slate)
+	trim(lobby, "FloorBorder", Vector3.new(52, 0.05, 0.28), CFrame.new(0, 0.06, -50.4), Color3.fromRGB(48, 42, 36), Enum.Material.Slate)
 end
 
 function SetDress.elevator(rig: Model, cabin: Model)

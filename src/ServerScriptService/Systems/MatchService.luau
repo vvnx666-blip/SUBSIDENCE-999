@@ -350,19 +350,20 @@ function MatchService.build(parent: Instance)
 	barrier.CollisionGroup = "MatchBarrier"
 
 	for _, circle in ipairs(CIRCLES) do
-		local pad = WorldKit.part(parent, "MatchCircle" .. circle.id, Vector3.new(0.18, 6.2, 6.2), CFrame.new(circle.x, 0.12, circle.z) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(70, 150, 140), Enum.Material.Neon, {
+		local pad = WorldKit.part(parent, "MatchCircle" .. circle.id, Vector3.new(0.18, 6.2, 6.2), CFrame.new(circle.x, 0.12, circle.z) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(62, 138, 128), Enum.Material.SmoothPlastic, {
 			CanCollide = false,
-			Transparency = 0.15,
+			Transparency = 0.22,
 		})
 		pad.Shape = Enum.PartType.Cylinder
 		pad.Size = Vector3.new(0.18, 6.2, 6.2)
 		pad.CFrame = CFrame.new(circle.x, 0.12, circle.z) * CFrame.Angles(0, 0, math.rad(90))
+		pad.Reflectance = 0
 		pad:SetAttribute("MatchCircle", circle.id)
-		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(190, 230, 220), Vector2.new(150, 36))
-		labelGui.StudsOffset = Vector3.new(0, 2.4, 0)
-		labelGui.MaxDistance = 28
+		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(190, 230, 220), Vector2.new(400, 96))
+		labelGui.StudsOffset = Vector3.new(0, 2.8, 0)
+		labelGui.MaxDistance = 32
 		labelGui.AlwaysOnTop = false
-		WorldKit.pointLight(pad, Color3.fromRGB(90, 180, 160), 0.45, 8)
+		WorldKit.pointLight(pad, Color3.fromRGB(90, 180, 160), 0.12, 6)
 		pads[circle.id] = pad
 	end
 end

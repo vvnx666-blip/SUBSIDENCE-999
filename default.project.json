@@ -46,7 +46,7 @@
         "ColorShift_Top": [0.18, 0.2, 0.22],
         "ColorShift_Bottom": [0.04, 0.04, 0.05],
         "EnvironmentDiffuseScale": 0.28,
-        "EnvironmentSpecularScale": 0.72,
+        "EnvironmentSpecularScale": 0.16,
         "GlobalShadows": true,
         "ShadowSoftness": 0.28,
         "ExposureCompensation": 0,

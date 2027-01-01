@@ -12,11 +12,13 @@ function WorldKit.part(parent: Instance, name: string, size: Vector3, cf: CFrame
 	p.BottomSurface = Enum.SurfaceType.Smooth
 	p.CastShadow = true
 	if material == Enum.Material.Metal or material == Enum.Material.DiamondPlate or material == Enum.Material.Foil then
-		p.Reflectance = 0.12
-	elseif material == Enum.Material.Glass or material == Enum.Material.Marble then
-		p.Reflectance = 0.18
+		p.Reflectance = 0.06
+	elseif material == Enum.Material.Glass then
+		p.Reflectance = 0.08
+	elseif material == Enum.Material.Marble or material == Enum.Material.Limestone then
+		p.Reflectance = 0.03
 	elseif material == Enum.Material.CorrodedMetal then
-		p.Reflectance = 0.04
+		p.Reflectance = 0.02
 	end
 	if extra then
 		for key, value in pairs(extra) do
@@ -42,11 +44,12 @@ end
 function WorldKit.billboard(parent: BasePart, text: string, color: Color3, size: Vector2?)
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "Label"
-	gui.Size = UDim2.fromOffset((size and size.X) or 160, (size and size.Y) or 36)
-	gui.StudsOffset = Vector3.new(0, parent.Size.Y * 0.5 + 1.2, 0)
+	gui.Size = UDim2.fromOffset((size and size.X) or 360, (size and size.Y) or 88)
+	gui.StudsOffset = Vector3.new(0, parent.Size.Y * 0.5 + 1.4, 0)
 	gui.AlwaysOnTop = false
-	gui.MaxDistance = 22
-	gui.LightInfluence = 0.4
+	gui.MaxDistance = 36
+	gui.LightInfluence = 0
+	gui.ClipsDescendants = false
 	gui.Parent = parent
 	local label = Instance.new("TextLabel")
 	label.BackgroundTransparency = 1
@@ -56,8 +59,14 @@ function WorldKit.billboard(parent: BasePart, text: string, color: Color3, size:
 	label.AutoLocalize = string.find(text, "SUBSIDENCE", 1, true) == nil and text ~= "THE RIG"
 	label.TextColor3 = color
 	label.TextScaled = true
-	label.TextStrokeTransparency = 0.4
+	label.TextWrapped = true
+	label.TextTruncate = Enum.TextTruncate.None
+	label.TextStrokeTransparency = 0.28
 	label.Parent = gui
+	local limit = Instance.new("UITextSizeConstraint")
+	limit.MaxTextSize = 20
+	limit.MinTextSize = 11
+	limit.Parent = label
 	return gui
 end
 
