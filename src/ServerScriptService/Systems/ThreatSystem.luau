@@ -88,7 +88,9 @@ function ThreatSystem.spawnDormant()
 end
 
 local function nearestTarget(): (Player?, BasePart?)
-	if not model or not model.PrimaryPart then
+	local clerk = model
+	local primary = clerk and clerk.PrimaryPart
+	if not clerk or not primary then
 		return nil, nil
 	end
 	local best: Player? = nil
@@ -98,7 +100,7 @@ local function nearestTarget(): (Player?, BasePart?)
 		if Security.alive(player) then
 			local root = Security.root(player)
 			if root and not ElevatorSystem.isInside(root.Position) then
-				local dist = (root.Position - model.PrimaryPart.Position).Magnitude
+				local dist = (root.Position - primary.Position).Magnitude
 				if dist < bestDist then
 					bestDist = dist
 					best = player
@@ -139,7 +141,9 @@ function ThreatSystem.wake()
 	end
 	awake = true
 	GameState.set("ThreatAwake", true)
-	GameState.set("Message", "The floor is creaking. The night clerk is awake.")
+	if GameState.phase() ~= "CollapseWarning" then
+		GameState.set("Message", "The floor is creaking. The night clerk is awake.")
+	end
 	for _, part in ipairs(model:GetDescendants()) do
 		if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then
 			part.Transparency = 0
@@ -151,23 +155,30 @@ function ThreatSystem.wake()
 	chaseToken += 1
 	local token = chaseToken
 	task.spawn(function()
-		while token == chaseToken and awake and model and model.PrimaryPart do
+		while token == chaseToken and awake do
 			local dt = RunService.Heartbeat:Wait()
+			local clerk = model
+			local primary = clerk and clerk.PrimaryPart
+			if not clerk or not primary then
+				break
+			end
 			local _, targetRoot = nearestTarget()
 			local goal = if targetRoot then targetRoot.Position else Vector3.new(0, 3.2, 8)
 			-- Stop at the elevator mouth. The cabin stays safe.
 			if goal.Z < 3 then
 				goal = Vector3.new(goal.X, 3.2, 3.2)
 			end
-			local pos = model.PrimaryPart.Position
+			local pos = primary.Position
 			local flat = Vector3.new(goal.X - pos.X, 0, goal.Z - pos.Z)
 			if flat.Magnitude > 0.4 then
 				local step = math.min(flat.Magnitude, Constants.ThreatChaseSpeed * dt)
 				local nextPos = pos + flat.Unit * step
 				local look = CFrame.lookAt(Vector3.new(nextPos.X, 3.2, nextPos.Z), Vector3.new(goal.X, 3.2, goal.Z))
-				model:PivotTo(look)
+				if clerk.Parent and clerk.PrimaryPart then
+					clerk:PivotTo(look)
+				end
 			end
-			if targetRoot and (targetRoot.Position - model.PrimaryPart.Position).Magnitude < 4.2 then
+			if targetRoot and clerk.PrimaryPart and (targetRoot.Position - clerk.PrimaryPart.Position).Magnitude < 4.2 then
 				local player = Players:GetPlayerFromCharacter(targetRoot.Parent)
 				if player then
 					strike(player)

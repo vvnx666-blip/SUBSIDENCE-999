@@ -82,8 +82,8 @@ function WorldService.applyRaidMood(collapsing: boolean)
 		Lighting.FogColor = Color3.fromRGB(62, 26, 22)
 		Lighting.FogStart = 6
 		Lighting.FogEnd = 72
-		Lighting.Ambient = Color3.fromRGB(32, 12, 10)
-		Lighting.ExposureCompensation = -0.18
+		Lighting.Ambient = Color3.fromRGB(42, 28, 26)
+		Lighting.ExposureCompensation = -0.08
 		if grade and grade:IsA("ColorCorrectionEffect") then
 			grade.TintColor = Color3.fromRGB(255, 206, 190)
 			grade.Contrast = 0.22
@@ -171,9 +171,10 @@ function WorldService.buildLobby()
 	for _, info in ipairs(classes) do
 		local pad = WorldKit.part(lobby, "Class_" .. info.id, Vector3.new(5, 0.25, 5), CFrame.new(info.x, 0.15, -40), Color3.fromRGB(32, 48, 52), Enum.Material.Metal)
 		pad:SetAttribute("ClassId", info.id)
-		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(180, 220, 210), Vector2.new(5.2, 1.35))
-		classLabel.StudsOffset = Vector3.new(0, 3.2, 0)
-		classLabel.MaxDistance = 22
+		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(180, 220, 210), Vector2.new(6.8, 2.1))
+		classLabel.StudsOffset = Vector3.new(0, 3.4, 0)
+		classLabel.MaxDistance = 26
+		classLabel:SetAttribute("ClassId", info.id)
 		WorldKit.pointLight(pad, Color3.fromRGB(70, 140, 130), 0.28, 8)
 	end
 

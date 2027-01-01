@@ -111,7 +111,10 @@ function ElevatorSystem.build(parent: Instance)
 
 	lever = WorldKit.part(cabin, "Lever", Vector3.new(0.4, 1.6, 0.4), CFrame.new(5.6, 3.6, -13.6), Color3.fromRGB(180, 48, 36), Enum.Material.Metal)
 	WorldKit.part(cabin, "Panel", Vector3.new(1.6, 2.4, 0.2), CFrame.new(5.6, 5.4, -14.9), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
-	WorldKit.billboard(lever, "Pull the lever", Color3.fromRGB(255, 210, 120), Vector2.new(4.2, 1.2))
+	local leverLabel = WorldKit.billboard(lever, "Pull the lever to extract", Color3.fromRGB(255, 210, 120), Vector2.new(7.2, 1.8))
+	leverLabel.AlwaysOnTop = true
+	leverLabel.MaxDistance = 28
+	leverLabel:SetAttribute("KeepVisible", true)
 
 	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(214, 218, 200), Enum.Material.SmoothPlastic)
 	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 0.95, 20)

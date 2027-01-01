@@ -220,7 +220,37 @@ end
 local function setWorldLabelsHidden(hidden: boolean)
 	for _, inst in ipairs(Workspace:GetDescendants()) do
 		if inst:IsA("BillboardGui") then
-			inst.Enabled = not hidden
+			if inst:GetAttribute("KeepVisible") == true then
+				inst.Enabled = true
+			else
+				inst.Enabled = not hidden
+			end
+		end
+	end
+end
+
+local function phoneView(): boolean
+	local camera = Workspace.CurrentCamera
+	local view = if camera then camera.ViewportSize else Vector2.new(1280, 720)
+	return view.X < 900 or view.Y < 520
+end
+
+local function refreshClassLabels()
+	local phone = phoneView()
+	local lobby = Workspace:FindFirstChild("SubsidenceWorld")
+	lobby = lobby and lobby:FindFirstChild("Lobby")
+	if not lobby then
+		return
+	end
+	for _, pad in ipairs(lobby:GetChildren()) do
+		if pad:IsA("BasePart") then
+			local classId = pad:GetAttribute("ClassId")
+			local gui = pad:FindFirstChild("Label")
+			local labelGui = gui and gui:FindFirstChildOfClass("TextLabel")
+			if typeof(classId) == "string" and labelGui then
+				labelGui.AutoLocalize = false
+				labelGui.Text = if phone then Locale.text("classShort." .. classId) else Locale.text("class." .. classId)
+			end
 		end
 	end
 end
@@ -340,12 +370,16 @@ function HudController.start()
 		setWorldLabelsHidden(room.Visible)
 	end)
 
-	local overlay = panel(gui, "Overlay", UDim2.fromOffset(400, 236), UDim2.new(0.5, -200, 0.5, -118))
+	local overlay = panel(gui, "Overlay", UDim2.fromOffset(440, 292), UDim2.new(0.5, -220, 0.5, -146))
 	setShown(overlay, false)
-	label(overlay, "Head", "", UDim2.new(1, 0, 0, 28), UDim2.fromOffset(0, 4), true, 20).TextXAlignment = Enum.TextXAlignment.Center
-	label(overlay, "Body", "", UDim2.new(1, 0, 0, 96), UDim2.fromOffset(0, 40), false, 15).TextXAlignment = Enum.TextXAlignment.Center
-	local btnA = button(overlay, "Primary", "", UDim2.new(0.78, 0, 0, 40), UDim2.new(0.11, 0, 1, -94), Color3.fromRGB(46, 72, 62))
-	local btnB = button(overlay, "Secondary", "", UDim2.new(0.78, 0, 0, 38), UDim2.new(0.11, 0, 1, -46), Color3.fromRGB(62, 42, 38))
+	label(overlay, "Head", "", UDim2.new(1, -28, 0, 28), UDim2.fromOffset(18, 6), true, 20).TextXAlignment = Enum.TextXAlignment.Center
+	local overlayBody = label(overlay, "Body", "", UDim2.new(1, -36, 0, 128), UDim2.fromOffset(20, 40), false, 15)
+	overlayBody.TextXAlignment = Enum.TextXAlignment.Center
+	overlayBody.TextWrapped = true
+	local btnA = button(overlay, "Primary", "", UDim2.new(0.78, 0, 0, 44), UDim2.new(0.11, 0, 1, -104), Color3.fromRGB(46, 72, 62))
+	local btnB = button(overlay, "Secondary", "", UDim2.new(0.78, 0, 0, 42), UDim2.new(0.11, 0, 1, -52), Color3.fromRGB(62, 42, 38))
+	local collapseOpen = false
+	local extractChosen = false
 
 	btnA.Activated:Connect(function()
 		local phase = tostring(state:GetAttribute("Phase"))
@@ -353,11 +387,22 @@ function HudController.start()
 			Net.event("ChooseContinue"):FireServer(true)
 		elseif phase == "Results" then
 			Net.event("ReturnLobby"):FireServer()
+		elseif phase == "CollapseWarning" then
+			collapseOpen = false
+			extractChosen = false
+			setShown(overlay, false)
+			setWorldLabelsHidden(false)
 		end
 	end)
 	btnB.Activated:Connect(function()
-		if tostring(state:GetAttribute("Phase")) == "Interfloor" then
+		local phase = tostring(state:GetAttribute("Phase"))
+		if phase == "Interfloor" then
 			Net.event("ChooseContinue"):FireServer(false)
+		elseif phase == "CollapseWarning" then
+			collapseOpen = false
+			extractChosen = true
+			setShown(overlay, false)
+			setWorldLabelsHidden(false)
 		end
 	end)
 
@@ -369,7 +414,7 @@ function HudController.start()
 			top.Size = UDim2.fromOffset(280, 92)
 			top.Position = UDim2.new(0.5, -140, 0, 6)
 			msg.Position = UDim2.new(0.05, 0, 0, 102)
-			msg.Size = UDim2.new(0.9, 0, 0, 58)
+			msg.Size = UDim2.new(0.9, 0, 0, 72)
 			msg.TextSize = 15
 			local pointsH = 96
 			local rigH = 120
@@ -385,8 +430,14 @@ function HudController.start()
 			room.Position = UDim2.new(0.5, -140, 1, -252)
 			shop.Size = UDim2.fromOffset(300, 320)
 			shop.Position = UDim2.new(0.5, -150, 0.5, -160)
-			overlay.Size = UDim2.fromOffset(300, 220)
-			overlay.Position = UDim2.new(0.5, -150, 0.5, -110)
+			overlay.Size = UDim2.fromOffset(320, 268)
+			overlay.Position = UDim2.new(0.5, -160, 0.5, -134)
+			overlay.Body.Size = UDim2.new(1, -28, 0, 112)
+			overlay.Body.Position = UDim2.fromOffset(16, 38)
+			btnA.Size = UDim2.new(0.82, 0, 0, 48)
+			btnA.Position = UDim2.new(0.09, 0, 1, -110)
+			btnB.Size = UDim2.new(0.82, 0, 0, 46)
+			btnB.Position = UDim2.new(0.09, 0, 1, -54)
 		else
 			top.Size = UDim2.fromOffset(420, 108)
 			top.Position = UDim2.new(0.5, -210, 0, topInset)
@@ -400,8 +451,14 @@ function HudController.start()
 			room.Position = UDim2.new(1, -360, 1, -284)
 			shop.Size = UDim2.fromOffset(360, 348)
 			shop.Position = UDim2.new(0.5, -180, 0.5, -174)
-			overlay.Size = UDim2.fromOffset(420, 248)
-			overlay.Position = UDim2.new(0.5, -210, 0.5, -124)
+			overlay.Size = UDim2.fromOffset(440, 292)
+			overlay.Position = UDim2.new(0.5, -220, 0.5, -146)
+			overlay.Body.Size = UDim2.new(1, -36, 0, 128)
+			overlay.Body.Position = UDim2.fromOffset(20, 40)
+			btnA.Size = UDim2.new(0.78, 0, 0, 44)
+			btnA.Position = UDim2.new(0.11, 0, 1, -104)
+			btnB.Size = UDim2.new(0.78, 0, 0, 42)
+			btnB.Position = UDim2.new(0.11, 0, 1, -52)
 			msg.Position = UDim2.new(0.16, 0, 0, topInset + 120)
 			msg.Size = UDim2.new(0.68, 0, 0, 72)
 			msg.TextSize = 16
@@ -470,7 +527,13 @@ function HudController.start()
 			right.Carry.Text = Locale.text("ui.carryEmpty")
 		end
 		right.Class.Text = className(tostring(player:GetAttribute("ClassId") or "Hauler"))
-		msg.Text = Locale.fromSource(tostring(state:GetAttribute("Message") or ""))
+		if phase == "CollapseWarning" then
+			msg.Text = if extractChosen then Locale.text("msg.extractHint") else Locale.text("msg.collapseChoice")
+		else
+			collapseOpen = false
+			extractChosen = false
+			msg.Text = Locale.fromSource(tostring(state:GetAttribute("Message") or ""))
+		end
 
 		shopBtn.Text = Locale.text("ui.shop")
 		startBtn.Text = Locale.text("ui.start")
@@ -503,7 +566,24 @@ function HudController.start()
 		end
 		refreshShop()
 
-		if phase == "Results" then
+		if phase == "CollapseWarning" then
+			if not extractChosen and overlay:GetAttribute("CollapseShown") ~= true then
+				collapseOpen = true
+				overlay:SetAttribute("CollapseShown", true)
+			end
+			if collapseOpen then
+				setShown(overlay, true)
+				overlay.Head.Text = Locale.text("phase.CollapseWarning")
+				overlay.Body.Text = Locale.text("msg.collapseChoice") .. "\n" .. Locale.text("msg.extractHint")
+				btnA.Text = Locale.text("ui.grabMore")
+				btnB.Text = Locale.text("ui.extract")
+				btnA.Visible = true
+				btnB.Visible = true
+			else
+				setShown(overlay, false)
+			end
+		elseif phase == "Results" then
+			overlay:SetAttribute("CollapseShown", false)
 			setShown(overlay, true)
 			overlay.Head.Text = if state:GetAttribute("Outcome") == "Failed" then Locale.text("ui.failed") else Locale.text("ui.results")
 			overlay.Body.Text = string.format(
@@ -520,6 +600,7 @@ function HudController.start()
 			btnA.Visible = true
 			btnB.Visible = false
 		elseif phase == "Interfloor" then
+			overlay:SetAttribute("CollapseShown", false)
 			setShown(overlay, true)
 			overlay.Head.Text = Locale.text("ui.interfloor")
 			overlay.Body.Text = Locale.text("ui.continueHint")
@@ -528,10 +609,12 @@ function HudController.start()
 			btnA.Visible = true
 			btnB.Visible = true
 		else
+			overlay:SetAttribute("CollapseShown", false)
 			setShown(overlay, false)
 		end
 		setWorldLabelsHidden(room.Visible or shop.Visible or overlay.Visible)
 		layout()
+		refreshClassLabels()
 		local _ = weight
 	end
 
@@ -542,7 +625,7 @@ function HudController.start()
 	refresh()
 
 	Net.event("Notify").OnClientEvent:Connect(function(text)
-		if typeof(text) == "string" then
+		if typeof(text) == "string" and tostring(state:GetAttribute("Phase")) ~= "CollapseWarning" then
 			msg.Text = Locale.fromSource(text)
 		end
 	end)

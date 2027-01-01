@@ -65,8 +65,8 @@ function WorldKit.billboard(parent: BasePart, text: string, color: Color3, size:
 	label.TextStrokeTransparency = 0.28
 	label.Parent = gui
 	local limit = Instance.new("UITextSizeConstraint")
-	limit.MaxTextSize = 28
-	limit.MinTextSize = 10
+	limit.MaxTextSize = 26
+	limit.MinTextSize = 8
 	limit.Parent = label
 	return gui
 end

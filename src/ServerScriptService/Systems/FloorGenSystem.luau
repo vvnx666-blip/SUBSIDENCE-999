@@ -285,6 +285,16 @@ function FloorGenSystem.build(floorIndex: number): Model
 		warn("[SUBSIDENCE 999] floor dress failed: ", dressErr)
 	end
 
+	local floorSign = floor:FindFirstChild("FloorSign", true)
+	if floorSign then
+		local gui = floorSign:FindFirstChildOfClass("SurfaceGui")
+		local label = gui and gui:FindFirstChildOfClass("TextLabel")
+		if label then
+			label.Text = string.format("Office Floor  %02d", floorIndex)
+			label.AutoLocalize = true
+		end
+	end
+
 	floor:SetAttribute("FloorIndex", floorIndex)
 	return floor
 end

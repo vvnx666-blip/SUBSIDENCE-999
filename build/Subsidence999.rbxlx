@@ -973,12 +973,14 @@ LocaleData.Rows = {
 	{ "world.column", "Support column", "承重柱", "承重柱", "支柱", "지지 기둥", "Columna de soporte", "Coluna de suporte", "Colonne porteuse", "Stützsäule", "Опорная колонна", "Pilar penyangga", "เสาค้ำ", "Cột chịu lực", "Taşıyıcı kolon", "Kolumna nośna", "Colonna portante", "सहायक स्तंभ", "عمود داعم" },
 	{ "world.notice", "Room circles\nEnter a circle to create a room", "组队光圈\n走进圆圈创建房间", "組隊光圈\n走進圓圈建立房間", "ルーム円\n円に入って作成", "방 원\n원에 들어가 만들기", "Círculos de sala\nEntra para crear una sala", "Círculos de sala\nEntre para criar uma sala", "Cercles de salle\nEntrez pour créer une salle", "Raumkreise\nKreis betreten, um einen Raum zu erstellen", "Круги комнат\nВойдите в круг, чтобы создать комнату", "Lingkaran ruang\nMasuk untuk membuat ruang", "วงห้อง\nเข้าวงเพื่อสร้างห้อง", "Vòng phòng\nVào vòng để tạo phòng", "Oda daireleri\nOda kurmak için daireye gir", "Kręgi pokoi\nWejdź, aby utworzyć pokój", "Cerchi stanza\nEntra per creare una stanza", "कमरे के वृत्त\nकमरा बनाने के लिए वृत्त में जाएँ", "دوائر الغرف\nادخل دائرة لإنشاء غرفة" },
 	{ "world.floorsClosed", "Floors 4 and deeper remain closed", "4层及以下仍未开放", "4層及以下仍未開放", "4階以降は未開放", "4층 이하는 아직 닫혀 있습니다", "Las plantas 4 y siguientes siguen cerradas", "Os andares 4 e mais fundos seguem fechados", "Les étages 4 et plus profonds restent fermés", "Etage 4 und tiefer bleiben geschlossen", "Этажи с 4-го остаются закрытыми", "Lantai 4 ke bawah masih tertutup", "ชั้น 4 ลงไปยังปิดอยู่", "Tầng 4 trở xuống vẫn đóng", "4. kat ve daha derin katlar kapalı kalır", "Piętra od 4 w dół pozostają zamknięte", "I piani dal 4 in giù restano chiusi", "मंजिल 4 और गहरी मंजिलें बंद हैं", "الطوابق 4 والأعمق تبقى مغلقة" },
-	{ "world.directory", "Floor index\n01 Office\n02 Closed\n03 Closed", "楼层索引\n01 办公\n02 封闭\n03 封闭", "樓層索引\n01 辦公\n02 封閉\n03 封閉", "階層案内\n01 オフィス\n02 閉鎖\n03 閉鎖", "층 안내\n01 사무\n02 폐쇄\n03 폐쇄", "Índice de plantas\n01 Oficina\n02 Cerrada\n03 Cerrada", "Índice de andares\n01 Escritório\n02 Fechado\n03 Fechado", "Index des étages\n01 Bureau\n02 Fermé\n03 Fermé", "Etagenverzeichnis\n01 Büro\n02 Geschlossen\n03 Geschlossen", "Указатель этажей\n01 Офис\n02 Закрыт\n03 Закрыт", "Indeks lantai\n01 Kantor\n02 Tertutup\n03 Tertutup", "สารบัญชั้น\n01 สำนักงาน\n02 ปิด\n03 ปิด", "Mục lục tầng\n01 Văn phòng\n02 Đóng\n03 Đóng", "Kat dizini\n01 Ofis\n02 Kapalı\n03 Kapalı", "Spis pięter\n01 Biuro\n02 Zamknięte\n03 Zamknięte", "Indice piani\n01 Ufficio\n02 Chiuso\n03 Chiuso", "मंजिल सूची\n01 कार्यालय\n02 बंद\n03 बंद", "فهرس الطوابق\n01 مكتب\n02 مغلق\n03 مغلق" },
+	{ "world.directory", "Floor index\n01 Office\n02 Office\n03 Office\n04 Closed", "楼层索引\n01 办公\n02 办公\n03 办公\n04 封闭", "樓層索引\n01 辦公\n02 辦公\n03 辦公\n04 封閉", "階層案内\n01 オフィス\n02 オフィス\n03 オフィス\n04 閉鎖", "층 안내\n01 사무\n02 사무\n03 사무\n04 폐쇄", "Índice de plantas\n01 Oficina\n02 Oficina\n03 Oficina\n04 Cerrada", "Índice de andares\n01 Escritório\n02 Escritório\n03 Escritório\n04 Fechado", "Index des étages\n01 Bureau\n02 Bureau\n03 Bureau\n04 Fermé", "Etagenverzeichnis\n01 Büro\n02 Büro\n03 Büro\n04 Geschlossen", "Указатель этажей\n01 Офис\n02 Офис\n03 Офис\n04 Закрыт", "Indeks lantai\n01 Kantor\n02 Kantor\n03 Kantor\n04 Tertutup", "สารบัญชั้น\n01 สำนักงาน\n02 สำนักงาน\n03 สำนักงาน\n04 ปิด", "Mục lục tầng\n01 Văn phòng\n02 Văn phòng\n03 Văn phòng\n04 Đóng", "Kat dizini\n01 Ofis\n02 Ofis\n03 Ofis\n04 Kapalı", "Spis pięter\n01 Biuro\n02 Biuro\n03 Biuro\n04 Zamknięte", "Indice piani\n01 Ufficio\n02 Ufficio\n03 Ufficio\n04 Chiuso", "मंजिल सूची\n01 कार्यालय\n02 कार्यालय\n03 कार्यालय\n04 बंद", "فهرس الطوابق\n01 مكتب\n02 مكتب\n03 مكتب\n04 مغلق" },
 	{ "world.manager", "Manager", "经理室", "經理室", "マネジャー室", "관리실", "Gerencia", "Gerência", "Direction", "Leitung", "Кабинет", "Manajer", "ผู้จัดการ", "Quản lý", "Müdür", "Kierownik", "Direzione", "प्रबंधक", "المدير" },
 	{ "world.office", "Office Floor  01", "办公层  01", "辦公層  01", "オフィス階  01", "사무층  01", "Planta de oficinas  01", "Andar de escritórios  01", "Étage de bureaux  01", "Büroetage  01", "Офисный этаж  01", "Lantai kantor  01", "ชั้นสำนักงาน  01", "Tầng văn phòng  01", "Ofis katı  01", "Piętro biurowe  01", "Piano uffici  01", "कार्यालय मंजिल  01", "طابق المكاتب  01" },
+	{ "world.office2", "Office Floor  02", "办公层  02", "辦公層  02", "オフィス階  02", "사무층  02", "Planta de oficinas  02", "Andar de escritórios  02", "Étage de bureaux  02", "Büroetage  02", "Офисный этаж  02", "Lantai kantor  02", "ชั้นสำนักงาน  02", "Tầng văn phòng  02", "Ofis katı  02", "Piętro biurowe  02", "Piano uffici  02", "कार्यालय मंजिल  02", "طابق المكاتب  02" },
+	{ "world.office3", "Office Floor  03", "办公层  03", "辦公層  03", "オフィス階  03", "사무층  03", "Planta de oficinas  03", "Andar de escritórios  03", "Étage de bureaux  03", "Büroetage  03", "Офисный этаж  03", "Lantai kantor  03", "ชั้นสำนักงาน  03", "Tầng văn phòng  03", "Ofis katı  03", "Piętro biurowe  03", "Piano uffici  03", "कार्यालय मंजिल  03", "طابق المكاتب  03" },
 	{ "world.elevatorExit", "Elevator Exit", "电梯出口", "電梯出口", "エレベーター出口", "엘리베이터 출구", "Salida del ascensor", "Saída do elevador", "Sortie ascenseur", "Aufzugsausgang", "Выход к лифту", "Keluar elevator", "ทางออกลิฟต์", "Lối ra thang máy", "Asansör çıkışı", "Wyjście z windy", "Uscita ascensore", "लिफ्ट निकास", "مخرج المصعد" },
 	{ "world.cargo", "CARGO", "货舱", "貨艙", "貨物", "화물", "CARGA", "CARGA", "CARGAISON", "FRACHT", "ГРУЗ", "MUATAN", "สินค้า", "HÀNG", "YÜK", "ŁADUNEK", "CARICO", "माल", "الحمولة" },
-	{ "world.lever", "Pull the lever", "拉闸", "拉閘", "レバーを引く", "레버를 당기기", "Tirar de la palanca", "Puxar a alavanca", "Tirer le levier", "Hebel ziehen", "Потянуть рычаг", "Tarik tuas", "ดึงคันโยก", "Kéo cần gạt", "Kolu çek", "Pociągnij dźwignię", "Tirare la leva", "लीवर खींचें", "اسحب الرافعة" },
+	{ "world.lever", "Pull the lever to extract", "拉闸撤离", "拉閘撤離", "レバーを引いて脱出", "레버를 당겨 탈출", "Tira de la palanca para extraer", "Puxe a alavanca para extrair", "Tirez le levier pour extraire", "Hebel ziehen zum Evakuieren", "Потяните рычаг для эвакуации", "Tarik tuas untuk evakuasi", "ดึงคันโยกเพื่ออพยพ", "Kéo cần gạt để thoát", "Tahliye için kolu çek", "Pociągnij dźwignię, aby się ewakuować", "Tira la leva per estrarre", "निकालने के लिए लीवर खींचें", "اسحب الرافعة للإخلاء" },
 	{ "item.binder", "Damp Binder", "受潮档案夹", "受潮檔案夾", "湿ったバインダー", "젖은 바인더", "Carpeta húmeda", "Pasta úmida", "Classeur humide", "Feuchter Ordner", "Сырая папка", "Map basah", "แฟ้มชื้น", "Bìa hồ sơ ẩm", "Nemli klasör", "Wilgotny segregator", "Raccoglitore umido", "नम बाइंडर", "ملف رطب" },
 	{ "item.copper", "Copper Spool", "铜线轴", "銅線軸", "銅線リール", "구리 스풀", "Bobina de cobre", "Bobina de cobre", "Bobine de cuivre", "Kupferspule", "Катушка меди", "Gulungan tembaga", "ม้วนทองแดง", "Cuộn đồng", "Bakır makara", "Szpula miedzi", "Bobina di rame", "तांबे की रील", "بكرة نحاس" },
 	{ "item.blade", "Server Blade", "服务器刀片", "伺服器刀片", "サーバーブレード", "서버 블레이드", "Hoja de servidor", "Lâmina de servidor", "Lame serveur", "Server-Blade", "Серверный модуль", "Pisau server", "ใบมีดเซิร์ฟเวอร์", "Phiến máy chủ", "Sunucu bıçağı", "Moduł serwera", "Lama server", "सर्वर ब्लेड", "شفرة الخادم" },
@@ -1034,6 +1036,13 @@ LocaleData.Rows = {
 	{ "world.lastCall", "Take more, or extract", "再拿一些，或撤离", "再拿一些，或撤離", "さらに取るか、脱出するか", "더 챙기거나 탈출", "Coge más, o extrae", "Pegue mais, ou extraia", "Prenez-en plus, ou extrayez", "Nimm mehr, oder evakuiere", "Берите ещё или эвакуируйтесь", "Ambil lagi, atau evakuasi", "หยิบเพิ่ม หรืออพยพ", "Lấy thêm, hoặc thoát", "Daha al, ya da tahliye ol", "Weź więcej albo ewakuuj się", "Prendi altro, o estrai", "और लें, या निकालें", "خذ المزيد، أو أخلِ" },
 	{ "world.stillShift", "Still on shift", "仍在值班", "仍在值班", "まだ勤務中", "아직 근무 중", "Sigue de turno", "Ainda de plantão", "Toujours de service", "Noch im Dienst", "Всё ещё на смене", "Masih bertugas", "ยังเข้าเวร", "Vẫn đang trực", "Hâlâ görevde", "Wciąż na zmianie", "Ancora in turno", "अभी भी ड्यूटी पर", "ما زال في المناوبة" },
 	{ "msg.costsEnd", " points. Open the character shop to buy this character.", " 积分。打开职业商店购买。", " 積分。打開職業商店購買。", " ポイントです。ショップで購入してください。", " 포인트입니다. 상점에서 구매하세요.", " puntos. Abre la tienda para comprarlo.", " pontos. Abra a loja para comprar.", " points. Ouvrez la boutique pour l'acheter.", " Punkte. Öffnen Sie den Shop zum Kauf.", " очков. Откройте магазин, чтобы купить.", " poin. Buka toko untuk membeli.", " แต้ม เปิดร้านเพื่อซื้อ", " điểm. Mở cửa hàng để mua.", " puan. Satın almak için dükkanı açın.", " punktów. Otwórz sklep, aby kupić.", " punti. Apri il negozio per acquistarlo.", " अंक। खरीदने के लिए शॉप खोलें।", " نقطة. افتح المتجر للشراء." },
+	{ "ui.grabMore", "Grab more", "再拿一些", "再拿一些", "さらに取る", "더 챙기기", "Coger más", "Pegar mais", "Prendre plus", "Mehr nehmen", "Взять ещё", "Ambil lagi", "หยิบเพิ่ม", "Lấy thêm", "Daha al", "Weź więcej", "Prendi altro", "और लें", "خذ المزيد" },
+	{ "ui.extract", "Extract", "撤离", "撤離", "脱出", "탈출", "Extraer", "Extrair", "Extraire", "Evakuieren", "Эвакуация", "Evakuasi", "อพยพ", "Thoát", "Tahliye", "Ewakuuj", "Estrai", "निकालें", "أخلِ" },
+	{ "msg.extractHint", "Return to the elevator and pull the lever to extract.", "回到电梯，拉闸撤离。", "回到電梯，拉閘撤離。", "エレベーターに戻り、レバーを引いて脱出せよ。", "엘리베이터로 돌아가 레버를 당겨 탈출하세요.", "Vuelve al ascensor y tira de la palanca para extraer.", "Volte ao elevador e puxe a alavanca para extrair.", "Revenez à l'ascenseur et tirez le levier pour extraire.", "Kehre zum Aufzug zurück und ziehe den Hebel zum Evakuieren.", "Вернитесь в лифт и потяните рычаг для эвакуации.", "Kembali ke elevator dan tarik tuas untuk evakuasi.", "กลับไปที่ลิฟต์แล้วดึงคันโยกเพื่ออพยพ", "Quay lại thang máy và kéo cần gạt để thoát.", "Asansöre dönün ve tahliye için kolu çekin.", "Wróć do windy i pociągnij dźwignię, aby się ewakuować.", "Torna all'ascensore e tira la leva per estrarre.", "लिफ्ट पर लौटें और निकालने के लिए लीवर खींचें।", "عد إلى المصعد واسحب الرافعة للإخلاء." },
+	{ "classShort.Engineer", "Engineer", "工程师", "工程師", "技師", "기술자", "Ingeniero", "Engenheiro", "Ingénieur", "Ingenieur", "Инженер", "Insinyur", "วิศวกร", "Kỹ sư", "Mühendis", "Inżynier", "Ingegnere", "इंजीनियर", "مهندس" },
+	{ "classShort.Hauler", "Hauler", "搬运工", "搬運工", "運搬役", "운반원", "Cargador", "Carregador", "Porteur", "Träger", "Грузчик", "Pengangkut", "คนขนของ", "Người khuân", "Taşıyıcı", "Tragarz", "Portatore", "ढोने वाला", "حمّال" },
+	{ "classShort.Sonar", "Scout", "侦察兵", "偵察兵", "斥候", "정찰병", "Explorador", "Batedor", "Éclaireur", "Späher", "Разведчик", "Pengintai", "หน่วยลาดตระเวน", "Trinh sát", "İzci", "Zwiadowca", "Esploratore", "स्काउट", "كشاف" },
+	{ "classShort.Medic", "Medic", "医疗兵", "醫療兵", "衛生兵", "의무병", "Médico", "Médico", "Médecin", "Sanitäter", "Медик", "Medis", "แพทย์", "Quân y", "Sıhhiyeci", "Medyk", "Medico", "मेडिक", "مسعف" },
 }
 
 function LocaleData.entries()
@@ -2278,7 +2287,10 @@ function ElevatorSystem.build(parent: Instance)
 
 	lever = WorldKit.part(cabin, "Lever", Vector3.new(0.4, 1.6, 0.4), CFrame.new(5.6, 3.6, -13.6), Color3.fromRGB(180, 48, 36), Enum.Material.Metal)
 	WorldKit.part(cabin, "Panel", Vector3.new(1.6, 2.4, 0.2), CFrame.new(5.6, 5.4, -14.9), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
-	WorldKit.billboard(lever, "Pull the lever", Color3.fromRGB(255, 210, 120), Vector2.new(4.2, 1.2))
+	local leverLabel = WorldKit.billboard(lever, "Pull the lever to extract", Color3.fromRGB(255, 210, 120), Vector2.new(7.2, 1.8))
+	leverLabel.AlwaysOnTop = true
+	leverLabel.MaxDistance = 28
+	leverLabel:SetAttribute("KeepVisible", true)
 
 	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(214, 218, 200), Enum.Material.SmoothPlastic)
 	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 0.95, 20)
@@ -2800,6 +2812,16 @@ function FloorGenSystem.build(floorIndex: number): Model
 	end)
 	if not dressed then
 		warn("[SUBSIDENCE 999] floor dress failed: ", dressErr)
+	end
+
+	local floorSign = floor:FindFirstChild("FloorSign", true)
+	if floorSign then
+		local gui = floorSign:FindFirstChildOfClass("SurfaceGui")
+		local label = gui and gui:FindFirstChildOfClass("TextLabel")
+		if label then
+			label.Text = string.format("Office Floor  %02d", floorIndex)
+			label.AutoLocalize = true
+		end
 	end
 
 	floor:SetAttribute("FloorIndex", floorIndex)
@@ -4286,8 +4308,8 @@ function SetDress.lobby(lobby: Model)
 	WorldKit.part(lobby, "QueuePost", Vector3.new(0.18, 2.2, 0.18), CFrame.new(-3.2, 1.2, -20), Color3.fromRGB(150, 132, 72), Enum.Material.Metal)
 	WorldKit.part(lobby, "QueuePost", Vector3.new(0.18, 2.2, 0.18), CFrame.new(3.2, 1.2, -20), Color3.fromRGB(150, 132, 72), Enum.Material.Metal)
 	trim(lobby, "QueueRope", Vector3.new(6.2, 0.08, 0.08), CFrame.new(0, 2.1, -20), Color3.fromRGB(120, 36, 32), Enum.Material.Fabric)
-	local directory = WorldKit.part(lobby, "Directory", Vector3.new(3.4, 4.6, 0.16), CFrame.new(24.5, 5.2, -34), Color3.fromRGB(32, 34, 36), Enum.Material.Metal)
-	WorldKit.surfaceText(directory, Enum.NormalId.Left, "Floor index\n01 Office\n02 Closed\n03 Closed", Color3.fromRGB(214, 200, 160), Color3.fromRGB(20, 22, 24))
+	local directory = WorldKit.part(lobby, "Directory", Vector3.new(3.6, 5.2, 0.16), CFrame.new(24.5, 5.4, -34), Color3.fromRGB(32, 34, 36), Enum.Material.Metal)
+	WorldKit.surfaceText(directory, Enum.NormalId.Left, "Floor index\n01 Office\n02 Office\n03 Office\n04 Closed", Color3.fromRGB(214, 200, 160), Color3.fromRGB(20, 22, 24))
 	for _, x in ipairs({ -10, 10 }) do
 		trim(lobby, "Sconce", Vector3.new(0.3, 0.8, 0.18), CFrame.new(x, 8.4, -16.6), Color3.fromRGB(168, 148, 96), Enum.Material.Metal)
 	end
@@ -4401,7 +4423,7 @@ function SetDress.floor(floor: Model)
 	WorldKit.surfaceText(sign, Enum.NormalId.Front, "Office Floor  01", Color3.fromRGB(180, 210, 190), Color3.fromRGB(24, 28, 26))
 	local exit = WorldKit.part(floor, "ExitPlate", Vector3.new(2.6, 0.55, 0.08), CFrame.new(0, 8.4, 2.3), Color3.fromRGB(28, 48, 36), Enum.Material.Metal, { CanCollide = false })
 	WorldKit.surfaceText(exit, Enum.NormalId.Front, "Elevator Exit", Color3.fromRGB(160, 220, 170), Color3.fromRGB(16, 28, 22))
-	local lastCall = WorldKit.part(floor, "LastCall", Vector3.new(4.6, 1.1, 0.1), CFrame.new(-3.4, 6.4, 16.4), Color3.fromRGB(42, 28, 22), Enum.Material.Metal, { CanCollide = false })
+	local lastCall = WorldKit.part(floor, "LastCall", Vector3.new(6.4, 1.4, 0.12), CFrame.new(0, 7.6, 15.7), Color3.fromRGB(42, 28, 22), Enum.Material.Metal, { CanCollide = false })
 	WorldKit.surfaceText(lastCall, Enum.NormalId.Front, "Take more, or extract", Color3.fromRGB(232, 196, 140), Color3.fromRGB(28, 18, 14))
 	local note = WorldKit.part(floor, "DeskNote", Vector3.new(1.3, 0.04, 0.9), CFrame.new(16.4, 1.48, 60.2), Color3.fromRGB(206, 196, 168), Enum.Material.Cardboard, { CanCollide = false })
 	WorldKit.surfaceText(note, Enum.NormalId.Top, "Still on shift", Color3.fromRGB(62, 48, 36), Color3.fromRGB(206, 196, 168))
@@ -4522,7 +4544,9 @@ function ThreatSystem.spawnDormant()
 end
 
 local function nearestTarget(): (Player?, BasePart?)
-	if not model or not model.PrimaryPart then
+	local clerk = model
+	local primary = clerk and clerk.PrimaryPart
+	if not clerk or not primary then
 		return nil, nil
 	end
 	local best: Player? = nil
@@ -4532,7 +4556,7 @@ local function nearestTarget(): (Player?, BasePart?)
 		if Security.alive(player) then
 			local root = Security.root(player)
 			if root and not ElevatorSystem.isInside(root.Position) then
-				local dist = (root.Position - model.PrimaryPart.Position).Magnitude
+				local dist = (root.Position - primary.Position).Magnitude
 				if dist < bestDist then
 					bestDist = dist
 					best = player
@@ -4573,7 +4597,9 @@ function ThreatSystem.wake()
 	end
 	awake = true
 	GameState.set("ThreatAwake", true)
-	GameState.set("Message", "The floor is creaking. The night clerk is awake.")
+	if GameState.phase() ~= "CollapseWarning" then
+		GameState.set("Message", "The floor is creaking. The night clerk is awake.")
+	end
 	for _, part in ipairs(model:GetDescendants()) do
 		if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then
 			part.Transparency = 0
@@ -4585,23 +4611,30 @@ function ThreatSystem.wake()
 	chaseToken += 1
 	local token = chaseToken
 	task.spawn(function()
-		while token == chaseToken and awake and model and model.PrimaryPart do
+		while token == chaseToken and awake do
 			local dt = RunService.Heartbeat:Wait()
+			local clerk = model
+			local primary = clerk and clerk.PrimaryPart
+			if not clerk or not primary then
+				break
+			end
 			local _, targetRoot = nearestTarget()
 			local goal = if targetRoot then targetRoot.Position else Vector3.new(0, 3.2, 8)
 			-- Stop at the elevator mouth. The cabin stays safe.
 			if goal.Z < 3 then
 				goal = Vector3.new(goal.X, 3.2, 3.2)
 			end
-			local pos = model.PrimaryPart.Position
+			local pos = primary.Position
 			local flat = Vector3.new(goal.X - pos.X, 0, goal.Z - pos.Z)
 			if flat.Magnitude > 0.4 then
 				local step = math.min(flat.Magnitude, Constants.ThreatChaseSpeed * dt)
 				local nextPos = pos + flat.Unit * step
 				local look = CFrame.lookAt(Vector3.new(nextPos.X, 3.2, nextPos.Z), Vector3.new(goal.X, 3.2, goal.Z))
-				model:PivotTo(look)
+				if clerk.Parent and clerk.PrimaryPart then
+					clerk:PivotTo(look)
+				end
 			end
-			if targetRoot and (targetRoot.Position - model.PrimaryPart.Position).Magnitude < 4.2 then
+			if targetRoot and clerk.PrimaryPart and (targetRoot.Position - clerk.PrimaryPart.Position).Magnitude < 4.2 then
 				local player = Players:GetPlayerFromCharacter(targetRoot.Parent)
 				if player then
 					strike(player)
@@ -4689,8 +4722,8 @@ function WorldKit.billboard(parent: BasePart, text: string, color: Color3, size:
 	label.TextStrokeTransparency = 0.28
 	label.Parent = gui
 	local limit = Instance.new("UITextSizeConstraint")
-	limit.MaxTextSize = 28
-	limit.MinTextSize = 10
+	limit.MaxTextSize = 26
+	limit.MinTextSize = 8
 	limit.Parent = label
 	return gui
 end
@@ -4840,8 +4873,8 @@ function WorldService.applyRaidMood(collapsing: boolean)
 		Lighting.FogColor = Color3.fromRGB(62, 26, 22)
 		Lighting.FogStart = 6
 		Lighting.FogEnd = 72
-		Lighting.Ambient = Color3.fromRGB(32, 12, 10)
-		Lighting.ExposureCompensation = -0.18
+		Lighting.Ambient = Color3.fromRGB(42, 28, 26)
+		Lighting.ExposureCompensation = -0.08
 		if grade and grade:IsA("ColorCorrectionEffect") then
 			grade.TintColor = Color3.fromRGB(255, 206, 190)
 			grade.Contrast = 0.22
@@ -4929,9 +4962,10 @@ function WorldService.buildLobby()
 	for _, info in ipairs(classes) do
 		local pad = WorldKit.part(lobby, "Class_" .. info.id, Vector3.new(5, 0.25, 5), CFrame.new(info.x, 0.15, -40), Color3.fromRGB(32, 48, 52), Enum.Material.Metal)
 		pad:SetAttribute("ClassId", info.id)
-		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(180, 220, 210), Vector2.new(5.2, 1.35))
-		classLabel.StudsOffset = Vector3.new(0, 3.2, 0)
-		classLabel.MaxDistance = 22
+		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(180, 220, 210), Vector2.new(6.8, 2.1))
+		classLabel.StudsOffset = Vector3.new(0, 3.4, 0)
+		classLabel.MaxDistance = 26
+		classLabel:SetAttribute("ClassId", info.id)
 		WorldKit.pointLight(pad, Color3.fromRGB(70, 140, 130), 0.28, 8)
 	end
 
@@ -5198,8 +5232,8 @@ local Workspace = game:GetService("Workspace")
 
 local CameraController = {}
 
+local MIN_DISTANCE = 6.4
 local CLEARANCE = 1.15
-local MIN_DISTANCE = 3.1
 
 local function cameraParams(ignore: { Instance }): RaycastParams
 	local params = RaycastParams.new()
@@ -5229,7 +5263,8 @@ local function isCameraBlocker(part: BasePart): boolean
 	return longest >= 1.4
 end
 
-local function castDistance(origin: Vector3, delta: Vector3, ignore: { Instance }): number?
+local function castHit(origin: Vector3, target: Vector3, ignore: { Instance }): number?
+	local delta = target - origin
 	local distance = delta.Magnitude
 	if distance < 0.05 then
 		return nil
@@ -5243,7 +5278,7 @@ local function castDistance(origin: Vector3, delta: Vector3, ignore: { Instance 
 		end
 	end
 	local ok, sphereHit = pcall(function()
-		return Workspace:Spherecast(origin, 0.45, direction, params)
+		return Workspace:Spherecast(origin, 0.42, direction, params)
 	end)
 	if ok then
 		consider(sphereHit)
@@ -5252,8 +5287,8 @@ local function castDistance(origin: Vector3, delta: Vector3, ignore: { Instance 
 	return nearest
 end
 
-local function cameraBlocked(position: Vector3, ignore: { Instance }): boolean
-	local parts = Workspace:GetPartBoundsInBox(CFrame.new(position), Vector3.new(1.35, 1.35, 1.35), overlapParams(ignore))
+local function blocked(position: Vector3, ignore: { Instance }): boolean
+	local parts = Workspace:GetPartBoundsInBox(CFrame.new(position), Vector3.new(1.25, 1.25, 1.25), overlapParams(ignore))
 	for _, part in ipairs(parts) do
 		if part:IsA("BasePart") and isCameraBlocker(part) then
 			return true
@@ -5262,109 +5297,151 @@ local function cameraBlocked(position: Vector3, ignore: { Instance }): boolean
 	return false
 end
 
+local function insideCabin(position: Vector3): boolean
+	return position.X > -6.2
+		and position.X < 6.2
+		and position.Z > -14.8
+		and position.Z < -1.2
+		and position.Y > -0.5
+		and position.Y < 11
+end
+
 local function inCorridor(root: BasePart): boolean
 	local p = root.Position
-	return p.Z > 14 and p.Z < 74 and math.abs(p.X) < 7
+	return p.Z > 14 and p.Z < 74 and math.abs(p.X) < 6.4
 end
 
-local function clampCorridor(position: Vector3, root: BasePart): Vector3
-	if not inCorridor(root) then
-		return position
+local function behindPoint(root: BasePart, distance: number): Vector3
+	local look = root.CFrame.LookVector
+	local flat = Vector3.new(look.X, 0, look.Z)
+	if flat.Magnitude < 0.05 then
+		flat = Vector3.new(0, 0, -1)
 	end
-	return Vector3.new(math.clamp(position.X, -4.05, 4.05), math.clamp(position.Y, 2.2, 10.5), position.Z)
+	return root.Position - flat.Unit * distance + Vector3.new(0, 2.5, 0)
 end
 
-local function pullCamera(origin: Vector3, desired: Vector3, ignore: { Instance }, root: BasePart): Vector3
+local function clampPlayable(position: Vector3, root: BasePart): Vector3
+	local y = math.clamp(position.Y, 2.4, 10.6)
+	if insideCabin(root.Position) then
+		return Vector3.new(math.clamp(position.X, -5.5, 5.5), math.clamp(y, 2.6, 9.6), math.clamp(position.Z, -14.3, -1.6))
+	end
+	if root.Position.Z < -14 then
+		return Vector3.new(position.X, math.clamp(position.Y, 2.2, 14.2), position.Z)
+	end
+	if root.Position.Z < 16 then
+		return Vector3.new(math.clamp(position.X, -8.8, 8.8), y, math.clamp(position.Z, -13.8, 16.5))
+	end
+	local x = position.X
+	if inCorridor(root) then
+		x = math.clamp(x, -3.55, 3.55)
+	else
+		x = math.clamp(x, -31.2, 39.2)
+	end
+	return Vector3.new(x, y, math.clamp(position.Z, 2.2, 96.4))
+end
+
+local function usable(position: Vector3, origin: Vector3, ignore: { Instance }): boolean
+	return not blocked(position, ignore) and (position - origin).Magnitude >= MIN_DISTANCE - 0.35
+end
+
+local function placeCamera(root: BasePart, desired: Vector3, ignore: { Instance }): (Vector3, boolean)
+	local origin = root.Position + Vector3.new(0, 1.6, 0)
 	local delta = desired - origin
+	if delta.Magnitude < 0.25 then
+		desired = behindPoint(root, MIN_DISTANCE + 0.8)
+		delta = desired - origin
+	end
 	local distance = delta.Magnitude
-	if distance < 0.2 then
-		return origin + Vector3.new(0, 0.4, 3.1)
-	end
 	local unit = delta.Unit
-	local nearest = distance
-	local hitDistance = castDistance(origin, delta, ignore)
-	if hitDistance then
-		nearest = math.min(nearest, hitDistance)
+	local hit = castHit(origin, desired, ignore)
+	local safe = distance
+	if hit then
+		safe = math.max(hit - CLEARANCE, 0.4)
 	end
-	local safe = math.clamp(nearest - CLEARANCE, MIN_DISTANCE, math.max(distance, MIN_DISTANCE))
-	local position = clampCorridor(origin + unit * safe, root)
-	if cameraBlocked(position, ignore) then
-		local candidates = {
-			position + Vector3.new(0, 1.1, 0),
-			origin + Vector3.new(0, 1.4, 0) + unit * MIN_DISTANCE,
-			origin + Vector3.new(-unit.Z, 0.8, unit.X) * 1.6 + unit * MIN_DISTANCE,
-			origin + Vector3.new(unit.Z, 0.8, -unit.X) * 1.6 + unit * MIN_DISTANCE,
-			origin + Vector3.new(0, 2.2, 0),
-		}
-		for _, candidate in ipairs(candidates) do
-			local placed = clampCorridor(candidate, root)
-			if (placed - origin).Magnitude >= 2.6 and not cameraBlocked(placed, ignore) then
-				return placed
-			end
+	safe = math.clamp(safe, math.min(MIN_DISTANCE, distance), math.max(distance, MIN_DISTANCE))
+	if hit and hit - CLEARANCE < MIN_DISTANCE then
+		safe = math.max(hit - CLEARANCE, 2.8)
+	end
+	local placed = clampPlayable(origin + unit * math.max(safe, MIN_DISTANCE), root)
+	local relocated = hit ~= nil or blocked(placed, ignore) or (placed - origin).Magnitude < MIN_DISTANCE - 0.2
+	if usable(placed, origin, ignore) then
+		return placed, relocated
+	end
+
+	local side = Vector3.new(-unit.Z, 0, unit.X)
+	if side.Magnitude < 0.05 then
+		side = Vector3.new(1, 0, 0)
+	end
+	side = side.Unit
+	local candidates = {
+		behindPoint(root, MIN_DISTANCE + 0.6),
+		Vector3.new(0, origin.Y + 1.1, placed.Z),
+		origin + side * 2.4 + Vector3.new(0, 0.8, 0) - Vector3.new(unit.X, 0, unit.Z) * MIN_DISTANCE,
+		origin - side * 2.4 + Vector3.new(0, 0.8, 0) - Vector3.new(unit.X, 0, unit.Z) * MIN_DISTANCE,
+		origin + Vector3.new(0, 1.8, 0) - Vector3.new(unit.X, 0, unit.Z) * MIN_DISTANCE,
+		Vector3.new(math.clamp(root.Position.X * 0.25, -2.2, 2.2), origin.Y + 1.2, placed.Z),
+	}
+	for _, candidate in ipairs(candidates) do
+		local nextPos = clampPlayable(candidate, root)
+		if usable(nextPos, origin, ignore) then
+			return nextPos, true
 		end
-		-- Stay outside the character even if the corridor is tight.
-		position = clampCorridor(origin + Vector3.new(0, 1.6, 0) - Vector3.new(unit.X, 0, unit.Z) * MIN_DISTANCE, root)
 	end
-	if (position - origin).Magnitude < 2.6 then
-		position = clampCorridor(origin + unit * MIN_DISTANCE + Vector3.new(0, 0.6, 0), root)
+	local fallback = clampPlayable(behindPoint(root, MIN_DISTANCE) + Vector3.new(0, 0.6, 0), root)
+	if (fallback - origin).Magnitude < 4.2 then
+		fallback = clampPlayable(behindPoint(root, MIN_DISTANCE + 1.2), root)
 	end
-	return position
+	return fallback, true
 end
 
 function CameraController.start()
 	local player = Players.LocalPlayer
 	local state = ReplicatedStorage:WaitForChild("RunState")
 	player.CameraMode = Enum.CameraMode.Classic
-	player.CameraMinZoomDistance = 6
-	player.CameraMaxZoomDistance = 10
+	player.CameraMinZoomDistance = 7
+	player.CameraMaxZoomDistance = 12
 
-	local bob = 0
 	RunService:BindToRenderStep("SubsidenceCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
 		local camera = Workspace.CurrentCamera
-		if not camera then
-			return
-		end
 		local character = player.Character
 		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 		local root = character and character:FindFirstChild("HumanoidRootPart")
-		local speed = 0
-		if root and root:IsA("BasePart") then
-			speed = Vector3.new(root.AssemblyLinearVelocity.X, 0, root.AssemblyLinearVelocity.Z).Magnitude
+		if not camera or not character or not root or not root:IsA("BasePart") then
+			return
 		end
-		local sprinting = humanoid and humanoid.WalkSpeed > 18 and speed > 2
-		local targetFov = if sprinting then 74 else 68
+		if humanoid then
+			camera.CameraSubject = humanoid
+		end
+
+		local speed = Vector3.new(root.AssemblyLinearVelocity.X, 0, root.AssemblyLinearVelocity.Z).Magnitude
+		local sprinting = humanoid ~= nil and humanoid.WalkSpeed > 18 and speed > 2
+		local phase = tostring(state:GetAttribute("Phase"))
+		local targetFov = if phase == "CollapseWarning" then 70 elseif sprinting then 74 else 68
 		camera.FieldOfView += (targetFov - camera.FieldOfView) * math.clamp(dt * 7, 0, 1)
 
-		if speed > 1.5 then
-			bob += dt * (if sprinting then 13 else 9)
+		local ignore = { character }
+		local origin = root.Position + Vector3.new(0, 1.7, 0)
+		local desired = camera.CFrame.Position
+		if (desired - origin).Magnitude < MIN_DISTANCE then
+			desired = behindPoint(root, MIN_DISTANCE + 0.8)
+		end
+		local safePos, relocated = placeCamera(root, desired, ignore)
+		if phase == "Descent" or phase == "CollapseWarning" then
+			local shake = if phase == "CollapseWarning" then 0.06 else 0.03
+			local t = os.clock()
+			safePos += Vector3.new(math.sin(t * 18) * shake, math.cos(t * 14) * shake * 0.5, 0)
+			safePos = clampPlayable(safePos, root)
+		end
+		if relocated or blocked(safePos, ignore) then
+			camera.CFrame = CFrame.lookAt(safePos, origin)
 		else
-			bob += dt * 2
+			camera.CFrame = CFrame.new(safePos) * (camera.CFrame - camera.CFrame.Position)
+			local look = camera.CFrame.LookVector
+			local toPlayer = (origin - safePos)
+			if toPlayer.Magnitude > 0.1 and look:Dot(toPlayer.Unit) < 0.35 then
+				camera.CFrame = CFrame.lookAt(safePos, origin)
+			end
 		end
-		local bobAmp = math.clamp(speed / 22, 0, 1) * (if sprinting then 0.16 else 0.08)
-		local sway = math.sin(bob) * bobAmp
-		local lift = math.abs(math.cos(bob)) * bobAmp * 0.55
-
-		local phase = tostring(state:GetAttribute("Phase"))
-		local shake = 0
-		if phase == "Descent" then
-			shake = 0.05
-		elseif phase == "CollapseWarning" then
-			shake = 0.11
-		end
-		local t = os.clock()
-		local offset = CFrame.new(0.18 + sway * 0.12, 0.22 + lift, 0)
-			* CFrame.Angles(0, 0, math.rad(sway * 1.2))
-		if shake > 0 then
-			offset *= CFrame.new(math.sin(t * 21) * shake, math.cos(t * 17) * shake * 0.7, 0)
-		end
-		local shifted = camera.CFrame * offset
-		if root and root:IsA("BasePart") and character then
-			local origin = root.Position + Vector3.new(0, 1.55, 0)
-			local ignore = { character }
-			local safePos = pullCamera(origin, shifted.Position, ignore, root)
-			shifted = CFrame.new(safePos) * (camera.CFrame - camera.CFrame.Position)
-		end
-		camera.CFrame = shifted
 	end)
 
 	UserInputService.MouseIconEnabled = true
@@ -5599,7 +5676,37 @@ end
 local function setWorldLabelsHidden(hidden: boolean)
 	for _, inst in ipairs(Workspace:GetDescendants()) do
 		if inst:IsA("BillboardGui") then
-			inst.Enabled = not hidden
+			if inst:GetAttribute("KeepVisible") == true then
+				inst.Enabled = true
+			else
+				inst.Enabled = not hidden
+			end
+		end
+	end
+end
+
+local function phoneView(): boolean
+	local camera = Workspace.CurrentCamera
+	local view = if camera then camera.ViewportSize else Vector2.new(1280, 720)
+	return view.X < 900 or view.Y < 520
+end
+
+local function refreshClassLabels()
+	local phone = phoneView()
+	local lobby = Workspace:FindFirstChild("SubsidenceWorld")
+	lobby = lobby and lobby:FindFirstChild("Lobby")
+	if not lobby then
+		return
+	end
+	for _, pad in ipairs(lobby:GetChildren()) do
+		if pad:IsA("BasePart") then
+			local classId = pad:GetAttribute("ClassId")
+			local gui = pad:FindFirstChild("Label")
+			local labelGui = gui and gui:FindFirstChildOfClass("TextLabel")
+			if typeof(classId) == "string" and labelGui then
+				labelGui.AutoLocalize = false
+				labelGui.Text = if phone then Locale.text("classShort." .. classId) else Locale.text("class." .. classId)
+			end
 		end
 	end
 end
@@ -5719,12 +5826,16 @@ function HudController.start()
 		setWorldLabelsHidden(room.Visible)
 	end)
 
-	local overlay = panel(gui, "Overlay", UDim2.fromOffset(400, 236), UDim2.new(0.5, -200, 0.5, -118))
+	local overlay = panel(gui, "Overlay", UDim2.fromOffset(440, 292), UDim2.new(0.5, -220, 0.5, -146))
 	setShown(overlay, false)
-	label(overlay, "Head", "", UDim2.new(1, 0, 0, 28), UDim2.fromOffset(0, 4), true, 20).TextXAlignment = Enum.TextXAlignment.Center
-	label(overlay, "Body", "", UDim2.new(1, 0, 0, 96), UDim2.fromOffset(0, 40), false, 15).TextXAlignment = Enum.TextXAlignment.Center
-	local btnA = button(overlay, "Primary", "", UDim2.new(0.78, 0, 0, 40), UDim2.new(0.11, 0, 1, -94), Color3.fromRGB(46, 72, 62))
-	local btnB = button(overlay, "Secondary", "", UDim2.new(0.78, 0, 0, 38), UDim2.new(0.11, 0, 1, -46), Color3.fromRGB(62, 42, 38))
+	label(overlay, "Head", "", UDim2.new(1, -28, 0, 28), UDim2.fromOffset(18, 6), true, 20).TextXAlignment = Enum.TextXAlignment.Center
+	local overlayBody = label(overlay, "Body", "", UDim2.new(1, -36, 0, 128), UDim2.fromOffset(20, 40), false, 15)
+	overlayBody.TextXAlignment = Enum.TextXAlignment.Center
+	overlayBody.TextWrapped = true
+	local btnA = button(overlay, "Primary", "", UDim2.new(0.78, 0, 0, 44), UDim2.new(0.11, 0, 1, -104), Color3.fromRGB(46, 72, 62))
+	local btnB = button(overlay, "Secondary", "", UDim2.new(0.78, 0, 0, 42), UDim2.new(0.11, 0, 1, -52), Color3.fromRGB(62, 42, 38))
+	local collapseOpen = false
+	local extractChosen = false
 
 	btnA.Activated:Connect(function()
 		local phase = tostring(state:GetAttribute("Phase"))
@@ -5732,11 +5843,22 @@ function HudController.start()
 			Net.event("ChooseContinue"):FireServer(true)
 		elseif phase == "Results" then
 			Net.event("ReturnLobby"):FireServer()
+		elseif phase == "CollapseWarning" then
+			collapseOpen = false
+			extractChosen = false
+			setShown(overlay, false)
+			setWorldLabelsHidden(false)
 		end
 	end)
 	btnB.Activated:Connect(function()
-		if tostring(state:GetAttribute("Phase")) == "Interfloor" then
+		local phase = tostring(state:GetAttribute("Phase"))
+		if phase == "Interfloor" then
 			Net.event("ChooseContinue"):FireServer(false)
+		elseif phase == "CollapseWarning" then
+			collapseOpen = false
+			extractChosen = true
+			setShown(overlay, false)
+			setWorldLabelsHidden(false)
 		end
 	end)
 
@@ -5748,7 +5870,7 @@ function HudController.start()
 			top.Size = UDim2.fromOffset(280, 92)
 			top.Position = UDim2.new(0.5, -140, 0, 6)
 			msg.Position = UDim2.new(0.05, 0, 0, 102)
-			msg.Size = UDim2.new(0.9, 0, 0, 58)
+			msg.Size = UDim2.new(0.9, 0, 0, 72)
 			msg.TextSize = 15
 			local pointsH = 96
 			local rigH = 120
@@ -5764,8 +5886,14 @@ function HudController.start()
 			room.Position = UDim2.new(0.5, -140, 1, -252)
 			shop.Size = UDim2.fromOffset(300, 320)
 			shop.Position = UDim2.new(0.5, -150, 0.5, -160)
-			overlay.Size = UDim2.fromOffset(300, 220)
-			overlay.Position = UDim2.new(0.5, -150, 0.5, -110)
+			overlay.Size = UDim2.fromOffset(320, 268)
+			overlay.Position = UDim2.new(0.5, -160, 0.5, -134)
+			overlay.Body.Size = UDim2.new(1, -28, 0, 112)
+			overlay.Body.Position = UDim2.fromOffset(16, 38)
+			btnA.Size = UDim2.new(0.82, 0, 0, 48)
+			btnA.Position = UDim2.new(0.09, 0, 1, -110)
+			btnB.Size = UDim2.new(0.82, 0, 0, 46)
+			btnB.Position = UDim2.new(0.09, 0, 1, -54)
 		else
 			top.Size = UDim2.fromOffset(420, 108)
 			top.Position = UDim2.new(0.5, -210, 0, topInset)
@@ -5779,8 +5907,14 @@ function HudController.start()
 			room.Position = UDim2.new(1, -360, 1, -284)
 			shop.Size = UDim2.fromOffset(360, 348)
 			shop.Position = UDim2.new(0.5, -180, 0.5, -174)
-			overlay.Size = UDim2.fromOffset(420, 248)
-			overlay.Position = UDim2.new(0.5, -210, 0.5, -124)
+			overlay.Size = UDim2.fromOffset(440, 292)
+			overlay.Position = UDim2.new(0.5, -220, 0.5, -146)
+			overlay.Body.Size = UDim2.new(1, -36, 0, 128)
+			overlay.Body.Position = UDim2.fromOffset(20, 40)
+			btnA.Size = UDim2.new(0.78, 0, 0, 44)
+			btnA.Position = UDim2.new(0.11, 0, 1, -104)
+			btnB.Size = UDim2.new(0.78, 0, 0, 42)
+			btnB.Position = UDim2.new(0.11, 0, 1, -52)
 			msg.Position = UDim2.new(0.16, 0, 0, topInset + 120)
 			msg.Size = UDim2.new(0.68, 0, 0, 72)
 			msg.TextSize = 16
@@ -5849,7 +5983,13 @@ function HudController.start()
 			right.Carry.Text = Locale.text("ui.carryEmpty")
 		end
 		right.Class.Text = className(tostring(player:GetAttribute("ClassId") or "Hauler"))
-		msg.Text = Locale.fromSource(tostring(state:GetAttribute("Message") or ""))
+		if phase == "CollapseWarning" then
+			msg.Text = if extractChosen then Locale.text("msg.extractHint") else Locale.text("msg.collapseChoice")
+		else
+			collapseOpen = false
+			extractChosen = false
+			msg.Text = Locale.fromSource(tostring(state:GetAttribute("Message") or ""))
+		end
 
 		shopBtn.Text = Locale.text("ui.shop")
 		startBtn.Text = Locale.text("ui.start")
@@ -5882,7 +6022,24 @@ function HudController.start()
 		end
 		refreshShop()
 
-		if phase == "Results" then
+		if phase == "CollapseWarning" then
+			if not extractChosen and overlay:GetAttribute("CollapseShown") ~= true then
+				collapseOpen = true
+				overlay:SetAttribute("CollapseShown", true)
+			end
+			if collapseOpen then
+				setShown(overlay, true)
+				overlay.Head.Text = Locale.text("phase.CollapseWarning")
+				overlay.Body.Text = Locale.text("msg.collapseChoice") .. "\n" .. Locale.text("msg.extractHint")
+				btnA.Text = Locale.text("ui.grabMore")
+				btnB.Text = Locale.text("ui.extract")
+				btnA.Visible = true
+				btnB.Visible = true
+			else
+				setShown(overlay, false)
+			end
+		elseif phase == "Results" then
+			overlay:SetAttribute("CollapseShown", false)
 			setShown(overlay, true)
 			overlay.Head.Text = if state:GetAttribute("Outcome") == "Failed" then Locale.text("ui.failed") else Locale.text("ui.results")
 			overlay.Body.Text = string.format(
@@ -5899,6 +6056,7 @@ function HudController.start()
 			btnA.Visible = true
 			btnB.Visible = false
 		elseif phase == "Interfloor" then
+			overlay:SetAttribute("CollapseShown", false)
 			setShown(overlay, true)
 			overlay.Head.Text = Locale.text("ui.interfloor")
 			overlay.Body.Text = Locale.text("ui.continueHint")
@@ -5907,10 +6065,12 @@ function HudController.start()
 			btnA.Visible = true
 			btnB.Visible = true
 		else
+			overlay:SetAttribute("CollapseShown", false)
 			setShown(overlay, false)
 		end
 		setWorldLabelsHidden(room.Visible or shop.Visible or overlay.Visible)
 		layout()
+		refreshClassLabels()
 		local _ = weight
 	end
 
@@ -5921,7 +6081,7 @@ function HudController.start()
 	refresh()
 
 	Net.event("Notify").OnClientEvent:Connect(function(text)
-		if typeof(text) == "string" then
+		if typeof(text) == "string" and tostring(state:GetAttribute("Phase")) ~= "CollapseWarning" then
 			msg.Text = Locale.fromSource(text)
 		end
 	end)
