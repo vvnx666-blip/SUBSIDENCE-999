@@ -5081,19 +5081,20 @@ function WorldService.buildLobby()
 	readyLabel.StudsOffset = Vector3.new(0, 2.4, 0)
 	readyLabel.MaxDistance = 7
 
-	-- Readable dusk hall. SmoothPlastic fixtures avoid the Neon wash, and the lamps stay bright enough to see the room.
+	-- Readable dusk hall. Overhead lamps stay below the level that clips the avatar to white.
+	-- Fill lights keep the walls, discs, and floor readable. Bloom and exposure stay on the current picture.
 	for _, x in ipairs({ -16, 0, 16 }) do
 		local fixture = WorldKit.part(lobby, "LobbyLamp", Vector3.new(5.2, 0.28, 0.7), CFrame.new(x, 15.6, -34), Color3.fromRGB(214, 204, 176), Enum.Material.SmoothPlastic)
 		fixture:SetAttribute("Flicker", true)
-		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), 1.05, 32)
-		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), 0.82, 26, 76)
+		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), 0.52, 20)
+		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), 0.28, 18, 54)
 	end
 	for _, pos in ipairs({ Vector3.new(-10, 7, -30), Vector3.new(10, 7, -30), Vector3.new(0, 6, -42) }) do
 		local fill = WorldKit.part(lobby, "LobbyFill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(pos), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
 			Transparency = 1,
 			CanCollide = false,
 		})
-		local light = WorldKit.pointLight(fill, Color3.fromRGB(214, 206, 186), 0.42, 22)
+		local light = WorldKit.pointLight(fill, Color3.fromRGB(214, 206, 186), 0.4, 22)
 		light.Shadows = false
 	end
 
