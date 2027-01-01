@@ -8,29 +8,50 @@ local CameraController = {}
 function CameraController.start()
 	local player = Players.LocalPlayer
 	local state = ReplicatedStorage:WaitForChild("RunState")
-	local camera = workspace.CurrentCamera
 	player.CameraMode = Enum.CameraMode.Classic
-	player.CameraMinZoomDistance = 7
-	player.CameraMaxZoomDistance = 14
+	player.CameraMinZoomDistance = 8
+	player.CameraMaxZoomDistance = 13
 
-	local baseFov = 70
-	RunService.RenderStepped:Connect(function(dt)
-		camera = workspace.CurrentCamera
+	local bob = 0
+	RunService:BindToRenderStep("SubsidenceCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
+		local camera = workspace.CurrentCamera
 		if not camera then
 			return
 		end
 		local character = player.Character
 		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-		local sprinting = humanoid and humanoid.WalkSpeed > 18
-		local target = if sprinting then 76 else baseFov
-		camera.FieldOfView += (target - camera.FieldOfView) * math.clamp(dt * 8, 0, 1)
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		local speed = 0
+		if root and root:IsA("BasePart") then
+			speed = Vector3.new(root.AssemblyLinearVelocity.X, 0, root.AssemblyLinearVelocity.Z).Magnitude
+		end
+		local sprinting = humanoid and humanoid.WalkSpeed > 18 and speed > 2
+		local targetFov = if sprinting then 74 else 68
+		camera.FieldOfView += (targetFov - camera.FieldOfView) * math.clamp(dt * 7, 0, 1)
+
+		if speed > 1.5 then
+			bob += dt * (if sprinting then 13 else 9)
+		else
+			bob += dt * 2
+		end
+		local bobAmp = math.clamp(speed / 22, 0, 1) * (if sprinting then 0.16 else 0.08)
+		local sway = math.sin(bob) * bobAmp
+		local lift = math.abs(math.cos(bob)) * bobAmp * 0.55
 
 		local phase = tostring(state:GetAttribute("Phase"))
-		if phase == "Descent" or phase == "CollapseWarning" then
-			local mag = if phase == "CollapseWarning" then 0.12 else 0.07
-			local t = os.clock()
-			camera.CFrame *= CFrame.new(math.sin(t * 18) * mag, math.cos(t * 15) * mag * 0.6, 0)
+		local shake = 0
+		if phase == "Descent" then
+			shake = 0.05
+		elseif phase == "CollapseWarning" then
+			shake = 0.11
 		end
+		local t = os.clock()
+		local offset = CFrame.new(1.35 + sway * 0.35, 0.35 + lift, 0)
+			* CFrame.Angles(0, 0, math.rad(sway * 1.4))
+		if shake > 0 then
+			offset *= CFrame.new(math.sin(t * 21) * shake, math.cos(t * 17) * shake * 0.7, 0)
+		end
+		camera.CFrame = camera.CFrame * offset
 	end)
 
 	UserInputService.MouseIconEnabled = true

@@ -11,6 +11,13 @@ function WorldKit.part(parent: Instance, name: string, size: Vector3, cf: CFrame
 	p.TopSurface = Enum.SurfaceType.Smooth
 	p.BottomSurface = Enum.SurfaceType.Smooth
 	p.CastShadow = true
+	if material == Enum.Material.Metal or material == Enum.Material.DiamondPlate or material == Enum.Material.Foil then
+		p.Reflectance = 0.12
+	elseif material == Enum.Material.Glass or material == Enum.Material.Marble then
+		p.Reflectance = 0.18
+	elseif material == Enum.Material.CorrodedMetal then
+		p.Reflectance = 0.04
+	end
 	if extra then
 		for key, value in pairs(extra) do
 			(p :: any)[key] = value

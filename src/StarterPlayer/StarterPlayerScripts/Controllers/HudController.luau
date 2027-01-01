@@ -89,7 +89,9 @@ end
 local function setMeter(wrap: Frame, value: number, maxValue: number, text: string?)
 	local fill = wrap.Bg.Fill
 	local ratio = math.clamp(value / math.max(1, maxValue), 0, 1)
-	fill.Size = UDim2.fromScale(ratio, 1)
+	TweenService:Create(fill, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Size = UDim2.fromScale(ratio, 1),
+	}):Play()
 	wrap.Value.Text = text or tostring(math.floor(value))
 end
 

@@ -1690,7 +1690,7 @@ local function desk(parent: Instance, x: number, z: number, yaw: number)
 	WorldKit.part(parent, "Desk", Vector3.new(4.2, 0.18, 2.1), cf, WOOD, Enum.Material.Wood)
 	WorldKit.part(parent, "DeskLeg", Vector3.new(0.18, 2.4, 1.8), cf * CFrame.new(-1.8, -1.2, 0), METAL, Enum.Material.Metal)
 	WorldKit.part(parent, "DeskLeg", Vector3.new(0.18, 2.4, 1.8), cf * CFrame.new(1.8, -1.2, 0), METAL, Enum.Material.Metal)
-	local mon = WorldKit.part(parent, "Monitor", Vector3.new(1.5, 1.0, 0.12), cf * CFrame.new(0, 0.7, -0.4), DARK, Enum.Material.SmoothPlastic)
+	local mon = WorldKit.part(parent, "Monitor", Vector3.new(1.5, 1.0, 0.12), cf * CFrame.new(0, 0.7, -0.4), DARK, Enum.Material.Glass)
 	if math.random() < 0.35 then
 		mon.Color = Color3.fromRGB(40, 70, 62)
 		mon.Material = Enum.Material.Neon
@@ -1747,7 +1747,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 
 	-- Footprint: X -32..40, Z 2..98
 	WorldKit.part(floor, "Carpet", Vector3.new(74, 0.4, 98), CFrame.new(4, 0.0, 50), CARPET, Enum.Material.Fabric)
-	WorldKit.part(floor, "Ceil", Vector3.new(74, 0.4, 98), CFrame.new(4, 13.0, 50), CEILING, Enum.Material.SmoothPlastic)
+	WorldKit.part(floor, "Ceil", Vector3.new(74, 0.4, 98), CFrame.new(4, 13.0, 50), CEILING, Enum.Material.Concrete)
 
 	-- Outer shell
 	wall(floor, "West", Vector3.new(1, 13, 98), CFrame.new(-33, 6.5, 50), true)
@@ -1786,7 +1786,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	-- Break room west, Z 18-40
 	wall(floor, "BreakN", Vector3.new(26, 13, 1), CFrame.new(-19, 6.5, 40.5))
 	wall(floor, "BreakS", Vector3.new(26, 13, 1), CFrame.new(-19, 6.5, 17.5), true)
-	WorldKit.part(floor, "Counter", Vector3.new(8, 2.2, 1.6), CFrame.new(-24, 1.2, 28), Color3.fromRGB(70, 72, 68), Enum.Material.SmoothPlastic)
+	WorldKit.part(floor, "Counter", Vector3.new(8, 2.2, 1.6), CFrame.new(-24, 1.2, 28), Color3.fromRGB(78, 80, 76), Enum.Material.Marble)
 	WorldKit.part(floor, "Fridge", Vector3.new(2.2, 5.2, 2.2), CFrame.new(-29, 2.7, 22), Color3.fromRGB(150, 154, 150), Enum.Material.Metal)
 	WorldKit.part(floor, "Table", Vector3.new(4, 0.2, 4), CFrame.new(-16, 1.6, 30), WOOD, Enum.Material.Wood)
 	cabinet(floor, -28, 36)
@@ -1854,8 +1854,8 @@ function FloorGenSystem.build(floorIndex: number): Model
 	ceilingLamp(floor, 34, 86, true)
 
 	-- Ceiling holes / hanging tiles
-	WorldKit.part(floor, "HangTile", Vector3.new(3.2, 0.12, 2.4), CFrame.new(0, 11.2, 40) * CFrame.Angles(0.4, 0.2, 0.1), CEILING, Enum.Material.SmoothPlastic)
-	WorldKit.wedge(floor, "FallenTile", Vector3.new(2.4, 0.15, 2.2), CFrame.new(2, 0.3, 42), CEILING, Enum.Material.SmoothPlastic)
+	WorldKit.part(floor, "HangTile", Vector3.new(3.2, 0.12, 2.4), CFrame.new(0, 11.2, 40) * CFrame.Angles(0.4, 0.2, 0.1), CEILING, Enum.Material.Concrete)
+	WorldKit.wedge(floor, "FallenTile", Vector3.new(2.4, 0.15, 2.2), CFrame.new(2, 0.3, 42), CEILING, Enum.Material.Concrete)
 
 	-- Loot markers
 	local markers = {
@@ -1906,13 +1906,13 @@ function FloorGenSystem.build(floorIndex: number): Model
 		WorldKit.part(floor, "BaseR", Vector3.new(0.18, 0.45, 12), CFrame.new(4.9, 0.4, z), Color3.fromRGB(48, 44, 40), Enum.Material.Wood)
 	end
 	for i = 1, 8 do
-		local stain = WorldKit.part(floor, "Stain", Vector3.new(2.4, 0.05, 1.6), CFrame.new(-8 + i * 3, 0.24, 18 + i * 7), Color3.fromRGB(42, 40, 36), Enum.Material.SmoothPlastic, { CanCollide = false })
+		local stain = WorldKit.part(floor, "Stain", Vector3.new(2.4, 0.05, 1.6), CFrame.new(-8 + i * 3, 0.24, 18 + i * 7), Color3.fromRGB(42, 40, 36), Enum.Material.Mud, { CanCollide = false })
 		stain.Transparency = 0.35
 	end
 	WorldKit.part(floor, "Pipe", Vector3.new(0.28, 0.28, 40), CFrame.new(-4.6, 11.6, 40), Color3.fromRGB(88, 62, 42), Enum.Material.CorrodedMetal)
 	WorldKit.part(floor, "Pipe", Vector3.new(0.22, 0.22, 36), CFrame.new(4.6, 11.4, 42), Color3.fromRGB(70, 74, 76), Enum.Material.Metal)
 	for _, x in ipairs({ -22, -14, 18, 26 }) do
-		WorldKit.part(floor, "Paper", Vector3.new(1.1, 0.04, 0.8), CFrame.new(x, 0.26, 32) * CFrame.Angles(0, x, 0), Color3.fromRGB(196, 190, 170), Enum.Material.SmoothPlastic, { CanCollide = false })
+		WorldKit.part(floor, "Paper", Vector3.new(1.1, 0.04, 0.8), CFrame.new(x, 0.26, 32) * CFrame.Angles(0, x, 0), Color3.fromRGB(196, 190, 170), Enum.Material.Cardboard, { CanCollide = false })
 	end
 	local crateA = WorldKit.part(floor, "CrateDress", Vector3.new(2.2, 1.8, 1.8), CFrame.new(-26, 1.1, 48), Color3.fromRGB(112, 86, 52), Enum.Material.Wood)
 	WorldKit.part(floor, "CrateBand", Vector3.new(2.3, 0.12, 1.9), crateA.CFrame * CFrame.new(0, 0.4, 0), Color3.fromRGB(70, 74, 78), Enum.Material.Metal)
@@ -2084,17 +2084,17 @@ function LootSystem.spawn(itemId: string, position: Vector3): Model?
 	model:SetAttribute("Stowed", false)
 	model:SetAttribute("CarriedBy", 0)
 
-	local body = WorldKit.part(model, "Body", sizeOf(item), CFrame.new(position), colorOf(item), Enum.Material.SmoothPlastic)
+	local body = WorldKit.part(model, "Body", sizeOf(item), CFrame.new(position), colorOf(item), Enum.Material.Metal)
 	body.Anchored = true
-	if item.id == "blade" or item.id == "drive" then
-		body.Material = Enum.Material.Metal
-	elseif item.id == "water" or item.id == "toolbox" then
+	if item.id == "blade" or item.id == "drive" or item.id == "water" or item.id == "toolbox" or item.id == "battery" or item.id == "medkit" then
 		body.Material = Enum.Material.Metal
 	elseif item.id == "copper" then
 		body.Material = Enum.Material.Foil
 	elseif item.id == "binder" then
 		body.Material = Enum.Material.Cardboard
 	end
+	local glow = WorldKit.pointLight(body, colorOf(item), 0.35, 6)
+	glow.Shadows = false
 	WorldKit.billboard(body, item.nameZh .. "  " .. tostring(item.weight) .. "kg", Color3.fromRGB(230, 220, 190), Vector2.new(150, 28))
 	model.PrimaryPart = body
 	model.Parent = FloorGenSystem.current() or workspace
@@ -2825,6 +2825,13 @@ function WorldKit.part(parent: Instance, name: string, size: Vector3, cf: CFrame
 	p.TopSurface = Enum.SurfaceType.Smooth
 	p.BottomSurface = Enum.SurfaceType.Smooth
 	p.CastShadow = true
+	if material == Enum.Material.Metal or material == Enum.Material.DiamondPlate or material == Enum.Material.Foil then
+		p.Reflectance = 0.12
+	elseif material == Enum.Material.Glass or material == Enum.Material.Marble then
+		p.Reflectance = 0.18
+	elseif material == Enum.Material.CorrodedMetal then
+		p.Reflectance = 0.04
+	end
 	if extra then
 		for key, value in pairs(extra) do
 			(p :: any)[key] = value
@@ -2938,34 +2945,83 @@ function WorldService.folder(): Folder
 	return world
 end
 
+local function ensureEffect(className: string, name: string): Instance
+	local existing = Lighting:FindFirstChild(name)
+	if existing then
+		return existing
+	end
+	local created = Instance.new(className)
+	created.Name = name
+	created.Parent = Lighting
+	return created
+end
+
 local function lighting()
 	Lighting.Technology = Enum.Technology.Future
-	Lighting.Brightness = 1.15
-	Lighting.ClockTime = 19.6
-	Lighting.Ambient = Color3.fromRGB(18, 20, 24)
-	Lighting.OutdoorAmbient = Color3.fromRGB(28, 32, 38)
-	Lighting.FogColor = Color3.fromRGB(42, 46, 50)
-	Lighting.FogStart = 18
-	Lighting.FogEnd = 140
+	Lighting.Brightness = 0.85
+	Lighting.ClockTime = 20.15
+	Lighting.Ambient = Color3.fromRGB(12, 14, 16)
+	Lighting.OutdoorAmbient = Color3.fromRGB(22, 26, 32)
+	Lighting.ColorShift_Top = Color3.fromRGB(48, 56, 64)
+	Lighting.ColorShift_Bottom = Color3.fromRGB(8, 8, 10)
+	Lighting.EnvironmentDiffuseScale = 0.28
+	Lighting.EnvironmentSpecularScale = 0.72
+	Lighting.FogColor = Color3.fromRGB(28, 32, 36)
+	Lighting.FogStart = 12
+	Lighting.FogEnd = 118
 	Lighting.GlobalShadows = true
+	Lighting.ShadowSoftness = 0.28
+	Lighting.ExposureCompensation = -0.08
 
-	if not Lighting:FindFirstChildOfClass("Atmosphere") then
-		local atmosphere = Instance.new("Atmosphere")
-		atmosphere.Density = 0.44
-		atmosphere.Haze = 1.9
-		atmosphere.Color = Color3.fromRGB(108, 116, 124)
-		atmosphere.Decay = Color3.fromRGB(70, 76, 84)
-		atmosphere.Parent = Lighting
-	end
+	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
+	atmosphere.Density = 0.48
+	atmosphere.Offset = 0.12
+	atmosphere.Haze = 2.15
+	atmosphere.Glare = 0.08
+	atmosphere.Color = Color3.fromRGB(92, 100, 108)
+	atmosphere.Decay = Color3.fromRGB(54, 58, 64)
+	atmosphere.Parent = Lighting
+
+	local grade = ensureEffect("ColorCorrectionEffect", "Grade") :: ColorCorrectionEffect
+	grade.Brightness = -0.03
+	grade.Contrast = 0.16
+	grade.Saturation = -0.12
+	grade.TintColor = Color3.fromRGB(214, 224, 232)
+
+	local bloom = ensureEffect("BloomEffect", "SoftBloom") :: BloomEffect
+	bloom.Intensity = 0.55
+	bloom.Size = 22
+	bloom.Threshold = 0.95
+
+	local dof = ensureEffect("DepthOfFieldEffect", "NearDepth") :: DepthOfFieldEffect
+	dof.FarIntensity = 0.12
+	dof.NearIntensity = 0.04
+	dof.FocusDistance = 28
+	dof.InFocusRadius = 36
+
+	local rays = ensureEffect("SunRaysEffect", "ShaftRays") :: SunRaysEffect
+	rays.Intensity = 0.035
+	rays.Spread = 0.7
 end
 
 function WorldService.applyRaidMood(collapsing: boolean)
+	local grade = Lighting:FindFirstChild("Grade")
 	if collapsing then
-		Lighting.FogColor = Color3.fromRGB(58, 28, 24)
-		Lighting.Ambient = Color3.fromRGB(28, 12, 12)
+		Lighting.FogColor = Color3.fromRGB(62, 26, 22)
+		Lighting.Ambient = Color3.fromRGB(32, 12, 10)
+		Lighting.ExposureCompensation = -0.18
+		if grade and grade:IsA("ColorCorrectionEffect") then
+			grade.TintColor = Color3.fromRGB(255, 206, 190)
+			grade.Contrast = 0.22
+		end
 	else
-		Lighting.FogColor = Color3.fromRGB(36, 40, 44)
-		Lighting.Ambient = Color3.fromRGB(16, 18, 20)
+		Lighting.FogColor = Color3.fromRGB(28, 32, 36)
+		Lighting.Ambient = Color3.fromRGB(12, 14, 16)
+		Lighting.ExposureCompensation = -0.08
+		if grade and grade:IsA("ColorCorrectionEffect") then
+			grade.TintColor = Color3.fromRGB(214, 224, 232)
+			grade.Contrast = 0.16
+		end
 	end
 end
 
@@ -2990,7 +3046,8 @@ function WorldService.buildLobby()
 	local wall = Color3.fromRGB(52, 50, 48)
 	local trim = Color3.fromRGB(86, 70, 48)
 
-	WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), stone, Enum.Material.Slate)
+	WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(46, 48, 50), Enum.Material.Marble)
+	WorldKit.part(lobby, "FloorWear", Vector3.new(18, 0.04, 22), CFrame.new(0, 0.03, -28), Color3.fromRGB(36, 38, 40), Enum.Material.Concrete, { CanCollide = false })
 	WorldKit.part(lobby, "Ceiling", Vector3.new(56, 1, 36), CFrame.new(0, 16.5, -34), Color3.fromRGB(24, 25, 27), Enum.Material.Concrete)
 	WorldKit.part(lobby, "Back", Vector3.new(56, 17, 1), CFrame.new(0, 8, -52), wall, Enum.Material.Concrete)
 	WorldKit.part(lobby, "Left", Vector3.new(1, 17, 36), CFrame.new(-28, 8, -34), wall, Enum.Material.Concrete)
@@ -3071,8 +3128,16 @@ function WorldService.buildLobby()
 	ElevatorSystem.build(world)
 
 	-- Sealed landing beyond doors until a floor is generated
-	local seal = WorldKit.part(world, "ShaftSeal", Vector3.new(18, 14, 1), CFrame.new(0, 7, 1.2), Color3.fromRGB(18, 18, 20), Enum.Material.Concrete)
+	local seal = WorldKit.part(world, "ShaftSeal", Vector3.new(18, 14, 1), CFrame.new(0, 7, 1.2), Color3.fromRGB(28, 30, 32), Enum.Material.Metal)
 	seal:SetAttribute("ShaftSeal", true)
+	WorldKit.surfaceText(seal, Enum.NormalId.Front, "下层封闭", Color3.fromRGB(196, 168, 110), Color3.fromRGB(16, 16, 18))
+
+	local hum = WorldKit.sound(seal, "rbxasset://sounds/bass.wav", 0.22, true, 0.38)
+	hum.RollOffMaxDistance = 70
+	hum:Play()
+	local rainBed = WorldKit.sound(rainAnchor, "rbxasset://sounds/HalloweenThunder.wav", 0.16, true, 0.42)
+	rainBed.RollOffMaxDistance = 90
+	rainBed:Play()
 
 	return world
 end
@@ -3092,11 +3157,14 @@ function WorldService.flickerStep()
 	for _, inst in ipairs(world:GetDescendants()) do
 		if inst:IsA("BasePart") and inst:GetAttribute("Flicker") == true then
 			local light = inst:FindFirstChildOfClass("PointLight") or inst:FindFirstChildOfClass("SpotLight")
-			if light and math.random() < 0.08 then
-				light.Enabled = not light.Enabled
-				task.delay(0.05 + math.random() * 0.12, function()
+			if light and math.random() < 0.11 then
+				local previous = light.Brightness
+				light.Brightness = previous * 0.15
+				light.Enabled = math.random() > 0.25
+				task.delay(0.04 + math.random() * 0.16, function()
 					if light.Parent then
 						light.Enabled = true
+						light.Brightness = previous
 					end
 				end)
 			end
@@ -3141,8 +3209,9 @@ return WorldService
             <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
 local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
 
--- Built-in Roblox sounds only. No uploaded asset IDs, so Studio needs no audio approval.
+-- Built-in Roblox sounds only. No uploaded IDs, so Studio needs no audio approval.
 local AudioController = {}
 
 local function make(name, id, volume, looped, speed)
@@ -3156,12 +3225,24 @@ local function make(name, id, volume, looped, speed)
 	return s
 end
 
+local function sting(id, volume, speed)
+	local s = make("Sting", id, volume, false, speed)
+	s:Play()
+	s.Ended:Connect(function()
+		s:Destroy()
+	end)
+end
+
 function AudioController.start()
 	local state = ReplicatedStorage:WaitForChild("RunState")
-	local hum = make("RigHum", "rbxasset://sounds/bass.wav", 0.12, true, 0.42)
-	local alarm = make("Alarm", "rbxasset://sounds/electronicpingshort.wav", 0.28, true, 0.55)
-	local rain = make("Rain", "rbxasset://sounds/HalloweenThunder.wav", 0.08, true, 0.35)
+	SoundService.AmbientReverb = Enum.ReverbType.Hallway
+
+	local hum = make("RigHum", "rbxasset://sounds/bass.wav", 0.1, true, 0.4)
+	local buzz = make("FluoroBuzz", "rbxasset://sounds/electronicpingshort.wav", 0.035, true, 0.18)
+	local alarm = make("Alarm", "rbxasset://sounds/electronicpingshort.wav", 0.32, true, 0.52)
+	local rain = make("Rain", "rbxasset://sounds/HalloweenThunder.wav", 0.07, true, 0.33)
 	hum:Play()
+	buzz:Play()
 	rain:Play()
 
 	local lastPhase = ""
@@ -3175,32 +3256,50 @@ function AudioController.start()
 			if not alarm.IsPlaying then
 				alarm:Play()
 			end
-			hum.Volume = 0.2
+			hum.Volume = 0.22
+			buzz.Volume = 0.02
+			sting("rbxasset://sounds/HalloweenLightning.wav", 0.45, 0.7)
 		else
 			alarm:Stop()
-			hum.Volume = if phase == "Descent" then 0.28 else 0.12
+			hum.Volume = if phase == "Descent" then 0.26 else 0.1
+			buzz.Volume = if phase == "Lobby" then 0.03 else 0.045
 		end
 		if phase == "Descent" then
-			local drop = make("DescentWhoosh", "rbxasset://sounds/Rocket whoosh 01.wav", 0.35, false, 0.55)
-			drop:Play()
-			drop.Ended:Connect(function()
-				drop:Destroy()
-			end)
+			sting("rbxasset://sounds/Rocket whoosh 01.wav", 0.38, 0.52)
+			sting("rbxasset://sounds/switch.wav", 0.4, 0.6)
+		end
+		if phase == "RaidOpen" then
+			sting("rbxasset://sounds/switch.wav", 0.45, 0.75)
 		end
 		if phase == "Results" then
-			local sting = make("Result", "rbxasset://sounds/victory.wav", 0.4, false, 0.9)
-			sting:Play()
+			local ok = tostring(state:GetAttribute("Outcome")) ~= "Failed"
+			sting(if ok then "rbxasset://sounds/victory.wav" else "rbxasset://sounds/collide.wav", 0.42, if ok then 0.85 else 0.6)
 		end
 	end
 
 	state.AttributeChanged:Connect(refresh)
 	refresh()
 
-	Players.LocalPlayer:GetAttributeChangedSignal("Flashlight"):Connect(function()
-		local click = make("FlashClick", "rbxasset://sounds/switch.wav", 0.35, false, 1.1)
-		click:Play()
-		click.Ended:Connect(function()
-			click:Destroy()
+	UserInputService.InputBegan:Connect(function(input, processed)
+		if processed then
+			return
+		end
+		if input.KeyCode == Enum.KeyCode.E then
+			sting("rbxasset://sounds/clickfast.wav", 0.28, 1)
+		elseif input.KeyCode == Enum.KeyCode.G then
+			sting("rbxasset://sounds/collide.wav", 0.22, 1.3)
+		elseif input.KeyCode == Enum.KeyCode.F then
+			sting("rbxasset://sounds/switch.wav", 0.32, 1.15)
+		end
+	end)
+
+	Players.LocalPlayer.CharacterAdded:Connect(function(character)
+		local humanoid = character:WaitForChild("Humanoid")
+		humanoid.Running:Connect(function(speed)
+			-- Default Roblox footsteps stay on; this only adds a soft cloth layer when sprinting.
+			if speed > 18 and math.random() < 0.08 then
+				sting("rbxasset://sounds/snap.wav", 0.05, 0.7)
+			end
 		end)
 	end)
 end
@@ -3222,29 +3321,50 @@ local CameraController = {}
 function CameraController.start()
 	local player = Players.LocalPlayer
 	local state = ReplicatedStorage:WaitForChild("RunState")
-	local camera = workspace.CurrentCamera
 	player.CameraMode = Enum.CameraMode.Classic
-	player.CameraMinZoomDistance = 7
-	player.CameraMaxZoomDistance = 14
+	player.CameraMinZoomDistance = 8
+	player.CameraMaxZoomDistance = 13
 
-	local baseFov = 70
-	RunService.RenderStepped:Connect(function(dt)
-		camera = workspace.CurrentCamera
+	local bob = 0
+	RunService:BindToRenderStep("SubsidenceCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
+		local camera = workspace.CurrentCamera
 		if not camera then
 			return
 		end
 		local character = player.Character
 		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-		local sprinting = humanoid and humanoid.WalkSpeed > 18
-		local target = if sprinting then 76 else baseFov
-		camera.FieldOfView += (target - camera.FieldOfView) * math.clamp(dt * 8, 0, 1)
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		local speed = 0
+		if root and root:IsA("BasePart") then
+			speed = Vector3.new(root.AssemblyLinearVelocity.X, 0, root.AssemblyLinearVelocity.Z).Magnitude
+		end
+		local sprinting = humanoid and humanoid.WalkSpeed > 18 and speed > 2
+		local targetFov = if sprinting then 74 else 68
+		camera.FieldOfView += (targetFov - camera.FieldOfView) * math.clamp(dt * 7, 0, 1)
+
+		if speed > 1.5 then
+			bob += dt * (if sprinting then 13 else 9)
+		else
+			bob += dt * 2
+		end
+		local bobAmp = math.clamp(speed / 22, 0, 1) * (if sprinting then 0.16 else 0.08)
+		local sway = math.sin(bob) * bobAmp
+		local lift = math.abs(math.cos(bob)) * bobAmp * 0.55
 
 		local phase = tostring(state:GetAttribute("Phase"))
-		if phase == "Descent" or phase == "CollapseWarning" then
-			local mag = if phase == "CollapseWarning" then 0.12 else 0.07
-			local t = os.clock()
-			camera.CFrame *= CFrame.new(math.sin(t * 18) * mag, math.cos(t * 15) * mag * 0.6, 0)
+		local shake = 0
+		if phase == "Descent" then
+			shake = 0.05
+		elseif phase == "CollapseWarning" then
+			shake = 0.11
 		end
+		local t = os.clock()
+		local offset = CFrame.new(1.35 + sway * 0.35, 0.35 + lift, 0)
+			* CFrame.Angles(0, 0, math.rad(sway * 1.4))
+		if shake > 0 then
+			offset *= CFrame.new(math.sin(t * 21) * shake, math.cos(t * 17) * shake * 0.7, 0)
+		end
+		camera.CFrame = camera.CFrame * offset
 	end)
 
 	UserInputService.MouseIconEnabled = true
@@ -3348,7 +3468,9 @@ end
 local function setMeter(wrap: Frame, value: number, maxValue: number, text: string?)
 	local fill = wrap.Bg.Fill
 	local ratio = math.clamp(value / math.max(1, maxValue), 0, 1)
-	fill.Size = UDim2.fromScale(ratio, 1)
+	TweenService:Create(fill, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Size = UDim2.fromScale(ratio, 1),
+	}):Play()
 	wrap.Value.Text = text or tostring(math.floor(value))
 end
 
@@ -3543,8 +3665,65 @@ return InputController
 ]]></string>
           </Properties>
         </Item>
+        <Item class="ModuleScript" referent="43">
+          <Properties>
+            <string name="Name">IntroController</string>
+            <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local IntroController = {}
+
+function IntroController.start()
+	local player = Players.LocalPlayer
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "Intro"
+	gui.IgnoreGuiInset = true
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = 20
+	gui.Parent = player:WaitForChild("PlayerGui")
+
+	local veil = Instance.new("Frame")
+	veil.BackgroundColor3 = Color3.new(0, 0, 0)
+	veil.Size = UDim2.fromScale(1, 1)
+	veil.BorderSizePixel = 0
+	veil.Parent = gui
+
+	local title = Instance.new("TextLabel")
+	title.BackgroundTransparency = 1
+	title.Size = UDim2.new(1, 0, 0, 48)
+	title.Position = UDim2.new(0, 0, 0.42, 0)
+	title.FontFace = Font.fromEnum(Enum.Font.GothamBold)
+	title.Text = "SUBSIDENCE 999"
+	title.TextColor3 = Color3.fromRGB(226, 210, 168)
+	title.TextScaled = true
+	title.Parent = veil
+
+	local sub = Instance.new("TextLabel")
+	sub.BackgroundTransparency = 1
+	sub.Size = UDim2.new(1, 0, 0, 24)
+	sub.Position = UDim2.new(0, 0, 0.5, 0)
+	sub.FontFace = Font.fromEnum(Enum.Font.Gotham)
+	sub.Text = "沉降大楼"
+	sub.TextColor3 = Color3.fromRGB(150, 176, 170)
+	sub.TextScaled = true
+	sub.Parent = veil
+
+	task.delay(1.4, function()
+		TweenService:Create(veil, TweenInfo.new(1.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
+		TweenService:Create(title, TweenInfo.new(1.2), { TextTransparency = 1 }):Play()
+		TweenService:Create(sub, TweenInfo.new(1.2), { TextTransparency = 1 }):Play()
+		task.delay(1.7, function()
+			gui:Destroy()
+		end)
+	end)
+end
+
+return IntroController
+]]></string>
+          </Properties>
+        </Item>
       </Item>
-      <Item class="LocalScript" referent="43">
+      <Item class="LocalScript" referent="44">
         <Properties>
           <string name="Name">Main</string>
           <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -3554,6 +3733,7 @@ ReplicatedStorage:WaitForChild("Net")
 ReplicatedStorage:WaitForChild("RunState")
 
 local Controllers = script.Parent:WaitForChild("Controllers")
+require(Controllers:WaitForChild("IntroController")).start()
 require(Controllers:WaitForChild("HudController")).start()
 require(Controllers:WaitForChild("InputController")).start()
 require(Controllers:WaitForChild("CameraController")).start()
@@ -3565,7 +3745,7 @@ print("[SUBSIDENCE 999] client ready")
       </Item>
     </Item>
   </Item>
-  <Item class="Workspace" referent="44">
+  <Item class="Workspace" referent="45">
     <Properties>
       <string name="Name">Workspace</string>
       <float name="FallenPartsDestroyHeight">-80</float>

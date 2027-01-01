@@ -12,34 +12,83 @@ function WorldService.folder(): Folder
 	return world
 end
 
+local function ensureEffect(className: string, name: string): Instance
+	local existing = Lighting:FindFirstChild(name)
+	if existing then
+		return existing
+	end
+	local created = Instance.new(className)
+	created.Name = name
+	created.Parent = Lighting
+	return created
+end
+
 local function lighting()
 	Lighting.Technology = Enum.Technology.Future
-	Lighting.Brightness = 1.15
-	Lighting.ClockTime = 19.6
-	Lighting.Ambient = Color3.fromRGB(18, 20, 24)
-	Lighting.OutdoorAmbient = Color3.fromRGB(28, 32, 38)
-	Lighting.FogColor = Color3.fromRGB(42, 46, 50)
-	Lighting.FogStart = 18
-	Lighting.FogEnd = 140
+	Lighting.Brightness = 0.85
+	Lighting.ClockTime = 20.15
+	Lighting.Ambient = Color3.fromRGB(12, 14, 16)
+	Lighting.OutdoorAmbient = Color3.fromRGB(22, 26, 32)
+	Lighting.ColorShift_Top = Color3.fromRGB(48, 56, 64)
+	Lighting.ColorShift_Bottom = Color3.fromRGB(8, 8, 10)
+	Lighting.EnvironmentDiffuseScale = 0.28
+	Lighting.EnvironmentSpecularScale = 0.72
+	Lighting.FogColor = Color3.fromRGB(28, 32, 36)
+	Lighting.FogStart = 12
+	Lighting.FogEnd = 118
 	Lighting.GlobalShadows = true
+	Lighting.ShadowSoftness = 0.28
+	Lighting.ExposureCompensation = -0.08
 
-	if not Lighting:FindFirstChildOfClass("Atmosphere") then
-		local atmosphere = Instance.new("Atmosphere")
-		atmosphere.Density = 0.44
-		atmosphere.Haze = 1.9
-		atmosphere.Color = Color3.fromRGB(108, 116, 124)
-		atmosphere.Decay = Color3.fromRGB(70, 76, 84)
-		atmosphere.Parent = Lighting
-	end
+	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
+	atmosphere.Density = 0.48
+	atmosphere.Offset = 0.12
+	atmosphere.Haze = 2.15
+	atmosphere.Glare = 0.08
+	atmosphere.Color = Color3.fromRGB(92, 100, 108)
+	atmosphere.Decay = Color3.fromRGB(54, 58, 64)
+	atmosphere.Parent = Lighting
+
+	local grade = ensureEffect("ColorCorrectionEffect", "Grade") :: ColorCorrectionEffect
+	grade.Brightness = -0.03
+	grade.Contrast = 0.16
+	grade.Saturation = -0.12
+	grade.TintColor = Color3.fromRGB(214, 224, 232)
+
+	local bloom = ensureEffect("BloomEffect", "SoftBloom") :: BloomEffect
+	bloom.Intensity = 0.55
+	bloom.Size = 22
+	bloom.Threshold = 0.95
+
+	local dof = ensureEffect("DepthOfFieldEffect", "NearDepth") :: DepthOfFieldEffect
+	dof.FarIntensity = 0.12
+	dof.NearIntensity = 0.04
+	dof.FocusDistance = 28
+	dof.InFocusRadius = 36
+
+	local rays = ensureEffect("SunRaysEffect", "ShaftRays") :: SunRaysEffect
+	rays.Intensity = 0.035
+	rays.Spread = 0.7
 end
 
 function WorldService.applyRaidMood(collapsing: boolean)
+	local grade = Lighting:FindFirstChild("Grade")
 	if collapsing then
-		Lighting.FogColor = Color3.fromRGB(58, 28, 24)
-		Lighting.Ambient = Color3.fromRGB(28, 12, 12)
+		Lighting.FogColor = Color3.fromRGB(62, 26, 22)
+		Lighting.Ambient = Color3.fromRGB(32, 12, 10)
+		Lighting.ExposureCompensation = -0.18
+		if grade and grade:IsA("ColorCorrectionEffect") then
+			grade.TintColor = Color3.fromRGB(255, 206, 190)
+			grade.Contrast = 0.22
+		end
 	else
-		Lighting.FogColor = Color3.fromRGB(36, 40, 44)
-		Lighting.Ambient = Color3.fromRGB(16, 18, 20)
+		Lighting.FogColor = Color3.fromRGB(28, 32, 36)
+		Lighting.Ambient = Color3.fromRGB(12, 14, 16)
+		Lighting.ExposureCompensation = -0.08
+		if grade and grade:IsA("ColorCorrectionEffect") then
+			grade.TintColor = Color3.fromRGB(214, 224, 232)
+			grade.Contrast = 0.16
+		end
 	end
 end
 
@@ -64,7 +113,8 @@ function WorldService.buildLobby()
 	local wall = Color3.fromRGB(52, 50, 48)
 	local trim = Color3.fromRGB(86, 70, 48)
 
-	WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), stone, Enum.Material.Slate)
+	WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(46, 48, 50), Enum.Material.Marble)
+	WorldKit.part(lobby, "FloorWear", Vector3.new(18, 0.04, 22), CFrame.new(0, 0.03, -28), Color3.fromRGB(36, 38, 40), Enum.Material.Concrete, { CanCollide = false })
 	WorldKit.part(lobby, "Ceiling", Vector3.new(56, 1, 36), CFrame.new(0, 16.5, -34), Color3.fromRGB(24, 25, 27), Enum.Material.Concrete)
 	WorldKit.part(lobby, "Back", Vector3.new(56, 17, 1), CFrame.new(0, 8, -52), wall, Enum.Material.Concrete)
 	WorldKit.part(lobby, "Left", Vector3.new(1, 17, 36), CFrame.new(-28, 8, -34), wall, Enum.Material.Concrete)
@@ -145,8 +195,16 @@ function WorldService.buildLobby()
 	ElevatorSystem.build(world)
 
 	-- Sealed landing beyond doors until a floor is generated
-	local seal = WorldKit.part(world, "ShaftSeal", Vector3.new(18, 14, 1), CFrame.new(0, 7, 1.2), Color3.fromRGB(18, 18, 20), Enum.Material.Concrete)
+	local seal = WorldKit.part(world, "ShaftSeal", Vector3.new(18, 14, 1), CFrame.new(0, 7, 1.2), Color3.fromRGB(28, 30, 32), Enum.Material.Metal)
 	seal:SetAttribute("ShaftSeal", true)
+	WorldKit.surfaceText(seal, Enum.NormalId.Front, "下层封闭", Color3.fromRGB(196, 168, 110), Color3.fromRGB(16, 16, 18))
+
+	local hum = WorldKit.sound(seal, "rbxasset://sounds/bass.wav", 0.22, true, 0.38)
+	hum.RollOffMaxDistance = 70
+	hum:Play()
+	local rainBed = WorldKit.sound(rainAnchor, "rbxasset://sounds/HalloweenThunder.wav", 0.16, true, 0.42)
+	rainBed.RollOffMaxDistance = 90
+	rainBed:Play()
 
 	return world
 end
@@ -166,11 +224,14 @@ function WorldService.flickerStep()
 	for _, inst in ipairs(world:GetDescendants()) do
 		if inst:IsA("BasePart") and inst:GetAttribute("Flicker") == true then
 			local light = inst:FindFirstChildOfClass("PointLight") or inst:FindFirstChildOfClass("SpotLight")
-			if light and math.random() < 0.08 then
-				light.Enabled = not light.Enabled
-				task.delay(0.05 + math.random() * 0.12, function()
+			if light and math.random() < 0.11 then
+				local previous = light.Brightness
+				light.Brightness = previous * 0.15
+				light.Enabled = math.random() > 0.25
+				task.delay(0.04 + math.random() * 0.16, function()
 					if light.Parent then
 						light.Enabled = true
+						light.Brightness = previous
 					end
 				end)
 			end

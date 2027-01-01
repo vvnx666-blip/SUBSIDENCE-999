@@ -71,17 +71,17 @@ function LootSystem.spawn(itemId: string, position: Vector3): Model?
 	model:SetAttribute("Stowed", false)
 	model:SetAttribute("CarriedBy", 0)
 
-	local body = WorldKit.part(model, "Body", sizeOf(item), CFrame.new(position), colorOf(item), Enum.Material.SmoothPlastic)
+	local body = WorldKit.part(model, "Body", sizeOf(item), CFrame.new(position), colorOf(item), Enum.Material.Metal)
 	body.Anchored = true
-	if item.id == "blade" or item.id == "drive" then
-		body.Material = Enum.Material.Metal
-	elseif item.id == "water" or item.id == "toolbox" then
+	if item.id == "blade" or item.id == "drive" or item.id == "water" or item.id == "toolbox" or item.id == "battery" or item.id == "medkit" then
 		body.Material = Enum.Material.Metal
 	elseif item.id == "copper" then
 		body.Material = Enum.Material.Foil
 	elseif item.id == "binder" then
 		body.Material = Enum.Material.Cardboard
 	end
+	local glow = WorldKit.pointLight(body, colorOf(item), 0.35, 6)
+	glow.Shadows = false
 	WorldKit.billboard(body, item.nameZh .. "  " .. tostring(item.weight) .. "kg", Color3.fromRGB(230, 220, 190), Vector2.new(150, 28))
 	model.PrimaryPart = body
 	model.Parent = FloorGenSystem.current() or workspace
