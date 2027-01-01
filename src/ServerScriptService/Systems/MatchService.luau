@@ -32,6 +32,7 @@ local matchMembers: { [number]: boolean } = {}
 local matchActive = false
 local barrier: BasePart? = nil
 local startHandler: (({ Player }) -> ())? = nil
+local rejoinBlocked: { [number]: boolean } = {}
 
 local function playerById(userId: number): Player?
 	return Players:GetPlayerByUserId(userId)
@@ -225,11 +226,25 @@ function MatchService.beginMatch(players: { Player })
 	setBarrier(true)
 end
 
+local function onAnyCircle(position: Vector3): boolean
+	for _, circle in ipairs(CIRCLES) do
+		local dx = position.X - circle.x
+		local dz = position.Z - circle.z
+		if dx * dx + dz * dz <= 12 then
+			return true
+		end
+	end
+	return false
+end
+
 local function tryJoin(player: Player, circleId: number)
 	if matchActive then
 		return
 	end
 	if GameState.phase() ~= "Lobby" then
+		return
+	end
+	if rejoinBlocked[player.UserId] then
 		return
 	end
 	local current = roomOf(player)
@@ -268,7 +283,8 @@ function MatchService.leave(player: Player)
 		return
 	end
 	removeMember(room, player.UserId)
-	Net.event("Notify"):FireClient(player, "已离开房间。")
+	rejoinBlocked[player.UserId] = true
+	Net.event("Notify"):FireClient(player, "已离开房间。走开光圈后可以再走进去。")
 end
 
 function MatchService.setCapacity(player: Player, capacity: number)
@@ -340,7 +356,10 @@ function MatchService.build(parent: Instance)
 		pad.Size = Vector3.new(0.18, 6.2, 6.2)
 		pad.CFrame = CFrame.new(circle.x, 0.12, circle.z) * CFrame.Angles(0, 0, math.rad(90))
 		pad:SetAttribute("MatchCircle", circle.id)
-		WorldKit.billboard(pad, "走进光圈\n创建房间", Color3.fromRGB(190, 230, 220), Vector2.new(140, 42))
+		local labelGui = WorldKit.billboard(pad, "走进光圈\n创建房间", Color3.fromRGB(190, 230, 220), Vector2.new(120, 36))
+		labelGui.StudsOffset = Vector3.new(0, 2.4, 0)
+		labelGui.MaxDistance = 28
+		labelGui.AlwaysOnTop = false
 		WorldKit.pointLight(pad, Color3.fromRGB(90, 180, 160), 0.45, 8)
 		pads[circle.id] = pad
 	end
@@ -372,6 +391,9 @@ function MatchService.bind(onStart: ({ Player }) -> ())
 		for _, player in ipairs(Players:GetPlayers()) do
 			local root = Security.root(player)
 			if root then
+				if rejoinBlocked[player.UserId] and not onAnyCircle(root.Position) then
+					rejoinBlocked[player.UserId] = nil
+				end
 				for _, circle in ipairs(CIRCLES) do
 					local dx = root.Position.X - circle.x
 					local dz = root.Position.Z - circle.z
@@ -389,6 +411,7 @@ function MatchService.bind(onStart: ({ Player }) -> ())
 			removeMember(room, player.UserId)
 		end
 		matchMembers[player.UserId] = nil
+		rejoinBlocked[player.UserId] = nil
 	end)
 end
 

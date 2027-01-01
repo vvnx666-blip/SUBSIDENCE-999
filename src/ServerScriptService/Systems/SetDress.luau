@@ -71,6 +71,20 @@ function SetDress.lobby(lobby: Model)
 
 	trim(lobby, "Guide", Vector3.new(2.2, 0.04, 10), CFrame.new(0, 0.04, -22), Color3.fromRGB(148, 122, 54), Enum.Material.DiamondPlate)
 	WorldKit.part(lobby, "LobbyRubble", Vector3.new(1.6, 0.4, 1.2), CFrame.new(-6, 0.28, -47), Color3.fromRGB(120, 114, 104), Enum.Material.Slate, { CanCollide = false })
+
+	-- Finished lobby: runner, reception wall, waiting seats, and a framed elevator approach.
+	trim(lobby, "Runner", Vector3.new(6.5, 0.05, 16), CFrame.new(0, 0.05, -30), Color3.fromRGB(78, 42, 38), Enum.Material.Fabric)
+	WorldKit.part(lobby, "ReceptionBack", Vector3.new(12, 4.2, 0.3), CFrame.new(-14, 4.4, -34.6), Color3.fromRGB(86, 70, 52), Enum.Material.WoodPlanks)
+	WorldKit.part(lobby, "Sofa", Vector3.new(5.4, 1.3, 2), CFrame.new(16, 0.75, -42), Color3.fromRGB(58, 48, 44), Enum.Material.Fabric)
+	WorldKit.part(lobby, "SideTable", Vector3.new(1.4, 1.1, 1.4), CFrame.new(20.2, 0.65, -42), Color3.fromRGB(92, 68, 46), Enum.Material.Wood)
+	WorldKit.part(lobby, "QueuePost", Vector3.new(0.18, 2.2, 0.18), CFrame.new(-3.2, 1.2, -20), Color3.fromRGB(150, 132, 72), Enum.Material.Metal)
+	WorldKit.part(lobby, "QueuePost", Vector3.new(0.18, 2.2, 0.18), CFrame.new(3.2, 1.2, -20), Color3.fromRGB(150, 132, 72), Enum.Material.Metal)
+	trim(lobby, "QueueRope", Vector3.new(6.2, 0.08, 0.08), CFrame.new(0, 2.1, -20), Color3.fromRGB(120, 36, 32), Enum.Material.Fabric)
+	local directory = WorldKit.part(lobby, "Directory", Vector3.new(3.4, 4.6, 0.16), CFrame.new(24.5, 5.2, -34), Color3.fromRGB(32, 34, 36), Enum.Material.Metal)
+	WorldKit.surfaceText(directory, Enum.NormalId.Left, "楼层索引\n01 办公\n02 封闭\n03 封闭", Color3.fromRGB(214, 200, 160), Color3.fromRGB(20, 22, 24))
+	for _, x in ipairs({ -10, 10 }) do
+		trim(lobby, "Sconce", Vector3.new(0.3, 0.8, 0.18), CFrame.new(x, 8.4, -16.6), Color3.fromRGB(168, 148, 96), Enum.Material.Metal)
+	end
 end
 
 function SetDress.elevator(rig: Model, cabin: Model)

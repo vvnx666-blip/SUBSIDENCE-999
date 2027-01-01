@@ -1,7 +1,8 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
-local UserInputService = game:GetService("UserInputService")
+local GuiService = game:GetService("GuiService")
+local Workspace = game:GetService("Workspace")
 
 local Net = require(ReplicatedStorage.Shared.Net)
 local ClassConfig = require(ReplicatedStorage.Configs.ClassConfig)
@@ -14,11 +15,17 @@ local gui: ScreenGui
 local state: Folder
 
 local function safeFont(weight: Enum.FontWeight): Font
-	local ok, font = pcall(function()
-		return Font.new("rbxasset://fonts/families/GothamSSm.json", weight)
-	end)
-	if ok then
-		return font
+	for _, family in ipairs({
+		"rbxasset://fonts/families/BuilderSans.json",
+		"rbxasset://fonts/families/GothamSSm.json",
+		"rbxasset://fonts/families/SourceSansPro.json",
+	}) do
+		local ok, font = pcall(function()
+			return Font.new(family, weight)
+		end)
+		if ok then
+			return font
+		end
 	end
 	return Font.fromEnum(Enum.Font.Gotham)
 end
@@ -37,11 +44,12 @@ local function stroke(parent: Instance, color: Color3, transparency: number)
 	s.Color = color
 	s.Transparency = transparency
 	s.Thickness = 1
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	s.Parent = parent
 	return s
 end
 
-local function label(parent, name, text, size, pos, bold)
+local function label(parent, name, text, size, pos, bold, textSize)
 	local t = Instance.new("TextLabel")
 	t.Name = name
 	t.BackgroundTransparency = 1
@@ -49,45 +57,82 @@ local function label(parent, name, text, size, pos, bold)
 	t.Position = pos
 	t.FontFace = if bold then FONT_BOLD else FONT
 	t.Text = text
-	t.TextColor3 = Color3.fromRGB(232, 226, 210)
-	t.TextScaled = true
+	t.TextColor3 = Color3.fromRGB(236, 228, 210)
+	t.TextSize = textSize or 16
+	t.TextScaled = false
+	t.TextWrapped = true
 	t.TextXAlignment = Enum.TextXAlignment.Left
+	t.TextYAlignment = Enum.TextYAlignment.Center
 	t.Parent = parent
 	return t
 end
 
-local function panel(parent, name, size, pos)
-	local shadow = Instance.new("Frame")
-	shadow.Name = name .. "Shadow"
-	shadow.BackgroundColor3 = Color3.new(0, 0, 0)
-	shadow.BackgroundTransparency = 0.55
-	shadow.BorderSizePixel = 0
-	shadow.Size = size
-	shadow.Position = pos + UDim2.fromOffset(0, 6)
-	shadow.Parent = parent
-	corner(shadow, 16)
+local function setShown(frame: GuiObject, shown: boolean)
+	frame.Visible = shown
+	local shadow = frame:FindFirstChild("Drop")
+	if shadow and shadow:IsA("GuiObject") then
+		shadow.Visible = shown
+	end
+end
 
+local function panel(parent, name, size, pos)
 	local f = Instance.new("Frame")
 	f.Name = name
 	f.Size = size
 	f.Position = pos
-	f.BackgroundColor3 = Color3.fromRGB(12, 14, 16)
-	f.BackgroundTransparency = 0.28
+	f.BackgroundColor3 = Color3.fromRGB(16, 18, 20)
+	f.BackgroundTransparency = 0.42
 	f.BorderSizePixel = 0
+	f.ClipsDescendants = false
 	f.Parent = parent
-	corner(f, 16)
-	stroke(f, Color3.fromRGB(214, 196, 150), 0.55)
+	corner(f, 18)
+	stroke(f, Color3.fromRGB(214, 196, 150), 0.62)
+
+	local shadow = Instance.new("Frame")
+	shadow.Name = "Drop"
+	shadow.BackgroundColor3 = Color3.new(0, 0, 0)
+	shadow.BackgroundTransparency = 0.72
+	shadow.BorderSizePixel = 0
+	shadow.Size = UDim2.new(1, 10, 1, 10)
+	shadow.Position = UDim2.fromOffset(-5, 4)
+	shadow.ZIndex = 0
+	shadow.Parent = f
+	corner(shadow, 20)
+
+	local wash = Instance.new("Frame")
+	wash.Name = "Wash"
+	wash.BackgroundColor3 = Color3.fromRGB(28, 32, 34)
+	wash.BackgroundTransparency = 0.55
+	wash.BorderSizePixel = 0
+	wash.Size = UDim2.fromScale(1, 1)
+	wash.ZIndex = 1
+	wash.Parent = f
+	corner(wash, 18)
 	local grad = Instance.new("UIGradient")
-	grad.Color = ColorSequence.new(Color3.fromRGB(28, 32, 34), Color3.fromRGB(8, 10, 12))
+	grad.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.15),
+		NumberSequenceKeypoint.new(1, 0.55),
+	})
 	grad.Rotation = 90
-	grad.Parent = f
+	grad.Parent = wash
+
+	local accent = Instance.new("Frame")
+	accent.Name = "Accent"
+	accent.BackgroundColor3 = Color3.fromRGB(196, 168, 104)
+	accent.BackgroundTransparency = 0.25
+	accent.BorderSizePixel = 0
+	accent.Size = UDim2.new(0, 3, 1, -18)
+	accent.Position = UDim2.fromOffset(8, 9)
+	accent.ZIndex = 2
+	accent.Parent = f
+	corner(accent, 2)
+
 	local pad = Instance.new("UIPadding")
-	pad.PaddingLeft = UDim.new(0, 14)
+	pad.PaddingLeft = UDim.new(0, 18)
 	pad.PaddingRight = UDim.new(0, 14)
-	pad.PaddingTop = UDim.new(0, 10)
-	pad.PaddingBottom = UDim.new(0, 10)
+	pad.PaddingTop = UDim.new(0, 12)
+	pad.PaddingBottom = UDim.new(0, 12)
 	pad.Parent = f
-	f:SetAttribute("Shadow", shadow.Name)
 	return f
 end
 
@@ -97,18 +142,20 @@ local function button(parent, name, text, size, pos, color)
 	b.Size = size
 	b.Position = pos
 	b.BackgroundColor3 = color
-	b.BackgroundTransparency = 0.12
-	b.TextColor3 = Color3.fromRGB(236, 232, 220)
+	b.BackgroundTransparency = 0.22
+	b.TextColor3 = Color3.fromRGB(240, 234, 220)
 	b.FontFace = FONT_BOLD
 	b.Text = text
-	b.TextScaled = true
+	b.TextSize = 16
+	b.TextScaled = false
 	b.AutoButtonColor = true
+	b.ZIndex = 3
 	b.Parent = parent
 	corner(b, 12)
-	stroke(b, Color3.fromRGB(230, 214, 170), 0.45)
+	stroke(b, Color3.fromRGB(226, 208, 160), 0.5)
 	local pad = Instance.new("UIPadding")
-	pad.PaddingLeft = UDim.new(0, 8)
-	pad.PaddingRight = UDim.new(0, 8)
+	pad.PaddingLeft = UDim.new(0, 10)
+	pad.PaddingRight = UDim.new(0, 10)
 	pad.Parent = b
 	return b
 end
@@ -117,27 +164,31 @@ local function meter(parent, name, y, color)
 	local wrap = Instance.new("Frame")
 	wrap.Name = name
 	wrap.BackgroundTransparency = 1
-	wrap.Size = UDim2.new(1, 0, 0, 26)
+	wrap.Size = UDim2.new(1, 0, 0, 24)
 	wrap.Position = UDim2.fromOffset(0, y)
+	wrap.ZIndex = 3
 	wrap.Parent = parent
-	label(wrap, "Caption", name, UDim2.new(0.34, 0, 1, 0), UDim2.fromScale(0, 0), false)
+	label(wrap, "Caption", name, UDim2.new(0.32, 0, 1, 0), UDim2.fromScale(0, 0), false, 14)
 	local barBg = Instance.new("Frame")
 	barBg.Name = "Bg"
-	barBg.BackgroundColor3 = Color3.fromRGB(18, 20, 22)
-	barBg.BackgroundTransparency = 0.2
+	barBg.BackgroundColor3 = Color3.fromRGB(10, 12, 14)
+	barBg.BackgroundTransparency = 0.35
 	barBg.BorderSizePixel = 0
-	barBg.Size = UDim2.new(0.42, 0, 0.38, 0)
-	barBg.Position = UDim2.new(0.36, 0, 0.32, 0)
+	barBg.Size = UDim2.new(0.44, 0, 0, 8)
+	barBg.Position = UDim2.new(0.34, 0, 0.5, -4)
+	barBg.ZIndex = 3
 	barBg.Parent = wrap
-	corner(barBg, 6)
+	corner(barBg, 4)
 	local fill = Instance.new("Frame")
 	fill.Name = "Fill"
 	fill.BackgroundColor3 = color
+	fill.BackgroundTransparency = 0.08
 	fill.BorderSizePixel = 0
 	fill.Size = UDim2.fromScale(1, 1)
+	fill.ZIndex = 4
 	fill.Parent = barBg
-	corner(fill, 6)
-	label(wrap, "Value", "0", UDim2.new(0.2, 0, 1, 0), UDim2.new(0.8, 0, 0, 0), true)
+	corner(fill, 4)
+	label(wrap, "Value", "0", UDim2.new(0.2, 0, 1, 0), UDim2.new(0.8, 0, 0, 0), true, 14)
 	return wrap
 end
 
@@ -155,69 +206,71 @@ local function owns(classId: string): boolean
 	return string.find("," .. owned .. ",", "," .. classId .. ",", 1, true) ~= nil
 end
 
+local function setWorldLabelsHidden(hidden: boolean)
+	for _, inst in ipairs(Workspace:GetDescendants()) do
+		if inst:IsA("BillboardGui") then
+			inst.Enabled = not hidden
+		end
+	end
+end
+
 function HudController.start()
 	state = ReplicatedStorage:WaitForChild("RunState") :: Folder
 	gui = Instance.new("ScreenGui")
 	gui.Name = "SubsidenceHud"
 	gui.ResetOnSpawn = false
-	gui.IgnoreGuiInset = true
+	gui.IgnoreGuiInset = false
+	gui.DisplayOrder = 8
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	gui.Parent = player:WaitForChild("PlayerGui")
 	pcall(function()
 		gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	end)
 
-	local scale = Instance.new("UIScale")
-	scale.Parent = gui
-	local function fit()
-		local camera = workspace.CurrentCamera
-		local view = if camera then camera.ViewportSize else Vector2.new(1280, 720)
-		local short = math.min(view.X, view.Y)
-		scale.Scale = math.clamp(short / 780, 0.78, 1.05)
-	end
-	fit()
-	if workspace.CurrentCamera then
-		workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fit)
-	end
+	local topInset = 8
+	pcall(function()
+		topInset = math.max(8, GuiService:GetGuiInset().Y > 0 and 8 or 12)
+	end)
 
-	local top = panel(gui, "Top", UDim2.fromOffset(420, 92), UDim2.new(0.5, -210, 0, 16))
-	label(top, "Title", "SUBSIDENCE 999", UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, 0), true).TextColor3 = Color3.fromRGB(226, 206, 154)
-	label(top, "Phase", "", UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 26), false)
-	label(top, "Timer", "", UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 48), true)
+	local top = panel(gui, "Top", UDim2.fromOffset(390, 86), UDim2.new(0.5, -195, 0, topInset))
+	label(top, "Title", "SUBSIDENCE 999", UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 0), true, 18).TextColor3 = Color3.fromRGB(226, 206, 154)
+	label(top, "Phase", "", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 24), false, 15)
+	label(top, "Timer", "", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 44), true, 15)
 
-	local left = panel(gui, "Rig", UDim2.fromOffset(280, 168), UDim2.new(0, 16, 1, -250))
-	label(left, "Head", "THE RIG", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 0), true)
-	meter(left, "电量", 24, Color3.fromRGB(120, 196, 150))
-	meter(left, "承重", 54, Color3.fromRGB(214, 176, 86))
-	meter(left, "缆绳", 84, Color3.fromRGB(196, 92, 72))
-	meter(left, "稳定", 114, Color3.fromRGB(120, 168, 196))
+	local left = panel(gui, "Rig", UDim2.fromOffset(250, 150), UDim2.new(0, 12, 1, -168))
+	label(left, "Head", "THE RIG", UDim2.new(1, 0, 0, 16), UDim2.fromOffset(0, 0), true, 14)
+	meter(left, "电量", 22, Color3.fromRGB(120, 196, 150))
+	meter(left, "承重", 48, Color3.fromRGB(214, 176, 86))
+	meter(left, "缆绳", 74, Color3.fromRGB(196, 92, 72))
+	meter(left, "稳定", 100, Color3.fromRGB(120, 168, 196))
 
-	local right = panel(gui, "Raid", UDim2.fromOffset(250, 112), UDim2.new(1, -266, 0, 16))
-	label(right, "Points", "", UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, 0), true)
-	label(right, "Exits", "", UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 24), false)
-	label(right, "Carry", "", UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 46), false)
-	label(right, "Class", "", UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 68), false)
+	local right = panel(gui, "Raid", UDim2.fromOffset(220, 108), UDim2.new(1, -232, 0, topInset))
+	label(right, "Points", "", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 0), true, 15)
+	label(right, "Exits", "", UDim2.new(1, 0, 0, 16), UDim2.fromOffset(0, 22), false, 14)
+	label(right, "Carry", "", UDim2.new(1, 0, 0, 16), UDim2.fromOffset(0, 40), false, 14)
+	label(right, "Class", "", UDim2.new(1, 0, 0, 16), UDim2.fromOffset(0, 58), false, 14)
 
-	local msg = label(gui, "Message", "", UDim2.new(0.7, 0, 0, 28), UDim2.new(0.15, 0, 0, 116), false)
+	local msg = label(gui, "Message", "", UDim2.new(0.62, 0, 0, 24), UDim2.new(0.19, 0, 1, -196), false, 15)
 	msg.TextXAlignment = Enum.TextXAlignment.Center
 	msg.TextColor3 = Color3.fromRGB(236, 226, 196)
+	msg.TextStrokeTransparency = 0.45
 
-	local shopBtn = button(gui, "ShopOpen", "职业商店", UDim2.fromOffset(132, 44), UDim2.new(0, 16, 0, 16), Color3.fromRGB(42, 52, 48))
+	local shopBtn = button(gui, "ShopOpen", "职业商店", UDim2.fromOffset(120, 40), UDim2.new(1, -232, 0, topInset + 116), Color3.fromRGB(42, 52, 48))
 
-	local room = panel(gui, "Room", UDim2.fromOffset(340, 250), UDim2.new(0.5, -170, 1, -280))
-	room.Visible = false
-	label(room, "Head", "房间", UDim2.new(1, 0, 0, 24), UDim2.fromOffset(0, 0), true).TextXAlignment = Enum.TextXAlignment.Center
-	label(room, "Body", "", UDim2.new(1, 0, 0, 48), UDim2.fromOffset(0, 28), false).TextXAlignment = Enum.TextXAlignment.Center
-	local capLabel = label(room, "Cap", "人数", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 78), false)
+	local room = panel(gui, "Room", UDim2.fromOffset(320, 236), UDim2.new(0.5, -160, 1, -252))
+	setShown(room, false)
+	label(room, "Head", "房间", UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, 0), true, 18).TextXAlignment = Enum.TextXAlignment.Center
+	label(room, "Body", "", UDim2.new(1, 0, 0, 40), UDim2.fromOffset(0, 26), false, 14).TextXAlignment = Enum.TextXAlignment.Center
+	local capLabel = label(room, "Cap", "人数", UDim2.new(1, 0, 0, 16), UDim2.fromOffset(0, 70), false, 13)
 	capLabel.TextXAlignment = Enum.TextXAlignment.Center
 	for i = 1, 4 do
-		local cap = button(room, "Cap" .. i, tostring(i), UDim2.fromOffset(56, 40), UDim2.fromOffset((i - 1) * 74, 100), Color3.fromRGB(36, 48, 46))
+		local cap = button(room, "Cap" .. i, tostring(i), UDim2.fromOffset(54, 36), UDim2.fromOffset((i - 1) * 70, 90), Color3.fromRGB(36, 48, 46))
 		cap.MouseButton1Click:Connect(function()
 			Net.event("RoomCapacity"):FireServer(i)
 		end)
 	end
-	local startBtn = button(room, "Start", "开始下潜", UDim2.new(1, 0, 0, 42), UDim2.fromOffset(0, 150), Color3.fromRGB(46, 78, 62))
-	local leaveBtn = button(room, "Leave", "离开房间", UDim2.new(1, 0, 0, 40), UDim2.fromOffset(0, 198), Color3.fromRGB(72, 42, 38))
+	local startBtn = button(room, "Start", "开始下潜", UDim2.new(1, 0, 0, 38), UDim2.fromOffset(0, 136), Color3.fromRGB(46, 78, 62))
+	local leaveBtn = button(room, "Leave", "离开房间", UDim2.new(1, 0, 0, 36), UDim2.fromOffset(0, 180), Color3.fromRGB(72, 42, 38))
 	startBtn.MouseButton1Click:Connect(function()
 		Net.event("RoomStart"):FireServer()
 	end)
@@ -225,15 +278,15 @@ function HudController.start()
 		Net.event("RoomLeave"):FireServer()
 	end)
 
-	local shop = panel(gui, "Shop", UDim2.fromOffset(360, 320), UDim2.new(0.5, -180, 0.5, -160))
-	shop.Visible = false
-	label(shop, "Head", "职业商店", UDim2.new(1, 0, 0, 26), UDim2.fromOffset(0, 0), true).TextXAlignment = Enum.TextXAlignment.Center
-	local shopNote = label(shop, "Note", "", UDim2.new(1, 0, 0, 36), UDim2.fromOffset(0, 28), false)
+	local shop = panel(gui, "Shop", UDim2.fromOffset(340, 300), UDim2.new(0.5, -170, 0.5, -150))
+	setShown(shop, false)
+	label(shop, "Head", "职业商店", UDim2.new(1, 0, 0, 24), UDim2.fromOffset(0, 0), true, 18).TextXAlignment = Enum.TextXAlignment.Center
+	local shopNote = label(shop, "Note", "", UDim2.new(1, 0, 0, 32), UDim2.fromOffset(0, 26), false, 14)
 	shopNote.TextXAlignment = Enum.TextXAlignment.Center
 	for index, classId in ipairs(ClassConfig.Order) do
 		local info = ClassConfig.get(classId)
 		local price = EconomyConfig.priceOf(classId)
-		local row = button(shop, "Buy_" .. classId, info.nameZh, UDim2.new(1, 0, 0, 42), UDim2.fromOffset(0, 70 + (index - 1) * 48), Color3.fromRGB(34, 40, 42))
+		local row = button(shop, "Buy_" .. classId, info.nameZh, UDim2.new(1, 0, 0, 38), UDim2.fromOffset(0, 64 + (index - 1) * 44), Color3.fromRGB(34, 40, 42))
 		row:SetAttribute("ClassId", classId)
 		row:SetAttribute("Price", price)
 		row.MouseButton1Click:Connect(function()
@@ -244,20 +297,22 @@ function HudController.start()
 			end
 		end)
 	end
-	local closeShop = button(shop, "Close", "关闭", UDim2.new(1, 0, 0, 40), UDim2.fromOffset(0, 268), Color3.fromRGB(52, 44, 40))
+	local closeShop = button(shop, "Close", "关闭", UDim2.new(1, 0, 0, 36), UDim2.fromOffset(0, 244), Color3.fromRGB(52, 44, 40))
 	shopBtn.MouseButton1Click:Connect(function()
-		shop.Visible = not shop.Visible
+		setShown(shop, not shop.Visible)
+		setWorldLabelsHidden(shop.Visible or room.Visible)
 	end)
 	closeShop.MouseButton1Click:Connect(function()
-		shop.Visible = false
+		setShown(shop, false)
+		setWorldLabelsHidden(room.Visible)
 	end)
 
-	local overlay = panel(gui, "Overlay", UDim2.fromOffset(440, 250), UDim2.new(0.5, -220, 0.5, -125))
-	overlay.Visible = false
-	label(overlay, "Head", "", UDim2.new(1, 0, 0, 32), UDim2.fromOffset(0, 8), true).TextXAlignment = Enum.TextXAlignment.Center
-	label(overlay, "Body", "", UDim2.new(1, 0, 0, 100), UDim2.fromOffset(0, 48), false).TextXAlignment = Enum.TextXAlignment.Center
-	local btnA = button(overlay, "Primary", "", UDim2.new(0.78, 0, 0, 40), UDim2.new(0.11, 0, 1, -96), Color3.fromRGB(46, 72, 62))
-	local btnB = button(overlay, "Secondary", "", UDim2.new(0.78, 0, 0, 40), UDim2.new(0.11, 0, 1, -48), Color3.fromRGB(62, 42, 38))
+	local overlay = panel(gui, "Overlay", UDim2.fromOffset(400, 236), UDim2.new(0.5, -200, 0.5, -118))
+	setShown(overlay, false)
+	label(overlay, "Head", "", UDim2.new(1, 0, 0, 28), UDim2.fromOffset(0, 4), true, 20).TextXAlignment = Enum.TextXAlignment.Center
+	label(overlay, "Body", "", UDim2.new(1, 0, 0, 96), UDim2.fromOffset(0, 40), false, 15).TextXAlignment = Enum.TextXAlignment.Center
+	local btnA = button(overlay, "Primary", "", UDim2.new(0.78, 0, 0, 38), UDim2.new(0.11, 0, 1, -92), Color3.fromRGB(46, 72, 62))
+	local btnB = button(overlay, "Secondary", "", UDim2.new(0.78, 0, 0, 36), UDim2.new(0.11, 0, 1, -46), Color3.fromRGB(62, 42, 38))
 
 	btnA.MouseButton1Click:Connect(function()
 		local phase = tostring(state:GetAttribute("Phase"))
@@ -272,6 +327,49 @@ function HudController.start()
 			Net.event("ChooseContinue"):FireServer(false)
 		end
 	end)
+
+	local function layout()
+		local camera = Workspace.CurrentCamera
+		local view = if camera then camera.ViewportSize else Vector2.new(1280, 720)
+		local phone = view.X < 900 or view.Y < 520
+		if phone then
+			top.Size = UDim2.fromOffset(250, 72)
+			top.Position = UDim2.new(0.5, -125, 0, 6)
+			right.Size = UDim2.fromOffset(168, 92)
+			right.Position = UDim2.new(1, -180, 0, 6)
+			left.Size = UDim2.fromOffset(196, 128)
+			left.Position = UDim2.new(0, 8, 1, -250)
+			shopBtn.Position = UDim2.new(0, 8, 0, 84)
+			room.Size = UDim2.fromOffset(280, 220)
+			room.Position = UDim2.new(0.5, -140, 1, -236)
+			shop.Size = UDim2.fromOffset(300, 280)
+			shop.Position = UDim2.new(0.5, -150, 0.5, -140)
+			overlay.Size = UDim2.fromOffset(300, 220)
+			overlay.Position = UDim2.new(0.5, -150, 0.5, -110)
+			msg.Position = UDim2.new(0.18, 0, 0, 82)
+			msg.Size = UDim2.new(0.64, 0, 0, 22)
+		else
+			top.Size = UDim2.fromOffset(390, 86)
+			top.Position = UDim2.new(0.5, -195, 0, topInset)
+			right.Size = UDim2.fromOffset(220, 108)
+			right.Position = UDim2.new(1, -232, 0, topInset)
+			left.Size = UDim2.fromOffset(250, 150)
+			left.Position = UDim2.new(0, 12, 1, -168)
+			shopBtn.Position = UDim2.new(1, -232, 0, topInset + 116)
+			room.Size = UDim2.fromOffset(320, 236)
+			room.Position = UDim2.new(1, -340, 1, -252)
+			shop.Size = UDim2.fromOffset(340, 300)
+			shop.Position = UDim2.new(0.5, -170, 0.5, -150)
+			overlay.Size = UDim2.fromOffset(400, 236)
+			overlay.Position = UDim2.new(0.5, -200, 0.5, -118)
+			msg.Position = UDim2.new(0.22, 0, 1, -188)
+			msg.Size = UDim2.new(0.56, 0, 0, 24)
+		end
+	end
+	layout()
+	if Workspace.CurrentCamera then
+		Workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(layout)
+	end
 
 	local phaseNames = {
 		Lobby = "大厅整备",
@@ -293,7 +391,7 @@ function HudController.start()
 				local info = ClassConfig.get(classId)
 				local price = EconomyConfig.priceOf(classId)
 				if owns(classId) then
-					row.Text = info.nameZh .. "   已拥有，点选"
+					row.Text = info.nameZh .. "   已拥有"
 				elseif price <= 0 then
 					row.Text = info.nameZh .. "   免费"
 				else
@@ -305,11 +403,10 @@ function HudController.start()
 
 	local function refresh()
 		local phase = tostring(state:GetAttribute("Phase") or "Lobby")
-		top.Phase.Text = string.format("%s    第 %s 层", phaseNames[phase] or phase, tostring(state:GetAttribute("Floor") or 0))
+		top.Phase.Text = string.format("%s   %s层", phaseNames[phase] or phase, tostring(state:GetAttribute("Floor") or 0))
 		local timer = tonumber(state:GetAttribute("Timer")) or 0
 		if phase == "CollapseWarning" or phase == "Interfloor" or phase == "Descent" then
 			top.Timer.Text = "计时  " .. tostring(timer)
-			top.Timer.TextColor3 = if phase == "CollapseWarning" then Color3.fromRGB(255, 110, 80) else Color3.fromRGB(226, 220, 204)
 		else
 			top.Timer.Text = ""
 		end
@@ -326,18 +423,19 @@ function HudController.start()
 		local carrying = player:GetAttribute("Carrying")
 		local weight = player:GetAttribute("CarriedWeight") or 0
 		if typeof(carrying) == "string" and carrying ~= "" then
-			right.Carry.Text = string.format("负重  %s  %skg", carrying, tostring(weight))
+			right.Carry.Text = string.format("负重  %s", carrying)
 		else
 			right.Carry.Text = "负重  空手"
 		end
-		right.Class.Text = "职业  " .. ClassConfig.get(tostring(player:GetAttribute("ClassId") or "Hauler")).nameZh
+		right.Class.Text = ClassConfig.get(tostring(player:GetAttribute("ClassId") or "Hauler")).nameZh
 		msg.Text = tostring(state:GetAttribute("Message") or "")
 
 		local roomId = tonumber(player:GetAttribute("RoomId")) or 0
 		local inLobby = phase == "Lobby"
 		shopBtn.Visible = inLobby
-		room.Visible = inLobby and roomId > 0
-		if room.Visible then
+		local roomOpen = inLobby and roomId > 0
+		setShown(room, roomOpen)
+		if roomOpen then
 			local host = player:GetAttribute("RoomHost") == true
 			room.Head.Text = "房间 " .. tostring(roomId)
 			room.Body.Text = string.format("%s\n%d / %d", tostring(player:GetAttribute("RoomNames") or ""), tonumber(player:GetAttribute("RoomCount")) or 0, tonumber(player:GetAttribute("RoomCapacity")) or 0)
@@ -351,19 +449,17 @@ function HudController.start()
 			capLabel.Visible = host
 		end
 		if not inLobby then
-			shop.Visible = false
+			setShown(shop, false)
 		end
 		refreshShop()
 
-		local member = roomId > 0 or phase == "Lobby"
 		if phase == "Results" then
-			overlay.Visible = true
+			setShown(overlay, true)
 			overlay.Head.Text = if state:GetAttribute("Outcome") == "Failed" then "撤离失败" else "航段结算"
 			overlay.Body.Text = string.format(
-				"得分  %s\n物资  %s\n缆绳  %s\n积分  %s\n\n%s",
+				"得分  %s\n物资  %s\n积分  %s\n%s",
 				tostring(state:GetAttribute("Score")),
 				tostring(state:GetAttribute("LootValue")),
-				tostring(state:GetAttribute("Cable")),
 				tostring(player:GetAttribute("Points") or 0),
 				tostring(state:GetAttribute("Message"))
 			)
@@ -371,17 +467,18 @@ function HudController.start()
 			btnA.Visible = true
 			btnB.Visible = false
 		elseif phase == "Interfloor" then
-			overlay.Visible = true
+			setShown(overlay, true)
 			overlay.Head.Text = "层间整备"
-			overlay.Body.Text = "继续下潜会再消耗一次出舱。全员同意后电梯再次下降。"
+			overlay.Body.Text = "继续下潜会再消耗一次出舱。"
 			btnA.Text = "继续下潜"
-			btnB.Text = "结束航段并结算"
+			btnB.Text = "结束航段"
 			btnA.Visible = true
 			btnB.Visible = true
 		else
-			overlay.Visible = false
+			setShown(overlay, false)
 		end
-		local _ = member
+		setWorldLabelsHidden(room.Visible or shop.Visible or overlay.Visible)
+		local _ = weight
 	end
 
 	state.AttributeChanged:Connect(refresh)
@@ -395,8 +492,6 @@ function HudController.start()
 			msg.Text = text
 		end
 	end)
-
-	local _touch = UserInputService.TouchEnabled
 end
 
 return HudController

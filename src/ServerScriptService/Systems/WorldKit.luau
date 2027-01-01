@@ -45,7 +45,8 @@ function WorldKit.billboard(parent: BasePart, text: string, color: Color3, size:
 	gui.Size = UDim2.fromOffset((size and size.X) or 160, (size and size.Y) or 36)
 	gui.StudsOffset = Vector3.new(0, parent.Size.Y * 0.5 + 1.2, 0)
 	gui.AlwaysOnTop = false
-	gui.MaxDistance = 42
+	gui.MaxDistance = 22
+	gui.LightInfluence = 0.4
 	gui.Parent = parent
 	local label = Instance.new("TextLabel")
 	label.BackgroundTransparency = 1

@@ -127,7 +127,8 @@ function WorldService.buildLobby()
 	local wall = Color3.fromRGB(132, 126, 116)
 	local trim = Color3.fromRGB(86, 70, 48)
 
-	WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(118, 116, 110), Enum.Material.Concrete)
+	WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(92, 86, 78), Enum.Material.Marble)
+	WorldKit.part(lobby, "FloorInlay", Vector3.new(18, 0.06, 22), CFrame.new(0, 0.04, -32), Color3.fromRGB(72, 64, 56), Enum.Material.Slate, { CanCollide = false })
 	-- Step from the lobby up to the cabin floor.
 	WorldKit.part(lobby, "CabApron", Vector3.new(12, 0.6, 2.4), CFrame.new(0, 0.3, -15.6), Color3.fromRGB(96, 98, 100), Enum.Material.DiamondPlate)
 	WorldKit.part(lobby, "FloorWear", Vector3.new(18, 0.04, 22), CFrame.new(0, 0.03, -28), Color3.fromRGB(96, 90, 82), Enum.Material.Concrete, { CanCollide = false })
@@ -165,7 +166,9 @@ function WorldService.buildLobby()
 	for _, info in ipairs(classes) do
 		local pad = WorldKit.part(lobby, "Class_" .. info.id, Vector3.new(5, 0.25, 5), CFrame.new(info.x, 0.15, -40), Color3.fromRGB(32, 48, 52), Enum.Material.Metal)
 		pad:SetAttribute("ClassId", info.id)
-		WorldKit.billboard(pad, info.label .. "\n交互选择", Color3.fromRGB(180, 220, 210), Vector2.new(150, 48))
+		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(180, 220, 210), Vector2.new(130, 28))
+		classLabel.StudsOffset = Vector3.new(0, 3.4, 0)
+		classLabel.MaxDistance = 16
 		WorldKit.pointLight(pad, Color3.fromRGB(70, 140, 130), 0.5, 8)
 	end
 

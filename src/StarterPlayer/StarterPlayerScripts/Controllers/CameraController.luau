@@ -9,8 +9,8 @@ function CameraController.start()
 	local player = Players.LocalPlayer
 	local state = ReplicatedStorage:WaitForChild("RunState")
 	player.CameraMode = Enum.CameraMode.Classic
-	player.CameraMinZoomDistance = 8
-	player.CameraMaxZoomDistance = 13
+	player.CameraMinZoomDistance = 4
+	player.CameraMaxZoomDistance = 12
 
 	local bob = 0
 	RunService:BindToRenderStep("SubsidenceCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
@@ -51,7 +51,23 @@ function CameraController.start()
 		if shake > 0 then
 			offset *= CFrame.new(math.sin(t * 21) * shake, math.cos(t * 17) * shake * 0.7, 0)
 		end
-		camera.CFrame = camera.CFrame * offset
+		local shifted = camera.CFrame * offset
+		if root and root:IsA("BasePart") then
+			local origin = root.Position + Vector3.new(0, 1.4, 0)
+			local delta = shifted.Position - origin
+			local distance = delta.Magnitude
+			if distance > 0.2 then
+				local params = RaycastParams.new()
+				params.FilterType = Enum.RaycastFilterType.Exclude
+				params.FilterDescendantsInstances = { character }
+				local hit = workspace:Raycast(origin, delta.Unit * distance, params)
+				if hit then
+					local safe = math.max(1.2, hit.Distance - 0.35)
+					shifted = CFrame.new(origin + delta.Unit * safe) * (shifted - shifted.Position)
+				end
+			end
+		end
+		camera.CFrame = shifted
 	end)
 
 	UserInputService.MouseIconEnabled = true

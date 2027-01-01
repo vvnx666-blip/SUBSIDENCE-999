@@ -20,7 +20,7 @@ local function wall(parent: Instance, name: string, size: Vector3, cf: CFrame, s
 end
 
 local function ceilingLamp(parent: Instance, x: number, z: number, dead: boolean?)
-	local fixture = WorldKit.part(parent, "Fluoro", Vector3.new(4.4, 0.18, 0.55), CFrame.new(x, 12.55, z), if dead then Color3.fromRGB(70, 72, 68) else Color3.fromRGB(214, 226, 210), Enum.Material.Neon)
+	local fixture = WorldKit.part(parent, "Fluoro", Vector3.new(4.4, 0.18, 0.55), CFrame.new(x, 12.15, z), if dead then Color3.fromRGB(70, 72, 68) else Color3.fromRGB(196, 204, 190), Enum.Material.SmoothPlastic)
 	if not dead then
 		fixture:SetAttribute("Flicker", math.random() < 0.35)
 		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(220, 230, 214), 2.6, 26, 85)
@@ -109,7 +109,8 @@ function FloorGenSystem.build(floorIndex: number): Model
 	-- Vestibule
 	wall(floor, "VestL", Vector3.new(1, 13, 14), CFrame.new(-10, 6.5, 9))
 	wall(floor, "VestR", Vector3.new(1, 13, 14), CFrame.new(10, 6.5, 9), true)
-	WorldKit.part(floor, "ExitSign", Vector3.new(2.4, 0.6, 0.12), CFrame.new(0, 10.4, 15.4), Color3.fromRGB(40, 160, 80), Enum.Material.Neon)
+	local exitSign = WorldKit.part(floor, "ExitSign", Vector3.new(2.6, 0.7, 0.12), CFrame.new(0, 10.2, 15.4), Color3.fromRGB(28, 46, 36), Enum.Material.Metal, { CanCollide = false })
+	WorldKit.surfaceText(exitSign, Enum.NormalId.Front, "出口", Color3.fromRGB(150, 196, 164), Color3.fromRGB(18, 32, 24))
 	ceilingLamp(floor, 0, 8, false)
 
 	-- Main corridor Z 16-72, X -5..5, walls
@@ -198,7 +199,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	local column = WorldKit.part(floor, "SupportColumn", Vector3.new(2.2, 12.4, 2.2), CFrame.new(34, 6.3, 86), Color3.fromRGB(120, 112, 100), Enum.Material.Concrete)
 	column:SetAttribute("SupportColumn", true)
 	column:SetAttribute("Broken", false)
-	WorldKit.billboard(column, "承重柱  E 拆除", Color3.fromRGB(255, 170, 90), Vector2.new(170, 32))
+	WorldKit.billboard(column, "承重柱  交互拆除", Color3.fromRGB(255, 170, 90), Vector2.new(170, 32))
 	WorldKit.pointLight(column, Color3.fromRGB(180, 90, 40), 0.45, 10)
 	ceilingLamp(floor, 34, 86, false)
 
@@ -266,6 +267,16 @@ function FloorGenSystem.build(floorIndex: number): Model
 	local crateA = WorldKit.part(floor, "CrateDress", Vector3.new(2.2, 1.8, 1.8), CFrame.new(-26, 1.5, 48), Color3.fromRGB(112, 86, 52), Enum.Material.Wood)
 	WorldKit.part(floor, "CrateBand", Vector3.new(2.3, 0.12, 1.9), crateA.CFrame * CFrame.new(0, 0.4, 0), Color3.fromRGB(70, 74, 78), Enum.Material.Metal)
 	WorldKit.part(floor, "CrateDress", Vector3.new(2.0, 1.6, 1.6), CFrame.new(36, 1.4, 78), Color3.fromRGB(104, 80, 48), Enum.Material.Wood)
+
+	-- Local fill so rooms stay readable. Global lighting mood is unchanged.
+	for _, pos in ipairs({ Vector3.new(0, 8, 10), Vector3.new(0, 8, 36), Vector3.new(0, 8, 60), Vector3.new(22, 8, 32), Vector3.new(-18, 8, 30), Vector3.new(16, 8, 60) }) do
+		local fill = WorldKit.part(floor, "RoomFill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(pos), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
+			Transparency = 1,
+			CanCollide = false,
+		})
+		local light = WorldKit.pointLight(fill, Color3.fromRGB(206, 210, 196), 0.7, 22)
+		light.Shadows = false
+	end
 
 	local dressed, dressErr = pcall(function()
 		require(script.Parent.SetDress).floor(floor)
