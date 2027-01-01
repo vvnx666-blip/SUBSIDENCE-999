@@ -80,8 +80,8 @@ function ElevatorSystem.build(parent: Instance)
 
 	leftDoor = WorldKit.part(rig, "DoorL", Vector3.new(6.2, 9, 0.35), CFrame.new(-3.15, 5.05, -0.55), Color3.fromRGB(132, 136, 140), Enum.Material.Metal)
 	rightDoor = WorldKit.part(rig, "DoorR", Vector3.new(6.2, 9, 0.35), CFrame.new(3.15, 5.05, -0.55), Color3.fromRGB(132, 136, 140), Enum.Material.Metal)
-	local panelL = WorldKit.part(rig, "DoorPanelL", Vector3.new(4.4, 6.2, 0.08), CFrame.new(-3.15, 5.2, -0.74), Color3.fromRGB(86, 108, 104), Enum.Material.Metal, { CanCollide = false })
-	local panelR = WorldKit.part(rig, "DoorPanelR", Vector3.new(4.4, 6.2, 0.08), CFrame.new(3.15, 5.2, -0.74), Color3.fromRGB(86, 108, 104), Enum.Material.Metal, { CanCollide = false })
+	local panelL = WorldKit.part(rig, "DoorPanelL", Vector3.new(4.4, 6.2, 0.08), CFrame.new(-3.15, 5.2, -0.74), Color3.fromRGB(132, 126, 116), Enum.Material.Metal, { CanCollide = false })
+	local panelR = WorldKit.part(rig, "DoorPanelR", Vector3.new(4.4, 6.2, 0.08), CFrame.new(3.15, 5.2, -0.74), Color3.fromRGB(132, 126, 116), Enum.Material.Metal, { CanCollide = false })
 	panelL.Anchored = false
 	panelR.Anchored = false
 	panelL.Massless = true
@@ -98,6 +98,8 @@ function ElevatorSystem.build(parent: Instance)
 	-- slit as sibling so door tween stays simple
 	local slitL = WorldKit.part(rig, "DoorSlitL", Vector3.new(1.3, 2.1, 0.08), CFrame.new(-1.7, 6.4, -0.74), Color3.fromRGB(20, 28, 30), Enum.Material.Glass, { Transparency = 0.4, CanCollide = false })
 	local slitR = WorldKit.part(rig, "DoorSlitR", Vector3.new(1.3, 2.1, 0.08), CFrame.new(1.7, 6.4, -0.74), Color3.fromRGB(20, 28, 30), Enum.Material.Glass, { Transparency = 0.4, CanCollide = false })
+	slitL.CanCollide = false
+	slitR.CanCollide = false
 	slitL:SetAttribute("DoorFollow", "L")
 	slitR:SetAttribute("DoorFollow", "R")
 
@@ -105,73 +107,131 @@ function ElevatorSystem.build(parent: Instance)
 	WorldKit.part(cabin, "RailL", Vector3.new(0.18, 0.18, 12), CFrame.new(-6.4, 3.4, -8), Color3.fromRGB(150, 140, 110), Enum.Material.Metal)
 	WorldKit.part(cabin, "RailR", Vector3.new(0.18, 0.18, 12), CFrame.new(6.4, 3.4, -8), Color3.fromRGB(150, 140, 110), Enum.Material.Metal)
 	cargoPad = WorldKit.part(cabin, "CargoPad", Vector3.new(8, 0.12, 5), CFrame.new(0, 0.66, -11.2), Color3.fromRGB(70, 58, 28), Enum.Material.DiamondPlate)
-	WorldKit.surfaceText(cargoPad, Enum.NormalId.Top, "CARGO  固定区", Color3.fromRGB(230, 200, 90))
+	WorldKit.surfaceText(cargoPad, Enum.NormalId.Top, "CARGO", Color3.fromRGB(230, 200, 90))
 
 	lever = WorldKit.part(cabin, "Lever", Vector3.new(0.4, 1.6, 0.4), CFrame.new(5.6, 3.6, -13.6), Color3.fromRGB(180, 48, 36), Enum.Material.Metal)
 	WorldKit.part(cabin, "Panel", Vector3.new(1.6, 2.4, 0.2), CFrame.new(5.6, 5.4, -14.9), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
-	WorldKit.billboard(lever, "E  拉闸", Color3.fromRGB(255, 210, 120), Vector2.new(120, 28))
+	local leverLabel = WorldKit.billboard(lever, "Pull the lever to extract", Color3.fromRGB(255, 210, 120), Vector2.new(4.2, 1.05))
+	leverLabel.AlwaysOnTop = false
+	leverLabel.MaxDistance = 9
+	leverLabel.StudsOffset = Vector3.new(0, 1.5, 0)
+	leverLabel:SetAttribute("UsePrompt", true)
 
-	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(236, 240, 220), Enum.Material.Neon)
-	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 3.2, 24)
-	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(226, 230, 210), 2.6, 22, 90)
+	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(236, 228, 210), Enum.Material.SmoothPlastic)
+	WorldKit.softGlow(cabin, "CabinLampGlow", Vector3.new(4.0, 0.05, 0.46), CFrame.new(0, 10.9, -8), Color3.fromRGB(246, 238, 220))
+	WorldKit.pointLight(lamp, Color3.fromRGB(246, 236, 216), 0.48, 18)
+	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(244, 232, 208), 0.26, 16, 70)
 	lamp:SetAttribute("Flicker", true)
+	local sparkAnchor = WorldKit.part(cabin, "SparkAnchor", Vector3.new(6, 2.4, 6), CFrame.new(0, 6.2, -8), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
+		Transparency = 1,
+		CanCollide = false,
+	})
+	WorldKit.sparks(sparkAnchor, 3)
 
 	local status = WorldKit.part(cabin, "StatusPlate", Vector3.new(4.6, 1.4, 0.12), CFrame.new(-4.4, 7.2, -15.05), Color3.fromRGB(10, 12, 14), Enum.Material.Metal)
-	WorldKit.surfaceText(status, Enum.NormalId.Front, "THE RIG", Color3.fromRGB(120, 220, 190), Color3.fromRGB(8, 10, 12))
+	WorldKit.surfaceText(status, Enum.NormalId.Front, "THE RIG", Color3.fromRGB(244, 234, 210), Color3.fromRGB(42, 40, 36))
 
 	cable = WorldKit.part(rig, "Cable", Vector3.new(0.35, 28, 0.35), CFrame.new(0, 25, -8), Color3.fromRGB(40, 40, 42), Enum.Material.Metal)
 	WorldKit.part(rig, "CableClamp", Vector3.new(1.6, 0.6, 1.6), CFrame.new(0, 12.1, -8), rust, Enum.Material.CorrodedMetal)
 
 	-- Shaft dressing behind / above
-	WorldKit.part(rig, "ShaftL", Vector3.new(1, 40, 18), CFrame.new(-9.2, 16, -8), Color3.fromRGB(32, 33, 35), Enum.Material.Concrete)
-	WorldKit.part(rig, "ShaftR", Vector3.new(1, 40, 18), CFrame.new(9.2, 16, -8), Color3.fromRGB(32, 33, 35), Enum.Material.Concrete)
+	-- Shaft walls sit outside the parked doors so an open leaf stays visible from the floor.
+	WorldKit.part(rig, "ShaftL", Vector3.new(1, 40, 18), CFrame.new(-13.05, 16, -8), Color3.fromRGB(32, 33, 35), Enum.Material.Concrete)
+	WorldKit.part(rig, "ShaftR", Vector3.new(1, 40, 18), CFrame.new(13.05, 16, -8), Color3.fromRGB(32, 33, 35), Enum.Material.Concrete)
+	local doorGlow = WorldKit.part(cabin, "DoorFill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(0, 7.2, -2.4), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
+		Transparency = 1,
+		CanCollide = false,
+	})
+	local doorLight = WorldKit.pointLight(doorGlow, Color3.fromRGB(242, 232, 210), 0.42, 14)
+	doorLight.Shadows = false
 
-	local hum = WorldKit.sound(cargoPad, "rbxasset://sounds/bass.wav", 0.18, true, 0.45)
+	local hum = WorldKit.sound(cargoPad, "rbxasset://sounds/bass.wav", 0.055, true, 0.45)
 	hum:Play()
 
-	doorsOpen = true
-	ElevatorSystem.openDoors(true)
+	leftDoor.Transparency = 0
+	rightDoor.Transparency = 0
+	doorsOpen = false
+	ElevatorSystem.closeDoors(true)
+	ElevatorSystem.bindDoorPieces()
 	return rig
 end
+
+local doorFollowers: { { part: BasePart, door: BasePart, offset: CFrame } } = {}
 
 local function tweenDoor(door: BasePart, cf: CFrame, instant: boolean)
 	if instant then
 		door.CFrame = cf
+	else
+		TweenService:Create(door, TweenInfo.new(1.15, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { CFrame = cf }):Play()
+	end
+	for _, follower in ipairs(doorFollowers) do
+		if follower.door == door and follower.part.Parent then
+			local nextCf = cf * follower.offset
+			if instant then
+				follower.part.CFrame = nextCf
+			else
+				TweenService:Create(follower.part, TweenInfo.new(1.15, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { CFrame = nextCf }):Play()
+			end
+		end
+	end
+end
+
+function ElevatorSystem.bindDoorPieces()
+	table.clear(doorFollowers)
+	if not rig or not leftDoor or not rightDoor then
 		return
 	end
-	TweenService:Create(door, TweenInfo.new(1.15, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { CFrame = cf }):Play()
+	local function belongs(part: BasePart, door: BasePart): boolean
+		if part == door then
+			return false
+		end
+		if part.Name == "DoorPanelL" or part.Name == "DoorSlitL" or string.sub(part.Name, 1, 5) == "DoorL" then
+			return door == leftDoor
+		end
+		if part.Name == "DoorPanelR" or part.Name == "DoorSlitR" or string.sub(part.Name, 1, 5) == "DoorR" then
+			return door == rightDoor
+		end
+		return part:IsDescendantOf(door)
+	end
+	for _, inst in ipairs(rig:GetDescendants()) do
+		if inst:IsA("BasePart") then
+			local door = if belongs(inst, leftDoor) then leftDoor elseif belongs(inst, rightDoor) then rightDoor else nil
+			if door then
+				for _, weld in ipairs(inst:GetChildren()) do
+					if weld:IsA("WeldConstraint") then
+						weld:Destroy()
+					end
+				end
+				inst.Anchored = true
+				inst.CanCollide = false
+				table.insert(doorFollowers, {
+					part = inst,
+					door = door,
+					offset = door.CFrame:ToObjectSpace(inst.CFrame),
+				})
+			end
+		end
+	end
 end
 
 function ElevatorSystem.openDoors(instant: boolean?)
 	doorsOpen = true
+	leftDoor.Transparency = 0
+	rightDoor.Transparency = 0
 	leftDoor.CanCollide = false
 	rightDoor.CanCollide = false
-	tweenDoor(leftDoor, CFrame.new(-8.4, 5.05, -0.55), instant == true)
-	tweenDoor(rightDoor, CFrame.new(8.4, 5.05, -0.55), instant == true)
-	local slitL = rig:FindFirstChild("DoorSlitL")
-	local slitR = rig:FindFirstChild("DoorSlitR")
-	if slitL and slitL:IsA("BasePart") then
-		tweenDoor(slitL, CFrame.new(-6.95, 6.4, -0.74), instant == true)
-	end
-	if slitR and slitR:IsA("BasePart") then
-		tweenDoor(slitR, CFrame.new(6.95, 6.4, -0.74), instant == true)
-	end
+	tweenDoor(leftDoor, CFrame.new(-9.15, 5.05, -0.55), instant == true)
+	tweenDoor(rightDoor, CFrame.new(9.15, 5.05, -0.55), instant == true)
 	local snd = WorldKit.sound(leftDoor, "rbxasset://sounds/switch.wav", 0.5, false, 0.7)
 	snd:Play()
 end
 
 function ElevatorSystem.closeDoors(instant: boolean?)
 	doorsOpen = false
+	leftDoor.Transparency = 0
+	rightDoor.Transparency = 0
 	tweenDoor(leftDoor, CFrame.new(-3.15, 5.05, -0.55), instant == true)
 	tweenDoor(rightDoor, CFrame.new(3.15, 5.05, -0.55), instant == true)
-	local slitL = rig:FindFirstChild("DoorSlitL")
-	local slitR = rig:FindFirstChild("DoorSlitR")
-	if slitL and slitL:IsA("BasePart") then
-		tweenDoor(slitL, CFrame.new(-1.7, 6.4, -0.74), instant == true)
-	end
-	if slitR and slitR:IsA("BasePart") then
-		tweenDoor(slitR, CFrame.new(1.7, 6.4, -0.74), instant == true)
-	end
 	task.delay(if instant then 0 else 1.1, function()
 		if not doorsOpen then
 			leftDoor.CanCollide = true
@@ -302,7 +362,7 @@ function ElevatorSystem.spendDescentPower()
 	if Rules.isOverweight(loadKg) then
 		local cableHealth = tonumber(GameState.getAttr("Cable")) or 100
 		GameState.set("Cable", Rules.clamp(cableHealth - 6, 0, 100))
-		GameState.set("Message", "超重下潜：缆绳发出刺耳的金属声。")
+		GameState.set("Message", "Overweight descent: the cable is screaming.")
 	end
 end
 

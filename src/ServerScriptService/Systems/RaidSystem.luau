@@ -25,7 +25,7 @@ function RaidSystem.begin()
 	collapseStartedAt = 0
 	GameState.set("Stability", 100)
 	GameState.set("Noise", 0)
-	GameState.setPhase("RaidOpen", "舱门打开。搜刮、称重、在楼板报警前回来。")
+	GameState.setPhase("RaidOpen", "The doors are open. Search, weigh cargo, and return before the floor alarm.")
 	WorldService.applyRaidMood(false)
 end
 
@@ -51,7 +51,7 @@ function RaidSystem.breakColumn(player: Player)
 	GameState.damageStability(hit)
 	GameState.addNoise(28)
 	KarmaSystem.add(player, "Chaos", 8)
-	GameState.set("Message", player.DisplayName .. " 拆掉了承重柱。稳定度骤降。")
+	GameState.set("Message", player.DisplayName .. " removed a support column. Stability dropped.")
 	return true
 end
 
@@ -85,7 +85,7 @@ function RaidSystem.beginCollapse()
 		return
 	end
 	collapseStartedAt = os.clock()
-	GameState.setPhase("CollapseWarning", "结构失稳。回到电梯，拉闸下潜。")
+	GameState.setPhase("CollapseWarning", "The floor is failing. Grab what you can, or return and extract.")
 	GameState.set("Timer", Constants.CollapseSeconds)
 	FloorGenSystem.setEmergency(true)
 	WorldService.applyRaidMood(true)

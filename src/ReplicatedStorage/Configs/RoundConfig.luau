@@ -1,14 +1,14 @@
 local Constants = require(script.Parent.Parent.Shared.Constants)
 
--- Today's slice uses Demo. Full-game numbers stay here for later systems.
+-- Public release currently opens floors 1-3. Full-game numbers stay here for later floors.
 local RoundConfig = {
-	Mode = "Demo",
-	Exits = Constants.DemoExits,
-	MaxFloor = Constants.DemoMaxFloor,
+	Mode = "Open",
+	Exits = Constants.OpenExits,
+	MaxFloor = Constants.OpenMaxFloor,
 	AllowContinueAfterExtract = true,
 	RequireAllReady = true,
 	FriendlyFire = false,
-	DataStoreEnabled = false,
+	DataStoreEnabled = true,
 }
 
 function RoundConfig.exitsForMode(): number

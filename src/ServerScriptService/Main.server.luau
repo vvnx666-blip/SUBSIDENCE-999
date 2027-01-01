@@ -11,9 +11,14 @@ local ElevatorSystem = require(script.Parent.Systems.ElevatorSystem)
 local PlayerService = require(script.Parent.Systems.PlayerService)
 local KarmaSystem = require(script.Parent.Systems.KarmaSystem)
 local LootSystem = require(script.Parent.Systems.LootSystem)
+local ProfileService = require(script.Parent.Core.ProfileService)
+local MatchService = require(script.Parent.Systems.MatchService)
+local Locale = require(ReplicatedStorage.Shared.Locale)
 
+Locale.installTable()
 Net.serverInit()
 GameState.init()
+ProfileService.bind()
 local built, buildErr = pcall(function()
 	WorldService.buildLobby()
 end)
@@ -39,9 +44,13 @@ local function hook(player: Player)
 	KarmaSystem.ensure(player)
 	player.CharacterAdded:Connect(function(character)
 		PlayerService.onCharacter(player, character)
+		MatchService.applyCharacter(player)
+		MatchService.syncPlayer(player)
 	end)
 	if player.Character then
 		PlayerService.onCharacter(player, player.Character)
+		MatchService.applyCharacter(player)
+		MatchService.syncPlayer(player)
 	end
 end
 
@@ -61,6 +70,7 @@ RunService.Heartbeat:Connect(function(dt)
 	local descending = phase == "Descent"
 	ElevatorSystem.tick(dt, descending)
 	PlayerService.tickSpeeds()
+	WorldService.floatLobby()
 	flickerAcc += dt
 	if flickerAcc > 0.18 then
 		flickerAcc = 0

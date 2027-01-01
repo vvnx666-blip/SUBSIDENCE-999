@@ -10,6 +10,10 @@ local REMOTES = {
 	"SetFlashlight",
 	"ChooseContinue",
 	"ReturnLobby",
+	"RoomLeave",
+	"RoomCapacity",
+	"RoomStart",
+	"BuyClass",
 	"Fx",
 	"Notify",
 }

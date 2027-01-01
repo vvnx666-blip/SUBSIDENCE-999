@@ -29,10 +29,11 @@ function AudioController.start()
 	local state = ReplicatedStorage:WaitForChild("RunState")
 	SoundService.AmbientReverb = Enum.ReverbType.Hallway
 
-	local hum = make("RigHum", "rbxasset://sounds/bass.wav", 0.1, true, 0.4)
-	local buzz = make("FluoroBuzz", "rbxasset://sounds/electronicpingshort.wav", 0.035, true, 0.18)
+	-- Ambient bed stays under speech, prompts, and tension stingers.
+	local hum = make("RigHum", "rbxasset://sounds/bass.wav", 0.035, true, 0.4)
+	local buzz = make("FluoroBuzz", "rbxasset://sounds/electronicpingshort.wav", 0.012, true, 0.18)
 	local alarm = make("Alarm", "rbxasset://sounds/electronicpingshort.wav", 0.32, true, 0.52)
-	local rain = make("Rain", "rbxasset://sounds/HalloweenThunder.wav", 0.07, true, 0.33)
+	local rain = make("Rain", "rbxasset://sounds/HalloweenThunder.wav", 0.022, true, 0.33)
 	hum:Play()
 	buzz:Play()
 	rain:Play()
@@ -48,13 +49,13 @@ function AudioController.start()
 			if not alarm.IsPlaying then
 				alarm:Play()
 			end
-			hum.Volume = 0.22
-			buzz.Volume = 0.02
+			hum.Volume = 0.07
+			buzz.Volume = 0.01
 			sting("rbxasset://sounds/HalloweenLightning.wav", 0.45, 0.7)
 		else
 			alarm:Stop()
-			hum.Volume = if phase == "Descent" then 0.26 else 0.1
-			buzz.Volume = if phase == "Lobby" then 0.03 else 0.045
+			hum.Volume = if phase == "Descent" then 0.08 else 0.035
+			buzz.Volume = if phase == "Lobby" then 0.01 else 0.016
 		end
 		if phase == "Descent" then
 			sting("rbxasset://sounds/Rocket whoosh 01.wav", 0.38, 0.52)
