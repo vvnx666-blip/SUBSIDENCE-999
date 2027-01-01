@@ -20,12 +20,13 @@ local function wall(parent: Instance, name: string, size: Vector3, cf: CFrame, s
 end
 
 local function ceilingLamp(parent: Instance, x: number, z: number, dead: boolean?)
-	local fixture = WorldKit.part(parent, "Fluoro", Vector3.new(4.4, 0.18, 0.55), CFrame.new(x, 12.15, z), if dead then Color3.fromRGB(70, 72, 68) else Color3.fromRGB(214, 196, 164), Enum.Material.SmoothPlastic)
+	local fixture = WorldKit.part(parent, "Fluoro", Vector3.new(4.4, 0.18, 0.55), CFrame.new(x, 12.15, z), if dead then Color3.fromRGB(70, 72, 68) else Color3.fromRGB(236, 228, 210), Enum.Material.SmoothPlastic)
 	if not dead then
 		fixture:SetAttribute("Flicker", math.random() < 0.35)
-		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(236, 214, 176), 1.05, 22, 72)
+		WorldKit.softGlow(parent, "FluoroGlow", Vector3.new(4.1, 0.05, 0.38), CFrame.new(x, 12.02, z), Color3.fromRGB(246, 238, 220))
+		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(244, 232, 208), 1.05, 24, 78)
 		light.Shadows = true
-		WorldKit.pointLight(fixture, Color3.fromRGB(232, 210, 174), 0.62, 18)
+		WorldKit.pointLight(fixture, Color3.fromRGB(246, 236, 216), 0.58, 20)
 	end
 	return fixture
 end
@@ -112,8 +113,13 @@ function FloorGenSystem.build(floorIndex: number): Model
 	-- Vestibule
 	wall(floor, "VestL", Vector3.new(1, 13, 14), CFrame.new(-13.2, 6.5, 9))
 	wall(floor, "VestR", Vector3.new(1, 13, 14), CFrame.new(13.2, 6.5, 9), true)
-	local exitSign = WorldKit.part(floor, "ExitSign", Vector3.new(2.6, 0.7, 0.12), CFrame.new(0, 10.2, 15.4), Color3.fromRGB(28, 46, 36), Enum.Material.Metal, { CanCollide = false })
-	WorldKit.surfaceText(exitSign, Enum.NormalId.Front, "EXIT", Color3.fromRGB(150, 196, 164), Color3.fromRGB(18, 32, 24))
+	local exitSign = WorldKit.part(floor, "ExitSign", Vector3.new(2.6, 0.7, 0.12), CFrame.new(0, 10.2, 15.4), Color3.fromRGB(86, 80, 70), Enum.Material.SmoothPlastic, { CanCollide = false, Transparency = 0.18 })
+	local exitGui = WorldKit.surfaceText(exitSign, Enum.NormalId.Front, "EXIT", Color3.fromRGB(246, 236, 214), Color3.fromRGB(92, 86, 74))
+	local exitLabel = exitGui:FindFirstChildOfClass("TextLabel")
+	if exitLabel then
+		exitLabel.BackgroundTransparency = 0.48
+	end
+	WorldKit.softGlow(floor, "ExitGlow", Vector3.new(2.8, 0.08, 0.16), CFrame.new(0, 10.2, 15.28), Color3.fromRGB(246, 236, 214))
 	ceilingLamp(floor, 0, 8, false)
 
 	-- Main corridor Z 16-72, X -5..5, walls
@@ -279,7 +285,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 			Transparency = 1,
 			CanCollide = false,
 		})
-		local light = WorldKit.pointLight(fill, Color3.fromRGB(220, 206, 180), 0.45, 20)
+		local light = WorldKit.pointLight(fill, Color3.fromRGB(240, 230, 212), 0.42, 20)
 		light.Shadows = false
 	end
 	for _, pos in ipairs({ Vector3.new(0, 6.2, 18), Vector3.new(0, 6.2, 46) }) do

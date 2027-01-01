@@ -73,6 +73,16 @@ function WorldKit.hazeDisc(parent: Instance, name: string, diameter: number, cf:
 	return disc
 end
 
+function WorldKit.softGlow(parent: Instance, name: string, size: Vector3, cf: CFrame, color: Color3): Part
+	local glow = WorldKit.part(parent, name, size, cf, color, Enum.Material.Neon, {
+		CanCollide = false,
+		Transparency = 0.62,
+	})
+	glow.CastShadow = false
+	glow.Reflectance = 0
+	return glow
+end
+
 function WorldKit.hazeMist(parent: BasePart, color: Color3)
 	local mist = Instance.new("ParticleEmitter")
 	mist.Name = "Haze"

@@ -7,6 +7,7 @@ ReplicatedStorage:WaitForChild("Net")
 ReplicatedStorage:WaitForChild("RunState")
 
 local Controllers = script.Parent:WaitForChild("Controllers")
+require(Controllers:WaitForChild("LookController")).start()
 require(Controllers:WaitForChild("IntroController")).start()
 require(Controllers:WaitForChild("HudController")).start()
 require(Controllers:WaitForChild("InputController")).start()

@@ -198,10 +198,18 @@ function SetDress.floor(floor: Model)
 	trim(floor, "FloorCable", Vector3.new(0.18, 0.08, 10), CFrame.new(2, top + 0.06, 84), Color3.fromRGB(28, 28, 30), Enum.Material.SmoothPlastic)
 	WorldKit.part(floor, "ServerCart", Vector3.new(1.6, 1.5, 1.1), CFrame.new(12, top + 0.75, 86), Color3.fromRGB(42, 44, 46), Enum.Material.Metal)
 
-	local sign = WorldKit.part(floor, "FloorSign", Vector3.new(3.2, 0.8, 0.1), CFrame.new(0, 9.2, 16.2), Color3.fromRGB(36, 40, 38), Enum.Material.Metal, { CanCollide = false })
-	WorldKit.surfaceText(sign, Enum.NormalId.Front, "Office Floor  01", Color3.fromRGB(180, 210, 190), Color3.fromRGB(24, 28, 26))
-	local exit = WorldKit.part(floor, "ExitPlate", Vector3.new(2.6, 0.55, 0.08), CFrame.new(0, 8.4, 2.3), Color3.fromRGB(28, 48, 36), Enum.Material.Metal, { CanCollide = false })
-	WorldKit.surfaceText(exit, Enum.NormalId.Front, "Elevator Exit", Color3.fromRGB(160, 220, 170), Color3.fromRGB(16, 28, 22))
+	local sign = WorldKit.part(floor, "FloorSign", Vector3.new(3.2, 0.8, 0.1), CFrame.new(0, 9.2, 16.2), Color3.fromRGB(86, 80, 70), Enum.Material.SmoothPlastic, { CanCollide = false, Transparency = 0.16 })
+	local floorGui = WorldKit.surfaceText(sign, Enum.NormalId.Front, "Office Floor  01", Color3.fromRGB(244, 234, 210), Color3.fromRGB(92, 86, 74))
+	local floorLabel = floorGui:FindFirstChildOfClass("TextLabel")
+	if floorLabel then
+		floorLabel.BackgroundTransparency = 0.46
+	end
+	local exit = WorldKit.part(floor, "ExitPlate", Vector3.new(2.6, 0.55, 0.08), CFrame.new(0, 8.4, 2.3), Color3.fromRGB(86, 80, 70), Enum.Material.SmoothPlastic, { CanCollide = false, Transparency = 0.16 })
+	local plateGui = WorldKit.surfaceText(exit, Enum.NormalId.Front, "Elevator Exit", Color3.fromRGB(246, 236, 214), Color3.fromRGB(92, 86, 74))
+	local plateLabel = plateGui:FindFirstChildOfClass("TextLabel")
+	if plateLabel then
+		plateLabel.BackgroundTransparency = 0.48
+	end
 	local lastCall = WorldKit.part(floor, "LastCall", Vector3.new(6.4, 1.4, 0.12), CFrame.new(0, 7.6, 15.7), Color3.fromRGB(42, 28, 22), Enum.Material.Metal, { CanCollide = false })
 	WorldKit.surfaceText(lastCall, Enum.NormalId.Front, "Take more, or extract", Color3.fromRGB(232, 196, 140), Color3.fromRGB(28, 18, 14))
 	local note = WorldKit.part(floor, "DeskNote", Vector3.new(1.3, 0.04, 0.9), CFrame.new(16.4, 1.48, 60.2), Color3.fromRGB(206, 196, 168), Enum.Material.Cardboard, { CanCollide = false })

@@ -404,7 +404,7 @@ function MatchService.build(parent: Instance)
 
 	for _, circle in ipairs(CIRCLES) do
 		local yaw = CFrame.Angles(0, 0, math.rad(90))
-		local glow = Color3.fromRGB(96, 196, 176)
+		local glow = Color3.fromRGB(246, 236, 214)
 		local origin = CFrame.new(circle.x, 0, circle.z)
 		local haze = WorldKit.hazeDisc(parent, "MatchHaze" .. circle.id, 8.4, origin * CFrame.new(0, 0.14, 0) * yaw, glow, 0.88)
 		local halo = WorldKit.hazeDisc(parent, "MatchHalo" .. circle.id, 7.3, origin * CFrame.new(0, 0.2, 0) * yaw, glow, 0.76)
@@ -412,12 +412,12 @@ function MatchService.build(parent: Instance)
 		local core = WorldKit.hazeDisc(parent, "MatchCore" .. circle.id, 2.8, origin * CFrame.new(0, 0.34, 0) * yaw, glow, 0.62)
 		WorldKit.hazeMist(pad, glow)
 		pad:SetAttribute("MatchCircle", circle.id)
-		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(214, 242, 232), Vector2.new(4.6, 1.15))
+		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(244, 234, 210), Vector2.new(4.6, 1.15))
 		labelGui.StudsOffset = Vector3.new(0, 2.2, 0)
 		labelGui.MaxDistance = 8
 		labelGui:SetAttribute("UsePrompt", true)
 		labelGui.AlwaysOnTop = false
-		local light = WorldKit.pointLight(pad, Color3.fromRGB(110, 210, 190), 0.3, 7)
+		local light = WorldKit.pointLight(pad, Color3.fromRGB(246, 236, 214), 0.22, 7)
 		light.Shadows = false
 		pads[circle.id] = pad
 		for _, disc in ipairs({ haze, halo, pad, core }) do

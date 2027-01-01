@@ -50,89 +50,89 @@ local function lighting()
 		Lighting.LightingStyle = Enum.LightingStyle.Realistic
 		Lighting.PrioritizeLightingQuality = true
 	end)
-	Lighting.Brightness = 1.6
-	Lighting.ClockTime = 19.2
-	Lighting.Ambient = Color3.fromRGB(42, 54, 56)
-	Lighting.OutdoorAmbient = Color3.fromRGB(52, 66, 68)
-	Lighting.ColorShift_Top = Color3.fromRGB(58, 62, 60)
-	-- Cool teal in the shadows. Emergency lamps supply the warm contrast.
-	Lighting.ColorShift_Bottom = Color3.fromRGB(10, 28, 30)
-	Lighting.EnvironmentDiffuseScale = 0.46
-	-- Specular stays below the previous 0.72 so lobby stone and avatars do not wash white.
-	Lighting.EnvironmentSpecularScale = 0.24
-	Lighting.FogColor = Color3.fromRGB(32, 46, 48)
-	Lighting.FogStart = 8
-	Lighting.FogEnd = 58
+	Lighting.Brightness = 2.05
+	Lighting.ClockTime = 18.6
+	Lighting.Ambient = Color3.fromRGB(112, 108, 100)
+	Lighting.OutdoorAmbient = Color3.fromRGB(124, 118, 108)
+	Lighting.ColorShift_Top = Color3.fromRGB(86, 80, 70)
+	-- Pale shadows. Emergency lamps still warm the collapse.
+	Lighting.ColorShift_Bottom = Color3.fromRGB(58, 56, 52)
+	Lighting.EnvironmentDiffuseScale = 0.58
+	-- Specular stays modest so lobby stone and avatars do not wash white.
+	Lighting.EnvironmentSpecularScale = 0.18
+	Lighting.FogColor = Color3.fromRGB(92, 88, 80)
+	Lighting.FogStart = 22
+	Lighting.FogEnd = 96
 	Lighting.GlobalShadows = true
-	Lighting.ShadowSoftness = 0.18
-	-- Keep the hazy exposure that left the hall readable.
-	Lighting.ExposureCompensation = 0.14
+	Lighting.ShadowSoftness = 0.34
+	-- Soft exposure. The hall stays readable under the pale haze.
+	Lighting.ExposureCompensation = 0.34
 
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
-	atmosphere.Density = 0.58
-	atmosphere.Offset = 0.18
-	atmosphere.Haze = 3.1
-	atmosphere.Glare = 0.14
-	atmosphere.Color = Color3.fromRGB(86, 112, 114)
-	atmosphere.Decay = Color3.fromRGB(48, 62, 64)
+	atmosphere.Density = 0.38
+	atmosphere.Offset = 0.12
+	atmosphere.Haze = 2.4
+	atmosphere.Glare = 0.16
+	atmosphere.Color = Color3.fromRGB(196, 188, 172)
+	atmosphere.Decay = Color3.fromRGB(120, 114, 104)
 	atmosphere.Parent = Lighting
 
 	local grade = ensureEffect("ColorCorrectionEffect", "Grade") :: ColorCorrectionEffect
 	grade.Enabled = true
-	grade.Brightness = -0.01
-	grade.Contrast = 0.18
-	grade.Saturation = 0.1
-	grade.TintColor = Color3.fromRGB(176, 214, 210)
+	grade.Brightness = 0.08
+	grade.Contrast = 0.08
+	grade.Saturation = -0.02
+	grade.TintColor = Color3.fromRGB(242, 234, 220)
 	local legacyGrade = Lighting:FindFirstChild("ColorCorrection")
 	if legacyGrade and legacyGrade:IsA("ColorCorrectionEffect") then
 		legacyGrade.Enabled = false
 	end
 
-	-- Soft bloom has to read across the room. Lobby fill is lower so clothing does not flatten with it.
+	-- Soft bloom on lights and pale circles. Threshold stays high enough that clothing keeps its color.
 	local bloom = ensureEffect("BloomEffect", "SoftBloom") :: BloomEffect
 	bloom.Enabled = true
-	bloom.Intensity = 0.52
-	bloom.Size = 36
-	bloom.Threshold = 0.9
+	bloom.Intensity = 0.46
+	bloom.Size = 52
+	bloom.Threshold = 0.96
 	local legacyBloom = Lighting:FindFirstChild("Bloom")
 	if legacyBloom and legacyBloom:IsA("BloomEffect") then
 		legacyBloom.Enabled = false
 	end
 
 	local dof = ensureEffect("DepthOfFieldEffect", "NearDepth") :: DepthOfFieldEffect
-	dof.FarIntensity = 0.12
-	dof.NearIntensity = 0.04
-	dof.FocusDistance = 28
-	dof.InFocusRadius = 36
+	dof.FarIntensity = 0.16
+	dof.NearIntensity = 0.05
+	dof.FocusDistance = 26
+	dof.InFocusRadius = 32
 
 	local rays = ensureEffect("SunRaysEffect", "ShaftRays") :: SunRaysEffect
-	rays.Intensity = 0.035
-	rays.Spread = 0.7
+	rays.Intensity = 0.028
+	rays.Spread = 0.75
 end
 
 function WorldService.applyRaidMood(collapsing: boolean)
 	local grade = Lighting:FindFirstChild("Grade")
 	if collapsing then
-		Lighting.FogColor = Color3.fromRGB(72, 32, 16)
+		Lighting.FogColor = Color3.fromRGB(78, 42, 28)
 		Lighting.FogStart = 6
-		Lighting.FogEnd = 72
-		Lighting.Ambient = Color3.fromRGB(58, 32, 18)
-		Lighting.ExposureCompensation = -0.02
+		Lighting.FogEnd = 64
+		Lighting.Ambient = Color3.fromRGB(62, 38, 28)
+		Lighting.ExposureCompensation = 0.06
 		if grade and grade:IsA("ColorCorrectionEffect") then
-			grade.TintColor = Color3.fromRGB(255, 168, 96)
-			grade.Contrast = 0.24
-			grade.Saturation = 0.08
+			grade.TintColor = Color3.fromRGB(255, 196, 148)
+			grade.Contrast = 0.16
+			grade.Saturation = -0.02
 		end
 	else
-		Lighting.FogColor = Color3.fromRGB(32, 46, 48)
-		Lighting.FogStart = 8
-		Lighting.FogEnd = 58
-		Lighting.Ambient = Color3.fromRGB(42, 54, 56)
-		Lighting.ExposureCompensation = 0.14
+		Lighting.FogColor = Color3.fromRGB(92, 88, 80)
+		Lighting.FogStart = 22
+		Lighting.FogEnd = 96
+		Lighting.Ambient = Color3.fromRGB(112, 108, 100)
+		Lighting.ExposureCompensation = 0.34
 		if grade and grade:IsA("ColorCorrectionEffect") then
-			grade.TintColor = Color3.fromRGB(176, 214, 210)
-			grade.Contrast = 0.18
-			grade.Saturation = 0.1
+			grade.TintColor = Color3.fromRGB(242, 234, 220)
+			grade.Contrast = 0.08
+			grade.Saturation = -0.02
 		end
 	end
 end
@@ -146,9 +146,9 @@ function WorldService.buildLobby()
 	local lit, lightErr = pcall(lighting)
 	if not lit then
 		warn("[SUBSIDENCE 999] lighting setup failed: ", lightErr)
-		Lighting.FogStart = 8
-		Lighting.FogEnd = 58
-		Lighting.FogColor = Color3.fromRGB(32, 46, 48)
+		Lighting.FogStart = 22
+		Lighting.FogEnd = 96
+		Lighting.FogColor = Color3.fromRGB(92, 88, 80)
 	end
 
 	-- Clear default baseplate if present.
@@ -162,16 +162,16 @@ function WorldService.buildLobby()
 	lobby.Parent = world
 
 	local stone = Color3.fromRGB(38, 40, 44)
-	local wall = Color3.fromRGB(148, 136, 118)
+	local wall = Color3.fromRGB(186, 176, 160)
 	local trim = Color3.fromRGB(86, 70, 48)
 
-	local lobbyFloor = WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(104, 96, 84), Enum.Material.Pavement)
+	local lobbyFloor = WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(156, 148, 134), Enum.Material.Pavement)
 	lobbyFloor.Reflectance = 0.04
 	WorldKit.part(lobby, "FloorInlay", Vector3.new(18, 0.06, 22), CFrame.new(0, 0.04, -32), Color3.fromRGB(72, 64, 56), Enum.Material.Slate, { CanCollide = false })
 	-- Step from the lobby up to the cabin floor.
 	WorldKit.part(lobby, "CabApron", Vector3.new(12, 0.6, 2.4), CFrame.new(0, 0.3, -15.6), Color3.fromRGB(96, 98, 100), Enum.Material.DiamondPlate)
 	WorldKit.part(lobby, "FloorWear", Vector3.new(18, 0.04, 22), CFrame.new(0, 0.03, -28), Color3.fromRGB(96, 90, 82), Enum.Material.Concrete, { CanCollide = false })
-	WorldKit.part(lobby, "Ceiling", Vector3.new(56, 1, 36), CFrame.new(0, 16.5, -34), Color3.fromRGB(92, 88, 82), Enum.Material.Limestone)
+	WorldKit.part(lobby, "Ceiling", Vector3.new(56, 1, 36), CFrame.new(0, 16.5, -34), Color3.fromRGB(164, 156, 144), Enum.Material.Limestone)
 	WorldKit.part(lobby, "Back", Vector3.new(56, 17, 1), CFrame.new(0, 8, -52), wall, Enum.Material.Plaster)
 	WorldKit.part(lobby, "Left", Vector3.new(1, 17, 36), CFrame.new(-28, 8, -34), wall, Enum.Material.Sandstone)
 	WorldKit.part(lobby, "Right", Vector3.new(1, 17, 36), CFrame.new(28, 8, -34), wall, Enum.Material.Brick)
@@ -189,13 +189,13 @@ function WorldService.buildLobby()
 	local titleGui = WorldKit.surfaceText(sign, Enum.NormalId.Front, "SUBSIDENCE 999", Color3.fromRGB(230, 210, 160), Color3.fromRGB(10, 10, 12))
 	titleGui.AutoLocalize = false
 	local sub = WorldKit.part(lobby, "SubSign", Vector3.new(14, 1.1, 0.2), CFrame.new(0, 10.1, -51.3), Color3.fromRGB(12, 12, 14), Enum.Material.SmoothPlastic)
-	local subGui = WorldKit.surfaceText(sub, Enum.NormalId.Front, "SUBSIDENCE  ·  THE RIG", Color3.fromRGB(120, 190, 180), Color3.fromRGB(10, 10, 12))
+	local subGui = WorldKit.surfaceText(sub, Enum.NormalId.Front, "SUBSIDENCE  ·  THE RIG", Color3.fromRGB(236, 226, 204), Color3.fromRGB(42, 40, 36))
 	subGui.AutoLocalize = false
 
 	-- Windows with night city hint
 	for i = -2, 2 do
-		local glass = WorldKit.part(lobby, "Window", Vector3.new(4.2, 5.5, 0.2), CFrame.new(i * 6.5, 8.2, -51.4), Color3.fromRGB(40, 55, 70), Enum.Material.Glass, { Transparency = 0.45 })
-		WorldKit.pointLight(glass, Color3.fromRGB(80, 110, 140), 0.32, 12)
+		local glass = WorldKit.part(lobby, "Window", Vector3.new(4.2, 5.5, 0.2), CFrame.new(i * 6.5, 8.2, -51.4), Color3.fromRGB(78, 74, 68), Enum.Material.Glass, { Transparency = 0.42 })
+		WorldKit.pointLight(glass, Color3.fromRGB(236, 224, 196), 0.22, 10)
 	end
 
 	-- Class pads
@@ -205,38 +205,34 @@ function WorldService.buildLobby()
 		{ id = "Sonar", x = 8, label = "Sonar Scout" },
 		{ id = "Medic", x = 16, label = "Field Medic" },
 	}
-	local classGlow = {
-		Engineer = Color3.fromRGB(92, 148, 176),
-		Hauler = Color3.fromRGB(176, 138, 78),
-		Sonar = Color3.fromRGB(72, 168, 154),
-		Medic = Color3.fromRGB(176, 96, 96),
-	}
+	local pale = Color3.fromRGB(246, 240, 226)
 	for index, info in ipairs(classes) do
-		local pad = hazeCircle(lobby, "Class_" .. info.id, 5.1, CFrame.new(info.x, 0, -40), classGlow[info.id], index * 0.7)
+		local pad = hazeCircle(lobby, "Class_" .. info.id, 5.1, CFrame.new(info.x, 0, -40), pale, index * 0.7)
 		pad:SetAttribute("ClassId", info.id)
-		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(214, 236, 228), Vector2.new(4.4, 1.15))
+		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(244, 234, 210), Vector2.new(4.4, 1.15))
 		classLabel.StudsOffset = Vector3.new(0, 2.4, 0)
 		classLabel.MaxDistance = 10
 		classLabel:SetAttribute("UsePrompt", true)
 		classLabel:SetAttribute("ClassId", info.id)
-		local light = WorldKit.pointLight(pad, classGlow[info.id], 0.28, 6)
+		local light = WorldKit.pointLight(pad, pale, 0.2, 6)
 		light.Shadows = false
 	end
 
 	local ready = WorldKit.part(lobby, "ReadyConsole", Vector3.new(2.2, 3.2, 1.2), CFrame.new(0, 1.6, -20), Color3.fromRGB(28, 32, 34), Enum.Material.Metal)
 	ready:SetAttribute("ReadyConsole", true)
-	WorldKit.surfaceText(ready, Enum.NormalId.Front, "ROOMS", Color3.fromRGB(140, 230, 170), Color3.fromRGB(8, 12, 10))
-	local readyLabel = WorldKit.billboard(ready, "Enter a circle to create a room", Color3.fromRGB(180, 255, 200), Vector2.new(5.2, 1.15))
+	WorldKit.surfaceText(ready, Enum.NormalId.Front, "ROOMS", Color3.fromRGB(244, 234, 210), Color3.fromRGB(48, 44, 38))
+	local readyLabel = WorldKit.billboard(ready, "Enter a circle to create a room", Color3.fromRGB(244, 234, 210), Vector2.new(5.2, 1.15))
 	readyLabel.StudsOffset = Vector3.new(0, 2.4, 0)
 	readyLabel.MaxDistance = 7
 
 	-- Keep the hall lit from the sides. The center lamp and spawn fill stay low so hair and clothing keep their color.
 	for _, x in ipairs({ -16, 0, 16 }) do
-		local fixture = WorldKit.part(lobby, "LobbyLamp", Vector3.new(5.2, 0.28, 0.7), CFrame.new(x, 15.6, -34), Color3.fromRGB(214, 204, 176), Enum.Material.SmoothPlastic)
+		local fixture = WorldKit.part(lobby, "LobbyLamp", Vector3.new(5.2, 0.28, 0.7), CFrame.new(x, 15.6, -34), Color3.fromRGB(232, 224, 208), Enum.Material.SmoothPlastic)
 		fixture:SetAttribute("Flicker", true)
+		WorldKit.softGlow(lobby, "LobbyLampGlow", Vector3.new(4.8, 0.06, 0.48), CFrame.new(x, 15.42, -34), Color3.fromRGB(246, 238, 220))
 		local center = x == 0
-		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), if center then 0.22 else 0.46, if center then 14 else 20)
-		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), if center then 0.1 else 0.2, if center then 12 else 16, 48)
+		WorldKit.pointLight(fixture, Color3.fromRGB(246, 238, 220), if center then 0.42 else 0.92, if center then 16 else 28)
+		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(244, 234, 214), if center then 0.18 else 0.46, if center then 14 else 24, 62)
 	end
 	-- Side fills stay off the spawn so the avatar keeps clothing color. Side lamps still light the hall.
 	for _, pos in ipairs({ Vector3.new(-20, 7, -26), Vector3.new(20, 7, -26), Vector3.new(-18, 6, -46), Vector3.new(18, 6, -46) }) do
@@ -244,7 +240,7 @@ function WorldService.buildLobby()
 			Transparency = 1,
 			CanCollide = false,
 		})
-		local light = WorldKit.pointLight(fill, Color3.fromRGB(228, 196, 156), 0.2, 14)
+		local light = WorldKit.pointLight(fill, Color3.fromRGB(240, 230, 210), 0.48, 22)
 		light.Shadows = true
 	end
 	for _, pos in ipairs({ Vector3.new(-7, 5.6, -42), Vector3.new(7, 5.6, -42), Vector3.new(0, 5.2, -27) }) do
@@ -265,7 +261,7 @@ function WorldService.buildLobby()
 	rain.EmissionDirection = Enum.NormalId.Bottom
 	rain.Size = NumberSequence.new(0.06)
 	rain.Transparency = NumberSequence.new(0.35)
-	rain.Color = ColorSequence.new(Color3.fromRGB(170, 185, 200))
+	rain.Color = ColorSequence.new(Color3.fromRGB(214, 208, 196))
 	rain.Parent = rainAnchor
 
 	local spawn = Instance.new("SpawnLocation")

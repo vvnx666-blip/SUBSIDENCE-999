@@ -202,8 +202,8 @@ function PromptController.start()
 
 	panel = Instance.new("Frame")
 	panel.Name = "Prompt"
-	panel.BackgroundColor3 = Color3.fromRGB(12, 14, 16)
-	panel.BackgroundTransparency = 0.18
+	panel.BackgroundColor3 = Color3.fromRGB(236, 228, 212)
+	panel.BackgroundTransparency = 0.42
 	panel.BorderSizePixel = 0
 	panel.Visible = false
 	panel.Parent = gui
@@ -211,15 +211,15 @@ function PromptController.start()
 	corner.CornerRadius = UDim.new(0, 8)
 	corner.Parent = panel
 	local stroke = Instance.new("UIStroke")
-	stroke.Color = Color3.fromRGB(214, 196, 150)
-	stroke.Transparency = 0.35
+	stroke.Color = Color3.fromRGB(246, 236, 214)
+	stroke.Transparency = 0.55
 	stroke.Thickness = 1
 	stroke.Parent = panel
 
 	keyBadge = Instance.new("Frame")
 	keyBadge.Name = "Key"
-	keyBadge.BackgroundColor3 = Color3.fromRGB(46, 42, 32)
-	keyBadge.BackgroundTransparency = 0.08
+	keyBadge.BackgroundColor3 = Color3.fromRGB(246, 236, 214)
+	keyBadge.BackgroundTransparency = 0.28
 	keyBadge.BorderSizePixel = 0
 	keyBadge.Size = UDim2.fromOffset(42, 24)
 	keyBadge.Position = UDim2.fromOffset(6, 5)
@@ -234,7 +234,7 @@ function PromptController.start()
 	keyLabel.Font = Enum.Font.GothamBold
 	keyLabel.Text = "E"
 	keyLabel.AutoLocalize = false
-	keyLabel.TextColor3 = Color3.fromRGB(246, 232, 190)
+	keyLabel.TextColor3 = Color3.fromRGB(62, 54, 42)
 	keyLabel.TextSize = 14
 	keyLabel.Parent = keyBadge
 
@@ -246,7 +246,7 @@ function PromptController.start()
 	actionLabel.Font = Enum.Font.GothamMedium
 	actionLabel.Text = ""
 	actionLabel.AutoLocalize = false
-	actionLabel.TextColor3 = Color3.fromRGB(236, 228, 210)
+	actionLabel.TextColor3 = Color3.fromRGB(52, 46, 38)
 	actionLabel.TextSize = 14
 	actionLabel.TextXAlignment = Enum.TextXAlignment.Left
 	actionLabel.TextTruncate = Enum.TextTruncate.AtEnd
