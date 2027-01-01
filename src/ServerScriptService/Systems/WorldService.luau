@@ -3,6 +3,7 @@ local Workspace = game:GetService("Workspace")
 
 local WorldKit = require(script.Parent.WorldKit)
 local ElevatorSystem = require(script.Parent.ElevatorSystem)
+local PbrRuntime = require(script.Parent.PbrRuntime)
 
 local WorldService = {}
 
@@ -205,6 +206,30 @@ function WorldService.buildLobby()
 	local rainBed = WorldKit.sound(rainAnchor, "rbxasset://sounds/HalloweenThunder.wav", 0.16, true, 0.42)
 	rainBed.RollOffMaxDistance = 90
 	rainBed:Play()
+
+	-- Hero meshes sit on the played scene. Collision stays on the original parts.
+	local rig = ElevatorSystem.model()
+	local doorL = rig and rig:FindFirstChild("DoorL")
+	local doorR = rig and rig:FindFirstChild("DoorR")
+	local heroL = PbrRuntime.placeHero("ElevatorDoor", CFrame.new(-3.15, 5.05, -0.72), 3.15, "Metal", rig)
+	local heroR = PbrRuntime.placeHero("ElevatorDoor", CFrame.new(3.15, 5.05, -0.72) * CFrame.Angles(0, math.pi, 0), 3.15, "Metal", rig)
+	local function carry(mesh, door)
+		if mesh and door and door:IsA("BasePart") then
+			mesh.Anchored = false
+			mesh.Massless = true
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = door
+			weld.Part1 = mesh
+			weld.Parent = mesh
+		end
+	end
+	carry(heroL, doorL)
+	carry(heroR, doorR)
+	PbrRuntime.placeHero("SupplyCrate", CFrame.new(-12, 0.7, -30), 2.2, "Wood", lobby)
+	PbrRuntime.placeHero("SupplyCrate", CFrame.new(12.5, 0.7, -29), 2.0, "Wood", lobby)
+	PbrRuntime.placeHero("FluorescentLamp", CFrame.new(0, 15.4, -34), 2.4, "Metal", lobby)
+	PbrRuntime.placeHero("DebrisCluster", CFrame.new(8, 0.2, -46), 2.6, "Concrete", lobby)
+	PbrRuntime.skinTree(world)
 
 	return world
 end

@@ -94,14 +94,14 @@ function ElevatorSystem.build(parent: Instance)
 	WorldKit.surfaceText(cargoPad, Enum.NormalId.Top, "CARGO  固定区", Color3.fromRGB(230, 200, 90))
 
 	lever = WorldKit.part(cabin, "Lever", Vector3.new(0.4, 1.6, 0.4), CFrame.new(5.6, 3.6, -13.6), Color3.fromRGB(180, 48, 36), Enum.Material.Metal)
-	WorldKit.part(cabin, "Panel", Vector3.new(1.6, 2.4, 0.2), CFrame.new(5.6, 5.4, -14.9), Color3.fromRGB(24, 26, 28), Enum.Material.SmoothPlastic)
+	WorldKit.part(cabin, "Panel", Vector3.new(1.6, 2.4, 0.2), CFrame.new(5.6, 5.4, -14.9), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
 	WorldKit.billboard(lever, "E  拉闸", Color3.fromRGB(255, 210, 120), Vector2.new(120, 28))
 
 	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(3.2, 0.2, 0.6), CFrame.new(0, 11.05, -8), Color3.fromRGB(220, 230, 210), Enum.Material.Neon)
 	WorldKit.pointLight(lamp, Color3.fromRGB(210, 220, 200), 1.6, 18)
 	lamp:SetAttribute("Flicker", true)
 
-	local status = WorldKit.part(cabin, "StatusPlate", Vector3.new(4.6, 1.4, 0.12), CFrame.new(-4.4, 7.2, -15.05), Color3.fromRGB(10, 12, 14), Enum.Material.SmoothPlastic)
+	local status = WorldKit.part(cabin, "StatusPlate", Vector3.new(4.6, 1.4, 0.12), CFrame.new(-4.4, 7.2, -15.05), Color3.fromRGB(10, 12, 14), Enum.Material.Metal)
 	WorldKit.surfaceText(status, Enum.NormalId.Front, "THE RIG", Color3.fromRGB(120, 220, 190), Color3.fromRGB(8, 10, 12))
 
 	cable = WorldKit.part(rig, "Cable", Vector3.new(0.35, 28, 0.35), CFrame.new(0, 25, -8), Color3.fromRGB(40, 40, 42), Enum.Material.Metal)

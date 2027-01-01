@@ -90,6 +90,22 @@ function RaidSystem.beginCollapse()
 	FloorGenSystem.setEmergency(true)
 	WorldService.applyRaidMood(true)
 	ThreatSystem.wake()
+	local floor = FloorGenSystem.current()
+	if floor then
+		local dustAnchor = floor:FindFirstChild("Carpet")
+		if dustAnchor and dustAnchor:IsA("BasePart") and not dustAnchor:FindFirstChild("CollapseDust") then
+			local dust = Instance.new("ParticleEmitter")
+			dust.Name = "CollapseDust"
+			dust.Rate = 28
+			dust.Lifetime = NumberRange.new(1.4, 2.4)
+			dust.Speed = NumberRange.new(1, 3)
+			dust.SpreadAngle = Vector2.new(40, 40)
+			dust.Size = NumberSequence.new(0.4, 1.2)
+			dust.Transparency = NumberSequence.new(0.35, 1)
+			dust.Color = ColorSequence.new(Color3.fromRGB(120, 112, 100))
+			dust.Parent = dustAnchor
+		end
+	end
 	debrisToken += 1
 	local token = debrisToken
 	task.spawn(function()
