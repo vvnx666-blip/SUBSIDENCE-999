@@ -24,9 +24,9 @@ local function ceilingLamp(parent: Instance, x: number, z: number, dead: boolean
 	if not dead then
 		fixture:SetAttribute("Flicker", math.random() < 0.35)
 		WorldKit.softGlow(parent, "FluoroGlow", Vector3.new(4.1, 0.05, 0.38), CFrame.new(x, 12.02, z), Color3.fromRGB(246, 238, 220))
-		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(244, 232, 208), 1.05, 24, 78)
+		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(244, 232, 208), 0.62, 22, 74)
 		light.Shadows = true
-		WorldKit.pointLight(fixture, Color3.fromRGB(246, 236, 216), 0.58, 20)
+		WorldKit.pointLight(fixture, Color3.fromRGB(246, 236, 216), 0.28, 16)
 	end
 	return fixture
 end
@@ -285,7 +285,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 			Transparency = 1,
 			CanCollide = false,
 		})
-		local light = WorldKit.pointLight(fill, Color3.fromRGB(240, 230, 212), 0.42, 20)
+		local light = WorldKit.pointLight(fill, Color3.fromRGB(240, 230, 212), 0.28, 18)
 		light.Shadows = false
 	end
 	for _, pos in ipairs({ Vector3.new(0, 6.2, 18), Vector3.new(0, 6.2, 46) }) do

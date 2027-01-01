@@ -210,8 +210,12 @@ function SetDress.floor(floor: Model)
 	if plateLabel then
 		plateLabel.BackgroundTransparency = 0.48
 	end
-	local lastCall = WorldKit.part(floor, "LastCall", Vector3.new(6.4, 1.4, 0.12), CFrame.new(0, 7.6, 15.7), Color3.fromRGB(42, 28, 22), Enum.Material.Metal, { CanCollide = false })
-	WorldKit.surfaceText(lastCall, Enum.NormalId.Front, "Take more, or extract", Color3.fromRGB(232, 196, 140), Color3.fromRGB(28, 18, 14))
+	local lastCall = WorldKit.part(floor, "LastCall", Vector3.new(6.4, 1.4, 0.12), CFrame.new(0, 7.6, 15.7), Color3.fromRGB(86, 80, 70), Enum.Material.SmoothPlastic, { CanCollide = false, Transparency = 0.2 })
+	local lastGui = WorldKit.surfaceText(lastCall, Enum.NormalId.Front, "Take more, or extract", Color3.fromRGB(246, 236, 214), Color3.fromRGB(92, 86, 74))
+	local lastLabel = lastGui:FindFirstChildOfClass("TextLabel")
+	if lastLabel then
+		lastLabel.BackgroundTransparency = 0.5
+	end
 	local note = WorldKit.part(floor, "DeskNote", Vector3.new(1.3, 0.04, 0.9), CFrame.new(16.4, 1.48, 60.2), Color3.fromRGB(206, 196, 168), Enum.Material.Cardboard, { CanCollide = false })
 	WorldKit.surfaceText(note, Enum.NormalId.Top, "Still on shift", Color3.fromRGB(62, 48, 36), Color3.fromRGB(206, 196, 168))
 

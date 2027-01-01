@@ -127,13 +127,25 @@ function WorldService.applyRaidMood(collapsing: boolean)
 		Lighting.FogColor = Color3.fromRGB(92, 88, 80)
 		Lighting.FogStart = 22
 		Lighting.FogEnd = 96
-		Lighting.Ambient = Color3.fromRGB(112, 108, 100)
-		Lighting.ExposureCompensation = 0.34
+		Lighting.Ambient = Color3.fromRGB(86, 82, 76)
+		Lighting.OutdoorAmbient = Color3.fromRGB(96, 92, 84)
+		Lighting.ExposureCompensation = 0.08
 		if grade and grade:IsA("ColorCorrectionEffect") then
+			grade.Brightness = 0.02
 			grade.TintColor = Color3.fromRGB(242, 234, 220)
 			grade.Contrast = 0.08
 			grade.Saturation = -0.02
 		end
+	end
+end
+
+function WorldService.restoreLobbyMood()
+	local lit, lightErr = pcall(lighting)
+	if not lit then
+		warn("[SUBSIDENCE 999] lobby lighting restore failed: ", lightErr)
+		Lighting.Ambient = Color3.fromRGB(112, 108, 100)
+		Lighting.OutdoorAmbient = Color3.fromRGB(124, 118, 108)
+		Lighting.ExposureCompensation = 0.34
 	end
 end
 

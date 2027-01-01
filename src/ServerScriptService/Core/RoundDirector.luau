@@ -243,7 +243,7 @@ function RoundDirector.onReady(player: Player)
 	if GameState.phase() ~= "Lobby" then
 		return
 	end
-	notify("Choose a character, then enter a circle to form a room. Walking out does not leave. Use Leave. The host starts a 30 second countdown.")
+	notify("Choose a character, then enter a circle.\nWalking out does not leave. Use Leave.\nThe host starts a 30 second countdown.")
 end
 
 function RoundDirector.onInteract(player: Player)
@@ -344,6 +344,7 @@ function RoundDirector.onReturnLobby()
 	ElevatorSystem.clearCargo()
 	ElevatorSystem.closeDoors(true)
 	WorldService.setSealVisible(true)
+	WorldService.restoreLobbyMood()
 	for _, player in ipairs(Players:GetPlayers()) do
 		player:LoadCharacter()
 	end

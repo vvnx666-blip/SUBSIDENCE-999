@@ -306,11 +306,13 @@ function HudController.start()
 	label(right, "Carry", "", UDim2.new(1, -22, 0, 18), UDim2.fromOffset(16, 50), false, 14)
 	label(right, "Class", "", UDim2.new(1, -22, 0, 18), UDim2.fromOffset(16, 72), false, 14)
 
-	local msg = label(gui, "Message", "", UDim2.new(0.62, 0, 0, 36), UDim2.new(0.19, 0, 0, 118), false, 14)
+	local msg = label(gui, "Message", "", UDim2.new(0.72, 0, 0, 58), UDim2.new(0.14, 0, 0, 118), false, 14)
 	msg.TextXAlignment = Enum.TextXAlignment.Center
 	msg.TextYAlignment = Enum.TextYAlignment.Top
 	msg.TextWrapped = true
 	msg.TextTruncate = Enum.TextTruncate.None
+	msg.ClipsDescendants = true
+	msg.AutomaticSize = Enum.AutomaticSize.None
 	msg.TextColor3 = Color3.fromRGB(236, 226, 196)
 	msg.TextStrokeTransparency = 0.35
 
@@ -413,9 +415,10 @@ function HudController.start()
 		if phone then
 			top.Size = UDim2.fromOffset(280, 92)
 			top.Position = UDim2.new(0.5, -140, 0, 6)
-			msg.Position = UDim2.new(0.08, 0, 0, 100)
-			msg.Size = UDim2.new(0.84, 0, 0, 40)
-			msg.TextSize = 13
+			msg.Position = UDim2.new(0.06, 0, 0, 100)
+			msg.Size = UDim2.new(0.88, 0, 0, 60)
+			msg.TextSize = 12
+			msg.TextWrapped = true
 			local pointsH = 96
 			local rigH = 120
 			left.Size = UDim2.fromOffset(210, rigH)
@@ -459,9 +462,10 @@ function HudController.start()
 			btnA.Position = UDim2.new(0.11, 0, 1, -104)
 			btnB.Size = UDim2.new(0.78, 0, 0, 42)
 			btnB.Position = UDim2.new(0.11, 0, 1, -52)
-			msg.Position = UDim2.new(0.2, 0, 0, topInset + 116)
-			msg.Size = UDim2.new(0.6, 0, 0, 36)
-			msg.TextSize = 14
+			msg.Position = UDim2.new(0.12, 0, 0, topInset + 112)
+			msg.Size = UDim2.new(0.76, 0, 0, 58)
+			msg.TextSize = 15
+			msg.TextWrapped = true
 		end
 		if room.Visible and not phone then
 			shopBtn.Position = UDim2.new(1, -176, 1, -340)
