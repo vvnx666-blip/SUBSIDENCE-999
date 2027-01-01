@@ -57,18 +57,18 @@ local function lighting()
 	-- Specular stays below the previous 0.72 so lobby stone and avatars do not wash white.
 	Lighting.EnvironmentSpecularScale = 0.24
 	Lighting.FogColor = Color3.fromRGB(32, 46, 48)
-	Lighting.FogStart = 10
-	Lighting.FogEnd = 96
+	Lighting.FogStart = 6
+	Lighting.FogEnd = 108
 	Lighting.GlobalShadows = true
 	Lighting.ShadowSoftness = 0.18
 	-- Keep the hazy exposure that left the hall readable.
 	Lighting.ExposureCompensation = 0.14
 
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
-	atmosphere.Density = 0.46
-	atmosphere.Offset = 0.14
-	atmosphere.Haze = 2.05
-	atmosphere.Glare = 0.07
+	atmosphere.Density = 0.5
+	atmosphere.Offset = 0.16
+	atmosphere.Haze = 2.2
+	atmosphere.Glare = 0.08
 	atmosphere.Color = Color3.fromRGB(86, 112, 114)
 	atmosphere.Decay = Color3.fromRGB(48, 62, 64)
 	atmosphere.Parent = Lighting
@@ -84,12 +84,12 @@ local function lighting()
 		legacyGrade.Enabled = false
 	end
 
-	-- Threshold stays above lit clothing. A lower Future threshold bloomed the lobby avatar white.
+	-- Wide, soft bloom so the haze covers the room. Intensity stays below the level that flattened the avatar.
 	local bloom = ensureEffect("BloomEffect", "SoftBloom") :: BloomEffect
 	bloom.Enabled = true
-	bloom.Intensity = 0.3
-	bloom.Size = 24
-	bloom.Threshold = 1.8
+	bloom.Intensity = 0.28
+	bloom.Size = 40
+	bloom.Threshold = 1.05
 	local legacyBloom = Lighting:FindFirstChild("Bloom")
 	if legacyBloom and legacyBloom:IsA("BloomEffect") then
 		legacyBloom.Enabled = false
@@ -121,8 +121,8 @@ function WorldService.applyRaidMood(collapsing: boolean)
 		end
 	else
 		Lighting.FogColor = Color3.fromRGB(32, 46, 48)
-		Lighting.FogStart = 10
-		Lighting.FogEnd = 96
+		Lighting.FogStart = 6
+		Lighting.FogEnd = 108
 		Lighting.Ambient = Color3.fromRGB(42, 54, 56)
 		Lighting.ExposureCompensation = 0.14
 		if grade and grade:IsA("ColorCorrectionEffect") then
@@ -142,8 +142,8 @@ function WorldService.buildLobby()
 	local lit, lightErr = pcall(lighting)
 	if not lit then
 		warn("[SUBSIDENCE 999] lighting setup failed: ", lightErr)
-		Lighting.FogStart = 8
-		Lighting.FogEnd = 96
+		Lighting.FogStart = 6
+		Lighting.FogEnd = 108
 		Lighting.FogColor = Color3.fromRGB(36, 40, 44)
 	end
 
@@ -246,7 +246,7 @@ function WorldService.buildLobby()
 			Transparency = 1,
 			CanCollide = false,
 		})
-		local light = WorldKit.pointLight(fill, Color3.fromRGB(214, 206, 186), 0.42, 24)
+		local light = WorldKit.pointLight(fill, Color3.fromRGB(228, 196, 156), 0.42, 24)
 		light.Shadows = false
 	end
 

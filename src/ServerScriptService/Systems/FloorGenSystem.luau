@@ -20,12 +20,12 @@ local function wall(parent: Instance, name: string, size: Vector3, cf: CFrame, s
 end
 
 local function ceilingLamp(parent: Instance, x: number, z: number, dead: boolean?)
-	local fixture = WorldKit.part(parent, "Fluoro", Vector3.new(4.4, 0.18, 0.55), CFrame.new(x, 12.15, z), if dead then Color3.fromRGB(70, 72, 68) else Color3.fromRGB(196, 204, 190), Enum.Material.SmoothPlastic)
+	local fixture = WorldKit.part(parent, "Fluoro", Vector3.new(4.4, 0.18, 0.55), CFrame.new(x, 12.15, z), if dead then Color3.fromRGB(70, 72, 68) else Color3.fromRGB(214, 196, 164), Enum.Material.SmoothPlastic)
 	if not dead then
 		fixture:SetAttribute("Flicker", math.random() < 0.35)
-		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(220, 230, 214), 1.35, 22, 72)
+		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(236, 214, 176), 1.35, 22, 72)
 		light.Shadows = true
-		WorldKit.pointLight(fixture, Color3.fromRGB(214, 224, 208), 0.85, 18)
+		WorldKit.pointLight(fixture, Color3.fromRGB(232, 210, 174), 0.85, 18)
 	end
 	return fixture
 end
@@ -276,7 +276,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 			Transparency = 1,
 			CanCollide = false,
 		})
-		local light = WorldKit.pointLight(fill, Color3.fromRGB(206, 210, 196), 0.45, 20)
+		local light = WorldKit.pointLight(fill, Color3.fromRGB(220, 206, 180), 0.45, 20)
 		light.Shadows = false
 	end
 	for _, pos in ipairs({ Vector3.new(-3.2, 11.4, 22), Vector3.new(3.2, 11.4, 64) }) do

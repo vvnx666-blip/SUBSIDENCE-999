@@ -117,10 +117,11 @@ function ElevatorSystem.build(parent: Instance)
 	leverLabel.StudsOffset = Vector3.new(0, 1.5, 0)
 	leverLabel:SetAttribute("UsePrompt", true)
 
-	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(214, 218, 200), Enum.Material.SmoothPlastic)
-	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 0.7, 16)
-	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(226, 230, 210), 0.38, 14, 64)
+	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(214, 196, 164), Enum.Material.SmoothPlastic)
+	WorldKit.pointLight(lamp, Color3.fromRGB(236, 214, 176), 0.7, 16)
+	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(232, 210, 172), 0.38, 14, 64)
 	lamp:SetAttribute("Flicker", true)
+	WorldKit.sparks(lamp, 2)
 
 	local status = WorldKit.part(cabin, "StatusPlate", Vector3.new(4.6, 1.4, 0.12), CFrame.new(-4.4, 7.2, -15.05), Color3.fromRGB(10, 12, 14), Enum.Material.Metal)
 	WorldKit.surfaceText(status, Enum.NormalId.Front, "THE RIG", Color3.fromRGB(120, 220, 190), Color3.fromRGB(8, 10, 12))
@@ -136,7 +137,7 @@ function ElevatorSystem.build(parent: Instance)
 		Transparency = 1,
 		CanCollide = false,
 	})
-	local doorLight = WorldKit.pointLight(doorGlow, Color3.fromRGB(214, 206, 186), 0.7, 14)
+	local doorLight = WorldKit.pointLight(doorGlow, Color3.fromRGB(228, 196, 156), 0.7, 14)
 	doorLight.Shadows = false
 
 	local hum = WorldKit.sound(cargoPad, "rbxasset://sounds/bass.wav", 0.055, true, 0.45)
