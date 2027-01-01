@@ -111,11 +111,11 @@ function ElevatorSystem.build(parent: Instance)
 
 	lever = WorldKit.part(cabin, "Lever", Vector3.new(0.4, 1.6, 0.4), CFrame.new(5.6, 3.6, -13.6), Color3.fromRGB(180, 48, 36), Enum.Material.Metal)
 	WorldKit.part(cabin, "Panel", Vector3.new(1.6, 2.4, 0.2), CFrame.new(5.6, 5.4, -14.9), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
-	WorldKit.billboard(lever, "Pull the lever", Color3.fromRGB(255, 210, 120), Vector2.new(280, 64))
+	WorldKit.billboard(lever, "Pull the lever", Color3.fromRGB(255, 210, 120), Vector2.new(4.2, 1.2))
 
 	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(214, 218, 200), Enum.Material.SmoothPlastic)
-	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 0.62, 18)
-	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(226, 230, 210), 0.48, 16, 72)
+	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 0.95, 20)
+	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(226, 230, 210), 0.72, 18, 76)
 	lamp:SetAttribute("Flicker", true)
 
 	local status = WorldKit.part(cabin, "StatusPlate", Vector3.new(4.6, 1.4, 0.12), CFrame.new(-4.4, 7.2, -15.05), Color3.fromRGB(10, 12, 14), Enum.Material.Metal)

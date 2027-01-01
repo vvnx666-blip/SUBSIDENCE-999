@@ -37,7 +37,7 @@ local function lighting()
 	Lighting.ColorShift_Bottom = Color3.fromRGB(8, 8, 10)
 	Lighting.EnvironmentDiffuseScale = 0.28
 	-- Specular stays below the previous 0.72 so lobby stone and avatars do not wash white.
-	Lighting.EnvironmentSpecularScale = 0.16
+	Lighting.EnvironmentSpecularScale = 0.24
 	Lighting.FogColor = Color3.fromRGB(36, 40, 44)
 	Lighting.FogStart = 8
 	Lighting.FogEnd = 96
@@ -158,7 +158,7 @@ function WorldService.buildLobby()
 	-- Windows with night city hint
 	for i = -2, 2 do
 		local glass = WorldKit.part(lobby, "Window", Vector3.new(4.2, 5.5, 0.2), CFrame.new(i * 6.5, 8.2, -51.4), Color3.fromRGB(40, 55, 70), Enum.Material.Glass, { Transparency = 0.45 })
-		WorldKit.pointLight(glass, Color3.fromRGB(80, 110, 140), 0.18, 8)
+		WorldKit.pointLight(glass, Color3.fromRGB(80, 110, 140), 0.32, 12)
 	end
 
 	-- Class pads
@@ -171,23 +171,33 @@ function WorldService.buildLobby()
 	for _, info in ipairs(classes) do
 		local pad = WorldKit.part(lobby, "Class_" .. info.id, Vector3.new(5, 0.25, 5), CFrame.new(info.x, 0.15, -40), Color3.fromRGB(32, 48, 52), Enum.Material.Metal)
 		pad:SetAttribute("ClassId", info.id)
-		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(180, 220, 210), Vector2.new(280, 64))
-		classLabel.StudsOffset = Vector3.new(0, 3.4, 0)
-		classLabel.MaxDistance = 16
-		WorldKit.pointLight(pad, Color3.fromRGB(70, 140, 130), 0.16, 6)
+		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(180, 220, 210), Vector2.new(5.2, 1.35))
+		classLabel.StudsOffset = Vector3.new(0, 3.2, 0)
+		classLabel.MaxDistance = 22
+		WorldKit.pointLight(pad, Color3.fromRGB(70, 140, 130), 0.28, 8)
 	end
 
 	local ready = WorldKit.part(lobby, "ReadyConsole", Vector3.new(2.2, 3.2, 1.2), CFrame.new(0, 1.6, -20), Color3.fromRGB(28, 32, 34), Enum.Material.Metal)
 	ready:SetAttribute("ReadyConsole", true)
 	WorldKit.surfaceText(ready, Enum.NormalId.Front, "ROOMS", Color3.fromRGB(140, 230, 170), Color3.fromRGB(8, 12, 10))
-	WorldKit.billboard(ready, "Enter a circle to create a room", Color3.fromRGB(180, 255, 200), Vector2.new(400, 96))
+	local readyLabel = WorldKit.billboard(ready, "Enter a circle to create a room", Color3.fromRGB(180, 255, 200), Vector2.new(7.4, 1.8))
+	readyLabel.StudsOffset = Vector3.new(0, 3.1, 0)
+	readyLabel.MaxDistance = 24
 
-	-- Lobby lights. SmoothPlastic fixtures keep the dusk hall without Neon blowout on avatars.
+	-- Readable dusk hall. SmoothPlastic fixtures avoid the Neon wash, and the lamps stay bright enough to see the room.
 	for _, x in ipairs({ -16, 0, 16 }) do
 		local fixture = WorldKit.part(lobby, "LobbyLamp", Vector3.new(5.2, 0.28, 0.7), CFrame.new(x, 15.6, -34), Color3.fromRGB(214, 204, 176), Enum.Material.SmoothPlastic)
 		fixture:SetAttribute("Flicker", true)
-		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), 0.38, 20)
-		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), 0.28, 16, 64)
+		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), 1.05, 32)
+		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), 0.82, 26, 76)
+	end
+	for _, pos in ipairs({ Vector3.new(-10, 7, -30), Vector3.new(10, 7, -30), Vector3.new(0, 6, -42) }) do
+		local fill = WorldKit.part(lobby, "LobbyFill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(pos), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
+			Transparency = 1,
+			CanCollide = false,
+		})
+		local light = WorldKit.pointLight(fill, Color3.fromRGB(214, 206, 186), 0.42, 22)
+		light.Shadows = false
 	end
 
 	-- Rain sheets outside back windows

@@ -175,8 +175,8 @@ local function meter(parent, name, caption, y, color)
 	local wrap = Instance.new("Frame")
 	wrap.Name = name
 	wrap.BackgroundTransparency = 1
-	wrap.Size = UDim2.new(1, 0, 0, 24)
-	wrap.Position = UDim2.fromOffset(0, y)
+	wrap.Size = UDim2.new(1, -20, 0, 24)
+	wrap.Position = UDim2.fromOffset(16, y)
 	wrap.ZIndex = 3
 	wrap.Parent = parent
 	label(wrap, "Caption", caption, UDim2.new(0.32, 0, 1, 0), UDim2.fromScale(0, 0), false, 14)
@@ -256,14 +256,14 @@ function HudController.start()
 	end)
 
 	local top = panel(gui, "Top", UDim2.fromOffset(420, 108), UDim2.new(0.5, -210, 0, topInset))
-	local title = label(top, "Title", "SUBSIDENCE 999", UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, 0), true, 18)
+	local title = label(top, "Title", "SUBSIDENCE 999", UDim2.new(1, -20, 0, 22), UDim2.fromOffset(16, 4), true, 18)
 	title.TextColor3 = Color3.fromRGB(226, 206, 154)
 	title.AutoLocalize = false
-	label(top, "Phase", "", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 28), false, 15)
-	label(top, "Timer", "", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 50), true, 15)
+	label(top, "Phase", "", UDim2.new(1, -20, 0, 18), UDim2.fromOffset(16, 32), false, 15)
+	label(top, "Timer", "", UDim2.new(1, -20, 0, 18), UDim2.fromOffset(16, 54), true, 15)
 
 	local left = panel(gui, "Rig", UDim2.fromOffset(268, 168), UDim2.new(0, 12, 1, -186))
-	local rigHead = label(left, "Head", "THE RIG", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 0), true, 14)
+	local rigHead = label(left, "Head", "THE RIG", UDim2.new(1, -20, 0, 18), UDim2.fromOffset(16, 2), true, 14)
 	rigHead.AutoLocalize = false
 	meter(left, "Power", Locale.source("ui.power"), 28, Color3.fromRGB(120, 196, 150))
 	meter(left, "Load", Locale.source("ui.load"), 54, Color3.fromRGB(214, 176, 86))
@@ -271,25 +271,25 @@ function HudController.start()
 	meter(left, "Stability", Locale.source("ui.stability"), 106, Color3.fromRGB(120, 168, 196))
 
 	local right = panel(gui, "Raid", UDim2.fromOffset(228, 128), UDim2.new(0, 292, 1, -176))
-	label(right, "Points", "", UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 0), true, 16)
-	label(right, "Exits", "", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 26), false, 14)
-	label(right, "Carry", "", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 48), false, 14)
-	label(right, "Class", "", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 70), false, 14)
+	label(right, "Points", "", UDim2.new(1, -22, 0, 20), UDim2.fromOffset(16, 4), true, 16)
+	label(right, "Exits", "", UDim2.new(1, -22, 0, 18), UDim2.fromOffset(16, 28), false, 14)
+	label(right, "Carry", "", UDim2.new(1, -22, 0, 18), UDim2.fromOffset(16, 50), false, 14)
+	label(right, "Class", "", UDim2.new(1, -22, 0, 18), UDim2.fromOffset(16, 72), false, 14)
 
-	local msg = label(gui, "Message", "", UDim2.new(0.78, 0, 0, 64), UDim2.new(0.11, 0, 0, 118), false, 16)
+	local msg = label(gui, "Message", "", UDim2.new(0.7, 0, 0, 72), UDim2.new(0.15, 0, 0, 124), false, 16)
 	msg.TextXAlignment = Enum.TextXAlignment.Center
 	msg.TextYAlignment = Enum.TextYAlignment.Top
 	msg.TextWrapped = true
 	msg.TextTruncate = Enum.TextTruncate.None
 	msg.TextColor3 = Color3.fromRGB(236, 226, 196)
-	msg.TextStrokeTransparency = 0.45
+	msg.TextStrokeTransparency = 0.35
 
-	local shopBtn = button(gui, "ShopOpen", Locale.source("ui.shop"), UDim2.fromOffset(148, 42), UDim2.new(0, 12, 0, topInset + 116), Color3.fromRGB(42, 52, 48))
+	local shopBtn = button(gui, "ShopOpen", Locale.source("ui.shop"), UDim2.fromOffset(156, 42), UDim2.new(1, -176, 1, -176), Color3.fromRGB(42, 52, 48))
 
 	local room = panel(gui, "Room", UDim2.fromOffset(340, 268), UDim2.new(1, -360, 1, -284))
 	setShown(room, false)
-	label(room, "Head", Locale.source("ui.room"), UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, 0), true, 18).TextXAlignment = Enum.TextXAlignment.Center
-	local roomBody = label(room, "Body", "", UDim2.new(1, 0, 0, 44), UDim2.fromOffset(0, 28), false, 14)
+	label(room, "Head", Locale.source("ui.room"), UDim2.new(1, -24, 0, 22), UDim2.fromOffset(16, 2), true, 18).TextXAlignment = Enum.TextXAlignment.Center
+	local roomBody = label(room, "Body", "", UDim2.new(1, -24, 0, 44), UDim2.fromOffset(16, 30), false, 14)
 	roomBody.TextXAlignment = Enum.TextXAlignment.Center
 	roomBody.AutoLocalize = false
 	local capLabel = label(room, "Cap", Locale.source("ui.capacity"), UDim2.new(1, 0, 0, 16), UDim2.fromOffset(0, 76), false, 13)
@@ -312,8 +312,8 @@ function HudController.start()
 
 	local shop = panel(gui, "Shop", UDim2.fromOffset(360, 348), UDim2.new(0.5, -180, 0.5, -174))
 	setShown(shop, false)
-	label(shop, "Head", Locale.source("ui.shop"), UDim2.new(1, 0, 0, 24), UDim2.fromOffset(0, 0), true, 18).TextXAlignment = Enum.TextXAlignment.Center
-	local shopNote = label(shop, "Note", "", UDim2.new(1, 0, 0, 36), UDim2.fromOffset(0, 28), false, 14)
+	label(shop, "Head", Locale.source("ui.shop"), UDim2.new(1, -24, 0, 24), UDim2.fromOffset(16, 2), true, 18).TextXAlignment = Enum.TextXAlignment.Center
+	local shopNote = label(shop, "Note", "", UDim2.new(1, -28, 0, 40), UDim2.fromOffset(18, 30), false, 14)
 	shopNote.TextXAlignment = Enum.TextXAlignment.Center
 	shopNote.TextWrapped = true
 	for index, classId in ipairs(ClassConfig.Order) do
@@ -366,41 +366,48 @@ function HudController.start()
 		local view = if camera then camera.ViewportSize else Vector2.new(1280, 720)
 		local phone = view.X < 900 or view.Y < 520
 		if phone then
-			top.Size = UDim2.fromOffset(268, 88)
-			top.Position = UDim2.new(0.5, -134, 0, 6)
-			right.Size = UDim2.fromOffset(176, 100)
-			local rigTop = view.Y - 168
-			local pointsY = math.max(108, rigTop - 108)
+			top.Size = UDim2.fromOffset(280, 92)
+			top.Position = UDim2.new(0.5, -140, 0, 6)
+			msg.Position = UDim2.new(0.05, 0, 0, 102)
+			msg.Size = UDim2.new(0.9, 0, 0, 58)
+			msg.TextSize = 15
+			local pointsH = 96
+			local rigH = 120
+			left.Size = UDim2.fromOffset(210, rigH)
+			left.Position = UDim2.new(0, 8, 1, -(rigH + 8))
+			right.Size = UDim2.fromOffset(210, pointsH)
+			local rigTop = view.Y - rigH - 8
+			local pointsY = math.max(164, rigTop - pointsH - 8)
 			right.Position = UDim2.fromOffset(8, pointsY)
-			left.Size = UDim2.fromOffset(196, 156)
-			left.Position = UDim2.new(0, 8, 1, -168)
-			shopBtn.Size = UDim2.fromOffset(132, 44)
-			shopBtn.Position = UDim2.new(1, -148, 0, 100)
+			shopBtn.Size = UDim2.fromOffset(140, 44)
+			shopBtn.Position = UDim2.new(0.5, -70, 1, if room.Visible then -304 else -56)
 			room.Size = UDim2.fromOffset(280, 236)
 			room.Position = UDim2.new(0.5, -140, 1, -252)
 			shop.Size = UDim2.fromOffset(300, 320)
 			shop.Position = UDim2.new(0.5, -150, 0.5, -160)
 			overlay.Size = UDim2.fromOffset(300, 220)
 			overlay.Position = UDim2.new(0.5, -150, 0.5, -110)
-			msg.Position = UDim2.new(0.08, 0, 0, 98)
-			msg.Size = UDim2.new(0.84, 0, 0, 60)
 		else
 			top.Size = UDim2.fromOffset(420, 108)
 			top.Position = UDim2.new(0.5, -210, 0, topInset)
-			right.Size = UDim2.fromOffset(228, 128)
+			right.Size = UDim2.fromOffset(240, 128)
 			right.Position = UDim2.new(0, 292, 1, -176)
 			left.Size = UDim2.fromOffset(268, 168)
 			left.Position = UDim2.new(0, 12, 1, -186)
-			shopBtn.Size = UDim2.fromOffset(148, 42)
-			shopBtn.Position = UDim2.new(0, 12, 0, topInset + 116)
+			shopBtn.Size = UDim2.fromOffset(156, 42)
+			shopBtn.Position = UDim2.new(1, -176, 1, -176)
 			room.Size = UDim2.fromOffset(340, 268)
 			room.Position = UDim2.new(1, -360, 1, -284)
 			shop.Size = UDim2.fromOffset(360, 348)
 			shop.Position = UDim2.new(0.5, -180, 0.5, -174)
 			overlay.Size = UDim2.fromOffset(420, 248)
 			overlay.Position = UDim2.new(0.5, -210, 0.5, -124)
-			msg.Position = UDim2.new(0.12, 0, 0, topInset + 116)
-			msg.Size = UDim2.new(0.76, 0, 0, 64)
+			msg.Position = UDim2.new(0.16, 0, 0, topInset + 120)
+			msg.Size = UDim2.new(0.68, 0, 0, 72)
+			msg.TextSize = 16
+		end
+		if room.Visible and not phone then
+			shopBtn.Position = UDim2.new(1, -176, 1, -340)
 		end
 	end
 	layout()

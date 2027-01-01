@@ -359,11 +359,11 @@ function MatchService.build(parent: Instance)
 		pad.CFrame = CFrame.new(circle.x, 0.12, circle.z) * CFrame.Angles(0, 0, math.rad(90))
 		pad.Reflectance = 0
 		pad:SetAttribute("MatchCircle", circle.id)
-		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(190, 230, 220), Vector2.new(400, 96))
-		labelGui.StudsOffset = Vector3.new(0, 2.8, 0)
-		labelGui.MaxDistance = 32
+		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(190, 230, 220), Vector2.new(6.4, 1.8))
+		labelGui.StudsOffset = Vector3.new(0, 2.6, 0)
+		labelGui.MaxDistance = 26
 		labelGui.AlwaysOnTop = false
-		WorldKit.pointLight(pad, Color3.fromRGB(90, 180, 160), 0.12, 6)
+		WorldKit.pointLight(pad, Color3.fromRGB(90, 180, 160), 0.26, 8)
 		pads[circle.id] = pad
 	end
 end

@@ -85,7 +85,7 @@ function RaidSystem.beginCollapse()
 		return
 	end
 	collapseStartedAt = os.clock()
-	GameState.setPhase("CollapseWarning", "The structure is failing. Return to the elevator and pull the lever.")
+	GameState.setPhase("CollapseWarning", "The floor is failing. Grab what you can, or return and extract.")
 	GameState.set("Timer", Constants.CollapseSeconds)
 	FloorGenSystem.setEmergency(true)
 	WorldService.applyRaidMood(true)

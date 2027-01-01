@@ -13,13 +13,17 @@ local function bag(player: Player)
 end
 
 function KarmaSystem.ensure(player: Player)
-	bag(player)
+	local row = bag(player)
+	player:SetAttribute("Humanity", row.Humanity)
+	player:SetAttribute("Corruption", row.Corruption)
+	player:SetAttribute("Chaos", row.Chaos)
 end
 
 function KarmaSystem.add(player: Player, key: string, amount: number)
 	local row = bag(player)
 	if key == "Humanity" or key == "Corruption" or key == "Chaos" then
 		row[key] = math.clamp(row[key] + amount, 0, 100)
+		player:SetAttribute(key, row[key])
 	end
 end
 

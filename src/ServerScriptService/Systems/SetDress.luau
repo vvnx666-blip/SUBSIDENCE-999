@@ -195,6 +195,10 @@ function SetDress.floor(floor: Model)
 	WorldKit.surfaceText(sign, Enum.NormalId.Front, "Office Floor  01", Color3.fromRGB(180, 210, 190), Color3.fromRGB(24, 28, 26))
 	local exit = WorldKit.part(floor, "ExitPlate", Vector3.new(2.6, 0.55, 0.08), CFrame.new(0, 8.4, 2.3), Color3.fromRGB(28, 48, 36), Enum.Material.Metal, { CanCollide = false })
 	WorldKit.surfaceText(exit, Enum.NormalId.Front, "Elevator Exit", Color3.fromRGB(160, 220, 170), Color3.fromRGB(16, 28, 22))
+	local lastCall = WorldKit.part(floor, "LastCall", Vector3.new(4.6, 1.1, 0.1), CFrame.new(-3.4, 6.4, 16.4), Color3.fromRGB(42, 28, 22), Enum.Material.Metal, { CanCollide = false })
+	WorldKit.surfaceText(lastCall, Enum.NormalId.Front, "Take more, or extract", Color3.fromRGB(232, 196, 140), Color3.fromRGB(28, 18, 14))
+	local note = WorldKit.part(floor, "DeskNote", Vector3.new(1.3, 0.04, 0.9), CFrame.new(16.4, 1.48, 60.2), Color3.fromRGB(206, 196, 168), Enum.Material.Cardboard, { CanCollide = false })
+	WorldKit.surfaceText(note, Enum.NormalId.Top, "Still on shift", Color3.fromRGB(62, 48, 36), Color3.fromRGB(206, 196, 168))
 
 	for _, pos in ipairs({ Vector3.new(3, 0, 42), Vector3.new(-8, 0, 62), Vector3.new(32, 0, 88) }) do
 		WorldKit.part(floor, "Rubble", Vector3.new(1.8, 0.45, 1.3), CFrame.new(pos + Vector3.new(0, top + 0.22, 0)) * CFrame.Angles(0, 0.5, 0.08), Color3.fromRGB(124, 116, 104), Enum.Material.Concrete, { CanCollide = false })

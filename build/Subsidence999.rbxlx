@@ -20,7 +20,7 @@
         <B>0.22</B>
       </Color3>
       <float name="EnvironmentDiffuseScale">0.28</float>
-      <float name="EnvironmentSpecularScale">0.16</float>
+      <float name="EnvironmentSpecularScale">0.24</float>
       <float name="ExposureCompensation">0</float>
       <Color3 name="FogColor">
         <R>0.14</R>
@@ -1030,6 +1030,9 @@ LocaleData.Rows = {
 	{ "msg.payoutEach", "Each player received ", "每人获得 ", "每人獲得 ", "各プレイヤーは ", "각 플레이어는 ", "Cada jugador recibió ", "Cada jogador recebeu ", "Chaque joueur a reçu ", "Jeder Spieler erhielt ", "Каждый игрок получил ", "Setiap pemain menerima ", "ผู้เล่นแต่ละคนได้ ", "Mỗi người chơi nhận ", "Her oyuncu ", "Każdy gracz otrzymał ", "Ogni giocatore ha ricevuto ", "हर खिलाड़ी को मिले ", "حصل كل لاعب على " },
 	{ "msg.payoutEachEnd", " points.", " 积分。", " 積分。", " ポイントを得た。", " 포인트를 받았습니다.", " puntos.", " pontos.", " points.", " Punkte.", " очков.", " poin.", " แต้ม", " điểm.", " puan aldı.", " punktów.", " punti.", " अंक।", " نقطة." },
 	{ "msg.costs", " costs ", " 需要 ", " 需要 ", " は ", " 가격 ", " cuesta ", " custa ", " coûte ", " kostet ", " стоит ", " berharga ", " ราคา ", " giá ", " fiyatı ", " kosztuje ", " costa ", " की कीमत ", " تكلفته " },
+	{ "msg.collapseChoice", "The floor is failing. Grab what you can, or return and extract.", "楼层正在崩塌。能拿就拿，或者回去撤离。", "樓層正在崩塌。能拿就拿，或者回去撤離。", "フロアが崩れ始めている。取れるだけ取るか、戻って脱出せよ。", "층이 무너지고 있습니다. 더 챙기거나 돌아가 탈출하세요.", "La planta se derrumba. Coge lo que puedas o vuelve y extrae.", "O andar está falhando. Pegue o que puder ou volte e extraia.", "L'étage cède. Prenez ce que vous pouvez, ou revenez et extrayez.", "Die Etage bricht. Nimm, was du kannst, oder kehre zurück und evakuiere.", "Этаж рушится. Берите что успеете или возвращайтесь и эвакуируйтесь.", "Lantai mulai runtuh. Ambil yang bisa, atau kembali dan evakuasi.", "ชั้นกำลังพัง หยิบเท่าที่ไหว หรือกลับไปอพยพ", "Tầng đang sập. Lấy những gì lấy được, hoặc quay lại và thoát.", "Kat çöküyor. Alabildiğini al ya da dön ve tahliye ol.", "Piętro się wali. Bierz, co możesz, albo wróć i ewakuuj się.", "Il piano sta cedendo. Prendi ciò che puoi, oppure torna ed estrai.", "मंजिल ढह रही है। जो ले सकें लें, या लौटकर निकालें।", "الطابق ينهار. خذ ما تستطيع، أو عد وأخلِ." },
+	{ "world.lastCall", "Take more, or extract", "再拿一些，或撤离", "再拿一些，或撤離", "さらに取るか、脱出するか", "더 챙기거나 탈출", "Coge más, o extrae", "Pegue mais, ou extraia", "Prenez-en plus, ou extrayez", "Nimm mehr, oder evakuiere", "Берите ещё или эвакуируйтесь", "Ambil lagi, atau evakuasi", "หยิบเพิ่ม หรืออพยพ", "Lấy thêm, hoặc thoát", "Daha al, ya da tahliye ol", "Weź więcej albo ewakuuj się", "Prendi altro, o estrai", "और लें, या निकालें", "خذ المزيد، أو أخلِ" },
+	{ "world.stillShift", "Still on shift", "仍在值班", "仍在值班", "まだ勤務中", "아직 근무 중", "Sigue de turno", "Ainda de plantão", "Toujours de service", "Noch im Dienst", "Всё ещё на смене", "Masih bertugas", "ยังเข้าเวร", "Vẫn đang trực", "Hâlâ görevde", "Wciąż na zmianie", "Ancora in turno", "अभी भी ड्यूटी पर", "ما زال في المناوبة" },
 	{ "msg.costsEnd", " points. Open the character shop to buy this character.", " 积分。打开职业商店购买。", " 積分。打開職業商店購買。", " ポイントです。ショップで購入してください。", " 포인트입니다. 상점에서 구매하세요.", " puntos. Abre la tienda para comprarlo.", " pontos. Abra a loja para comprar.", " points. Ouvrez la boutique pour l'acheter.", " Punkte. Öffnen Sie den Shop zum Kauf.", " очков. Откройте магазин, чтобы купить.", " poin. Buka toko untuk membeli.", " แต้ม เปิดร้านเพื่อซื้อ", " điểm. Mở cửa hàng để mua.", " puan. Satın almak için dükkanı açın.", " punktów. Otwórz sklep, aby kupić.", " punti. Apri il negozio per acquistarlo.", " अंक। खरीदने के लिए शॉप खोलें।", " نقطة. افتح المتجر للشراء." },
 }
 
@@ -2275,11 +2278,11 @@ function ElevatorSystem.build(parent: Instance)
 
 	lever = WorldKit.part(cabin, "Lever", Vector3.new(0.4, 1.6, 0.4), CFrame.new(5.6, 3.6, -13.6), Color3.fromRGB(180, 48, 36), Enum.Material.Metal)
 	WorldKit.part(cabin, "Panel", Vector3.new(1.6, 2.4, 0.2), CFrame.new(5.6, 5.4, -14.9), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
-	WorldKit.billboard(lever, "Pull the lever", Color3.fromRGB(255, 210, 120), Vector2.new(280, 64))
+	WorldKit.billboard(lever, "Pull the lever", Color3.fromRGB(255, 210, 120), Vector2.new(4.2, 1.2))
 
 	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(214, 218, 200), Enum.Material.SmoothPlastic)
-	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 0.62, 18)
-	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(226, 230, 210), 0.48, 16, 72)
+	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 0.95, 20)
+	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(226, 230, 210), 0.72, 18, 76)
 	lamp:SetAttribute("Flicker", true)
 
 	local status = WorldKit.part(cabin, "StatusPlate", Vector3.new(4.6, 1.4, 0.12), CFrame.new(-4.4, 7.2, -15.05), Color3.fromRGB(10, 12, 14), Enum.Material.Metal)
@@ -2713,7 +2716,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	local column = WorldKit.part(floor, "SupportColumn", Vector3.new(2.2, 12.4, 2.2), CFrame.new(34, 6.3, 86), Color3.fromRGB(120, 112, 100), Enum.Material.Concrete)
 	column:SetAttribute("SupportColumn", true)
 	column:SetAttribute("Broken", false)
-	WorldKit.billboard(column, "Support column", Color3.fromRGB(255, 170, 90), Vector2.new(280, 64))
+	WorldKit.billboard(column, "Support column", Color3.fromRGB(255, 170, 90), Vector2.new(4.4, 1.2))
 	WorldKit.pointLight(column, Color3.fromRGB(180, 90, 40), 0.45, 10)
 	ceilingLamp(floor, 34, 86, false)
 
@@ -2857,13 +2860,17 @@ local function bag(player: Player)
 end
 
 function KarmaSystem.ensure(player: Player)
-	bag(player)
+	local row = bag(player)
+	player:SetAttribute("Humanity", row.Humanity)
+	player:SetAttribute("Corruption", row.Corruption)
+	player:SetAttribute("Chaos", row.Chaos)
 end
 
 function KarmaSystem.add(player: Player, key: string, amount: number)
 	local row = bag(player)
 	if key == "Humanity" or key == "Corruption" or key == "Chaos" then
 		row[key] = math.clamp(row[key] + amount, 0, 100)
+		player:SetAttribute(key, row[key])
 	end
 end
 
@@ -2981,7 +2988,7 @@ function LootSystem.spawn(itemId: string, position: Vector3): Model?
 	dressLoot(model, body, item.id)
 	local glow = WorldKit.pointLight(body, colorOf(item), 0.28, 5)
 	glow.Shadows = false
-	local label = WorldKit.billboard(body, item.name, Color3.fromRGB(230, 220, 190), Vector2.new(260, 56))
+	local label = WorldKit.billboard(body, item.name, Color3.fromRGB(230, 220, 190), Vector2.new(3.6, 1.1))
 	label.MaxDistance = 16
 	label.AlwaysOnTop = false
 	model.PrimaryPart = body
@@ -3583,11 +3590,11 @@ function MatchService.build(parent: Instance)
 		pad.CFrame = CFrame.new(circle.x, 0.12, circle.z) * CFrame.Angles(0, 0, math.rad(90))
 		pad.Reflectance = 0
 		pad:SetAttribute("MatchCircle", circle.id)
-		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(190, 230, 220), Vector2.new(400, 96))
-		labelGui.StudsOffset = Vector3.new(0, 2.8, 0)
-		labelGui.MaxDistance = 32
+		local labelGui = WorldKit.billboard(pad, "Enter a circle to create a room", Color3.fromRGB(190, 230, 220), Vector2.new(6.4, 1.8))
+		labelGui.StudsOffset = Vector3.new(0, 2.6, 0)
+		labelGui.MaxDistance = 26
 		labelGui.AlwaysOnTop = false
-		WorldKit.pointLight(pad, Color3.fromRGB(90, 180, 160), 0.12, 6)
+		WorldKit.pointLight(pad, Color3.fromRGB(90, 180, 160), 0.26, 8)
 		pads[circle.id] = pad
 	end
 end
@@ -4121,7 +4128,7 @@ function RaidSystem.beginCollapse()
 		return
 	end
 	collapseStartedAt = os.clock()
-	GameState.setPhase("CollapseWarning", "The structure is failing. Return to the elevator and pull the lever.")
+	GameState.setPhase("CollapseWarning", "The floor is failing. Grab what you can, or return and extract.")
 	GameState.set("Timer", Constants.CollapseSeconds)
 	FloorGenSystem.setEmergency(true)
 	WorldService.applyRaidMood(true)
@@ -4394,6 +4401,10 @@ function SetDress.floor(floor: Model)
 	WorldKit.surfaceText(sign, Enum.NormalId.Front, "Office Floor  01", Color3.fromRGB(180, 210, 190), Color3.fromRGB(24, 28, 26))
 	local exit = WorldKit.part(floor, "ExitPlate", Vector3.new(2.6, 0.55, 0.08), CFrame.new(0, 8.4, 2.3), Color3.fromRGB(28, 48, 36), Enum.Material.Metal, { CanCollide = false })
 	WorldKit.surfaceText(exit, Enum.NormalId.Front, "Elevator Exit", Color3.fromRGB(160, 220, 170), Color3.fromRGB(16, 28, 22))
+	local lastCall = WorldKit.part(floor, "LastCall", Vector3.new(4.6, 1.1, 0.1), CFrame.new(-3.4, 6.4, 16.4), Color3.fromRGB(42, 28, 22), Enum.Material.Metal, { CanCollide = false })
+	WorldKit.surfaceText(lastCall, Enum.NormalId.Front, "Take more, or extract", Color3.fromRGB(232, 196, 140), Color3.fromRGB(28, 18, 14))
+	local note = WorldKit.part(floor, "DeskNote", Vector3.new(1.3, 0.04, 0.9), CFrame.new(16.4, 1.48, 60.2), Color3.fromRGB(206, 196, 168), Enum.Material.Cardboard, { CanCollide = false })
+	WorldKit.surfaceText(note, Enum.NormalId.Top, "Still on shift", Color3.fromRGB(62, 48, 36), Color3.fromRGB(206, 196, 168))
 
 	for _, pos in ipairs({ Vector3.new(3, 0, 42), Vector3.new(-8, 0, 62), Vector3.new(32, 0, 88) }) do
 		WorldKit.part(floor, "Rubble", Vector3.new(1.8, 0.45, 1.3), CFrame.new(pos + Vector3.new(0, top + 0.22, 0)) * CFrame.Angles(0, 0.5, 0.08), Color3.fromRGB(124, 116, 104), Enum.Material.Concrete, { CanCollide = false })
@@ -4657,7 +4668,8 @@ end
 function WorldKit.billboard(parent: BasePart, text: string, color: Color3, size: Vector2?)
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "Label"
-	gui.Size = UDim2.fromOffset((size and size.X) or 360, (size and size.Y) or 88)
+	-- BillboardGui scale is in studs, so labels stay in the world instead of filling the screen.
+	gui.Size = UDim2.fromScale((size and size.X) or 6, (size and size.Y) or 1.5)
 	gui.StudsOffset = Vector3.new(0, parent.Size.Y * 0.5 + 1.4, 0)
 	gui.AlwaysOnTop = false
 	gui.MaxDistance = 36
@@ -4677,8 +4689,8 @@ function WorldKit.billboard(parent: BasePart, text: string, color: Color3, size:
 	label.TextStrokeTransparency = 0.28
 	label.Parent = gui
 	local limit = Instance.new("UITextSizeConstraint")
-	limit.MaxTextSize = 20
-	limit.MinTextSize = 11
+	limit.MaxTextSize = 28
+	limit.MinTextSize = 10
 	limit.Parent = label
 	return gui
 end
@@ -4698,6 +4710,8 @@ function WorldKit.surfaceText(part: BasePart, face: Enum.NormalId, text: string,
 	label.AutoLocalize = string.find(text, "SUBSIDENCE", 1, true) == nil and text ~= "THE RIG"
 	label.TextColor3 = color
 	label.TextScaled = true
+	label.TextWrapped = true
+	label.TextTruncate = Enum.TextTruncate.None
 	label.Parent = gui
 	return gui
 end
@@ -4781,7 +4795,7 @@ local function lighting()
 	Lighting.ColorShift_Bottom = Color3.fromRGB(8, 8, 10)
 	Lighting.EnvironmentDiffuseScale = 0.28
 	-- Specular stays below the previous 0.72 so lobby stone and avatars do not wash white.
-	Lighting.EnvironmentSpecularScale = 0.16
+	Lighting.EnvironmentSpecularScale = 0.24
 	Lighting.FogColor = Color3.fromRGB(36, 40, 44)
 	Lighting.FogStart = 8
 	Lighting.FogEnd = 96
@@ -4902,7 +4916,7 @@ function WorldService.buildLobby()
 	-- Windows with night city hint
 	for i = -2, 2 do
 		local glass = WorldKit.part(lobby, "Window", Vector3.new(4.2, 5.5, 0.2), CFrame.new(i * 6.5, 8.2, -51.4), Color3.fromRGB(40, 55, 70), Enum.Material.Glass, { Transparency = 0.45 })
-		WorldKit.pointLight(glass, Color3.fromRGB(80, 110, 140), 0.18, 8)
+		WorldKit.pointLight(glass, Color3.fromRGB(80, 110, 140), 0.32, 12)
 	end
 
 	-- Class pads
@@ -4915,23 +4929,33 @@ function WorldService.buildLobby()
 	for _, info in ipairs(classes) do
 		local pad = WorldKit.part(lobby, "Class_" .. info.id, Vector3.new(5, 0.25, 5), CFrame.new(info.x, 0.15, -40), Color3.fromRGB(32, 48, 52), Enum.Material.Metal)
 		pad:SetAttribute("ClassId", info.id)
-		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(180, 220, 210), Vector2.new(280, 64))
-		classLabel.StudsOffset = Vector3.new(0, 3.4, 0)
-		classLabel.MaxDistance = 16
-		WorldKit.pointLight(pad, Color3.fromRGB(70, 140, 130), 0.16, 6)
+		local classLabel = WorldKit.billboard(pad, info.label, Color3.fromRGB(180, 220, 210), Vector2.new(5.2, 1.35))
+		classLabel.StudsOffset = Vector3.new(0, 3.2, 0)
+		classLabel.MaxDistance = 22
+		WorldKit.pointLight(pad, Color3.fromRGB(70, 140, 130), 0.28, 8)
 	end
 
 	local ready = WorldKit.part(lobby, "ReadyConsole", Vector3.new(2.2, 3.2, 1.2), CFrame.new(0, 1.6, -20), Color3.fromRGB(28, 32, 34), Enum.Material.Metal)
 	ready:SetAttribute("ReadyConsole", true)
 	WorldKit.surfaceText(ready, Enum.NormalId.Front, "ROOMS", Color3.fromRGB(140, 230, 170), Color3.fromRGB(8, 12, 10))
-	WorldKit.billboard(ready, "Enter a circle to create a room", Color3.fromRGB(180, 255, 200), Vector2.new(400, 96))
+	local readyLabel = WorldKit.billboard(ready, "Enter a circle to create a room", Color3.fromRGB(180, 255, 200), Vector2.new(7.4, 1.8))
+	readyLabel.StudsOffset = Vector3.new(0, 3.1, 0)
+	readyLabel.MaxDistance = 24
 
-	-- Lobby lights. SmoothPlastic fixtures keep the dusk hall without Neon blowout on avatars.
+	-- Readable dusk hall. SmoothPlastic fixtures avoid the Neon wash, and the lamps stay bright enough to see the room.
 	for _, x in ipairs({ -16, 0, 16 }) do
 		local fixture = WorldKit.part(lobby, "LobbyLamp", Vector3.new(5.2, 0.28, 0.7), CFrame.new(x, 15.6, -34), Color3.fromRGB(214, 204, 176), Enum.Material.SmoothPlastic)
 		fixture:SetAttribute("Flicker", true)
-		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), 0.38, 20)
-		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), 0.28, 16, 64)
+		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), 1.05, 32)
+		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), 0.82, 26, 76)
+	end
+	for _, pos in ipairs({ Vector3.new(-10, 7, -30), Vector3.new(10, 7, -30), Vector3.new(0, 6, -42) }) do
+		local fill = WorldKit.part(lobby, "LobbyFill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(pos), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
+			Transparency = 1,
+			CanCollide = false,
+		})
+		local light = WorldKit.pointLight(fill, Color3.fromRGB(214, 206, 186), 0.42, 22)
+		light.Shadows = false
 	end
 
 	-- Rain sheets outside back windows
@@ -5174,14 +5198,13 @@ local Workspace = game:GetService("Workspace")
 
 local CameraController = {}
 
-local CLEARANCE = 1.35
-local MIN_DISTANCE = 0.85
+local CLEARANCE = 1.15
+local MIN_DISTANCE = 3.1
 
 local function cameraParams(ignore: { Instance }): RaycastParams
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = ignore
-	-- CorrPanel and other dressing are CanCollide false, and the camera must still stop on them.
 	params.RespectCanCollide = false
 	return params
 end
@@ -5214,15 +5237,13 @@ local function castDistance(origin: Vector3, delta: Vector3, ignore: { Instance 
 	local params = cameraParams(ignore)
 	local direction = delta.Unit * distance
 	local nearest: number? = nil
-
 	local function consider(hit: RaycastResult?)
 		if hit and hit.Instance and hit.Instance:IsA("BasePart") and isCameraBlocker(hit.Instance) then
 			nearest = if nearest then math.min(nearest, hit.Distance) else hit.Distance
 		end
 	end
-
 	local ok, sphereHit = pcall(function()
-		return Workspace:Spherecast(origin, 0.55, direction, params)
+		return Workspace:Spherecast(origin, 0.45, direction, params)
 	end)
 	if ok then
 		consider(sphereHit)
@@ -5232,7 +5253,7 @@ local function castDistance(origin: Vector3, delta: Vector3, ignore: { Instance 
 end
 
 local function cameraBlocked(position: Vector3, ignore: { Instance }): boolean
-	local parts = Workspace:GetPartBoundsInBox(CFrame.new(position), Vector3.new(1.7, 1.7, 1.7), overlapParams(ignore))
+	local parts = Workspace:GetPartBoundsInBox(CFrame.new(position), Vector3.new(1.35, 1.35, 1.35), overlapParams(ignore))
 	for _, part in ipairs(parts) do
 		if part:IsA("BasePart") and isCameraBlocker(part) then
 			return true
@@ -5241,44 +5262,51 @@ local function cameraBlocked(position: Vector3, ignore: { Instance }): boolean
 	return false
 end
 
-local function pullCamera(origin: Vector3, desired: Vector3, ignore: { Instance }): Vector3
+local function inCorridor(root: BasePart): boolean
+	local p = root.Position
+	return p.Z > 14 and p.Z < 74 and math.abs(p.X) < 7
+end
+
+local function clampCorridor(position: Vector3, root: BasePart): Vector3
+	if not inCorridor(root) then
+		return position
+	end
+	return Vector3.new(math.clamp(position.X, -4.05, 4.05), math.clamp(position.Y, 2.2, 10.5), position.Z)
+end
+
+local function pullCamera(origin: Vector3, desired: Vector3, ignore: { Instance }, root: BasePart): Vector3
 	local delta = desired - origin
 	local distance = delta.Magnitude
 	if distance < 0.2 then
-		return origin
+		return origin + Vector3.new(0, 0.4, 3.1)
 	end
 	local unit = delta.Unit
 	local nearest = distance
-	local samples = {
-		Vector3.zero,
-		Vector3.new(0.5, 0, 0),
-		Vector3.new(-0.5, 0, 0),
-		Vector3.new(0, 0.45, 0),
-		Vector3.new(0, -0.4, 0),
-		Vector3.new(0.4, 0.3, 0),
-		Vector3.new(-0.4, 0.3, 0),
-		Vector3.new(0.4, -0.25, 0),
-		Vector3.new(-0.4, -0.25, 0),
-	}
-	for _, sample in ipairs(samples) do
-		local sampleOrigin = origin + sample
-		local hitDistance = castDistance(sampleOrigin, desired - sampleOrigin, ignore)
-		if hitDistance then
-			nearest = math.min(nearest, hitDistance)
-		end
+	local hitDistance = castDistance(origin, delta, ignore)
+	if hitDistance then
+		nearest = math.min(nearest, hitDistance)
 	end
-	-- Stay in front of the hit. A floor of 1.4 studs previously overshot a close wall.
-	local safe = math.clamp(nearest - CLEARANCE, MIN_DISTANCE, distance)
-	local position = origin + unit * safe
-	for _ = 1, 12 do
-		if not cameraBlocked(position, ignore) then
-			break
-		end
-		safe = math.max(MIN_DISTANCE, safe - 0.28)
-		position = origin + unit * safe
-	end
+	local safe = math.clamp(nearest - CLEARANCE, MIN_DISTANCE, math.max(distance, MIN_DISTANCE))
+	local position = clampCorridor(origin + unit * safe, root)
 	if cameraBlocked(position, ignore) then
-		position = origin + unit * MIN_DISTANCE
+		local candidates = {
+			position + Vector3.new(0, 1.1, 0),
+			origin + Vector3.new(0, 1.4, 0) + unit * MIN_DISTANCE,
+			origin + Vector3.new(-unit.Z, 0.8, unit.X) * 1.6 + unit * MIN_DISTANCE,
+			origin + Vector3.new(unit.Z, 0.8, -unit.X) * 1.6 + unit * MIN_DISTANCE,
+			origin + Vector3.new(0, 2.2, 0),
+		}
+		for _, candidate in ipairs(candidates) do
+			local placed = clampCorridor(candidate, root)
+			if (placed - origin).Magnitude >= 2.6 and not cameraBlocked(placed, ignore) then
+				return placed
+			end
+		end
+		-- Stay outside the character even if the corridor is tight.
+		position = clampCorridor(origin + Vector3.new(0, 1.6, 0) - Vector3.new(unit.X, 0, unit.Z) * MIN_DISTANCE, root)
+	end
+	if (position - origin).Magnitude < 2.6 then
+		position = clampCorridor(origin + unit * MIN_DISTANCE + Vector3.new(0, 0.6, 0), root)
 	end
 	return position
 end
@@ -5324,18 +5352,17 @@ function CameraController.start()
 			shake = 0.11
 		end
 		local t = os.clock()
-		local offset = CFrame.new(0.22 + sway * 0.15, 0.16 + lift, 0)
+		local offset = CFrame.new(0.18 + sway * 0.12, 0.22 + lift, 0)
 			* CFrame.Angles(0, 0, math.rad(sway * 1.2))
 		if shake > 0 then
 			offset *= CFrame.new(math.sin(t * 21) * shake, math.cos(t * 17) * shake * 0.7, 0)
 		end
 		local shifted = camera.CFrame * offset
 		if root and root:IsA("BasePart") and character then
-			local origin = root.Position + Vector3.new(0, 1.6, 0)
+			local origin = root.Position + Vector3.new(0, 1.55, 0)
 			local ignore = { character }
-			local safePos = pullCamera(origin, shifted.Position, ignore)
-			safePos = pullCamera(origin, safePos, ignore)
-			shifted = CFrame.new(safePos) * (shifted - shifted.Position)
+			local safePos = pullCamera(origin, shifted.Position, ignore, root)
+			shifted = CFrame.new(safePos) * (camera.CFrame - camera.CFrame.Position)
 		end
 		camera.CFrame = shifted
 	end)
@@ -5527,8 +5554,8 @@ local function meter(parent, name, caption, y, color)
 	local wrap = Instance.new("Frame")
 	wrap.Name = name
 	wrap.BackgroundTransparency = 1
-	wrap.Size = UDim2.new(1, 0, 0, 24)
-	wrap.Position = UDim2.fromOffset(0, y)
+	wrap.Size = UDim2.new(1, -20, 0, 24)
+	wrap.Position = UDim2.fromOffset(16, y)
 	wrap.ZIndex = 3
 	wrap.Parent = parent
 	label(wrap, "Caption", caption, UDim2.new(0.32, 0, 1, 0), UDim2.fromScale(0, 0), false, 14)
@@ -5608,14 +5635,14 @@ function HudController.start()
 	end)
 
 	local top = panel(gui, "Top", UDim2.fromOffset(420, 108), UDim2.new(0.5, -210, 0, topInset))
-	local title = label(top, "Title", "SUBSIDENCE 999", UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, 0), true, 18)
+	local title = label(top, "Title", "SUBSIDENCE 999", UDim2.new(1, -20, 0, 22), UDim2.fromOffset(16, 4), true, 18)
 	title.TextColor3 = Color3.fromRGB(226, 206, 154)
 	title.AutoLocalize = false
-	label(top, "Phase", "", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 28), false, 15)
-	label(top, "Timer", "", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 50), true, 15)
+	label(top, "Phase", "", UDim2.new(1, -20, 0, 18), UDim2.fromOffset(16, 32), false, 15)
+	label(top, "Timer", "", UDim2.new(1, -20, 0, 18), UDim2.fromOffset(16, 54), true, 15)
 
 	local left = panel(gui, "Rig", UDim2.fromOffset(268, 168), UDim2.new(0, 12, 1, -186))
-	local rigHead = label(left, "Head", "THE RIG", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 0), true, 14)
+	local rigHead = label(left, "Head", "THE RIG", UDim2.new(1, -20, 0, 18), UDim2.fromOffset(16, 2), true, 14)
 	rigHead.AutoLocalize = false
 	meter(left, "Power", Locale.source("ui.power"), 28, Color3.fromRGB(120, 196, 150))
 	meter(left, "Load", Locale.source("ui.load"), 54, Color3.fromRGB(214, 176, 86))
@@ -5623,25 +5650,25 @@ function HudController.start()
 	meter(left, "Stability", Locale.source("ui.stability"), 106, Color3.fromRGB(120, 168, 196))
 
 	local right = panel(gui, "Raid", UDim2.fromOffset(228, 128), UDim2.new(0, 292, 1, -176))
-	label(right, "Points", "", UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 0), true, 16)
-	label(right, "Exits", "", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 26), false, 14)
-	label(right, "Carry", "", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 48), false, 14)
-	label(right, "Class", "", UDim2.new(1, 0, 0, 18), UDim2.fromOffset(0, 70), false, 14)
+	label(right, "Points", "", UDim2.new(1, -22, 0, 20), UDim2.fromOffset(16, 4), true, 16)
+	label(right, "Exits", "", UDim2.new(1, -22, 0, 18), UDim2.fromOffset(16, 28), false, 14)
+	label(right, "Carry", "", UDim2.new(1, -22, 0, 18), UDim2.fromOffset(16, 50), false, 14)
+	label(right, "Class", "", UDim2.new(1, -22, 0, 18), UDim2.fromOffset(16, 72), false, 14)
 
-	local msg = label(gui, "Message", "", UDim2.new(0.78, 0, 0, 64), UDim2.new(0.11, 0, 0, 118), false, 16)
+	local msg = label(gui, "Message", "", UDim2.new(0.7, 0, 0, 72), UDim2.new(0.15, 0, 0, 124), false, 16)
 	msg.TextXAlignment = Enum.TextXAlignment.Center
 	msg.TextYAlignment = Enum.TextYAlignment.Top
 	msg.TextWrapped = true
 	msg.TextTruncate = Enum.TextTruncate.None
 	msg.TextColor3 = Color3.fromRGB(236, 226, 196)
-	msg.TextStrokeTransparency = 0.45
+	msg.TextStrokeTransparency = 0.35
 
-	local shopBtn = button(gui, "ShopOpen", Locale.source("ui.shop"), UDim2.fromOffset(148, 42), UDim2.new(0, 12, 0, topInset + 116), Color3.fromRGB(42, 52, 48))
+	local shopBtn = button(gui, "ShopOpen", Locale.source("ui.shop"), UDim2.fromOffset(156, 42), UDim2.new(1, -176, 1, -176), Color3.fromRGB(42, 52, 48))
 
 	local room = panel(gui, "Room", UDim2.fromOffset(340, 268), UDim2.new(1, -360, 1, -284))
 	setShown(room, false)
-	label(room, "Head", Locale.source("ui.room"), UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, 0), true, 18).TextXAlignment = Enum.TextXAlignment.Center
-	local roomBody = label(room, "Body", "", UDim2.new(1, 0, 0, 44), UDim2.fromOffset(0, 28), false, 14)
+	label(room, "Head", Locale.source("ui.room"), UDim2.new(1, -24, 0, 22), UDim2.fromOffset(16, 2), true, 18).TextXAlignment = Enum.TextXAlignment.Center
+	local roomBody = label(room, "Body", "", UDim2.new(1, -24, 0, 44), UDim2.fromOffset(16, 30), false, 14)
 	roomBody.TextXAlignment = Enum.TextXAlignment.Center
 	roomBody.AutoLocalize = false
 	local capLabel = label(room, "Cap", Locale.source("ui.capacity"), UDim2.new(1, 0, 0, 16), UDim2.fromOffset(0, 76), false, 13)
@@ -5664,8 +5691,8 @@ function HudController.start()
 
 	local shop = panel(gui, "Shop", UDim2.fromOffset(360, 348), UDim2.new(0.5, -180, 0.5, -174))
 	setShown(shop, false)
-	label(shop, "Head", Locale.source("ui.shop"), UDim2.new(1, 0, 0, 24), UDim2.fromOffset(0, 0), true, 18).TextXAlignment = Enum.TextXAlignment.Center
-	local shopNote = label(shop, "Note", "", UDim2.new(1, 0, 0, 36), UDim2.fromOffset(0, 28), false, 14)
+	label(shop, "Head", Locale.source("ui.shop"), UDim2.new(1, -24, 0, 24), UDim2.fromOffset(16, 2), true, 18).TextXAlignment = Enum.TextXAlignment.Center
+	local shopNote = label(shop, "Note", "", UDim2.new(1, -28, 0, 40), UDim2.fromOffset(18, 30), false, 14)
 	shopNote.TextXAlignment = Enum.TextXAlignment.Center
 	shopNote.TextWrapped = true
 	for index, classId in ipairs(ClassConfig.Order) do
@@ -5718,41 +5745,48 @@ function HudController.start()
 		local view = if camera then camera.ViewportSize else Vector2.new(1280, 720)
 		local phone = view.X < 900 or view.Y < 520
 		if phone then
-			top.Size = UDim2.fromOffset(268, 88)
-			top.Position = UDim2.new(0.5, -134, 0, 6)
-			right.Size = UDim2.fromOffset(176, 100)
-			local rigTop = view.Y - 168
-			local pointsY = math.max(108, rigTop - 108)
+			top.Size = UDim2.fromOffset(280, 92)
+			top.Position = UDim2.new(0.5, -140, 0, 6)
+			msg.Position = UDim2.new(0.05, 0, 0, 102)
+			msg.Size = UDim2.new(0.9, 0, 0, 58)
+			msg.TextSize = 15
+			local pointsH = 96
+			local rigH = 120
+			left.Size = UDim2.fromOffset(210, rigH)
+			left.Position = UDim2.new(0, 8, 1, -(rigH + 8))
+			right.Size = UDim2.fromOffset(210, pointsH)
+			local rigTop = view.Y - rigH - 8
+			local pointsY = math.max(164, rigTop - pointsH - 8)
 			right.Position = UDim2.fromOffset(8, pointsY)
-			left.Size = UDim2.fromOffset(196, 156)
-			left.Position = UDim2.new(0, 8, 1, -168)
-			shopBtn.Size = UDim2.fromOffset(132, 44)
-			shopBtn.Position = UDim2.new(1, -148, 0, 100)
+			shopBtn.Size = UDim2.fromOffset(140, 44)
+			shopBtn.Position = UDim2.new(0.5, -70, 1, if room.Visible then -304 else -56)
 			room.Size = UDim2.fromOffset(280, 236)
 			room.Position = UDim2.new(0.5, -140, 1, -252)
 			shop.Size = UDim2.fromOffset(300, 320)
 			shop.Position = UDim2.new(0.5, -150, 0.5, -160)
 			overlay.Size = UDim2.fromOffset(300, 220)
 			overlay.Position = UDim2.new(0.5, -150, 0.5, -110)
-			msg.Position = UDim2.new(0.08, 0, 0, 98)
-			msg.Size = UDim2.new(0.84, 0, 0, 60)
 		else
 			top.Size = UDim2.fromOffset(420, 108)
 			top.Position = UDim2.new(0.5, -210, 0, topInset)
-			right.Size = UDim2.fromOffset(228, 128)
+			right.Size = UDim2.fromOffset(240, 128)
 			right.Position = UDim2.new(0, 292, 1, -176)
 			left.Size = UDim2.fromOffset(268, 168)
 			left.Position = UDim2.new(0, 12, 1, -186)
-			shopBtn.Size = UDim2.fromOffset(148, 42)
-			shopBtn.Position = UDim2.new(0, 12, 0, topInset + 116)
+			shopBtn.Size = UDim2.fromOffset(156, 42)
+			shopBtn.Position = UDim2.new(1, -176, 1, -176)
 			room.Size = UDim2.fromOffset(340, 268)
 			room.Position = UDim2.new(1, -360, 1, -284)
 			shop.Size = UDim2.fromOffset(360, 348)
 			shop.Position = UDim2.new(0.5, -180, 0.5, -174)
 			overlay.Size = UDim2.fromOffset(420, 248)
 			overlay.Position = UDim2.new(0.5, -210, 0.5, -124)
-			msg.Position = UDim2.new(0.12, 0, 0, topInset + 116)
-			msg.Size = UDim2.new(0.76, 0, 0, 64)
+			msg.Position = UDim2.new(0.16, 0, 0, topInset + 120)
+			msg.Size = UDim2.new(0.68, 0, 0, 72)
+			msg.TextSize = 16
+		end
+		if room.Visible and not phone then
+			shopBtn.Position = UDim2.new(1, -176, 1, -340)
 		end
 	end
 	layout()

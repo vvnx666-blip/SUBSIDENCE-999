@@ -6,14 +6,13 @@ local Workspace = game:GetService("Workspace")
 
 local CameraController = {}
 
-local CLEARANCE = 1.35
-local MIN_DISTANCE = 0.85
+local CLEARANCE = 1.15
+local MIN_DISTANCE = 3.1
 
 local function cameraParams(ignore: { Instance }): RaycastParams
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = ignore
-	-- CorrPanel and other dressing are CanCollide false, and the camera must still stop on them.
 	params.RespectCanCollide = false
 	return params
 end
@@ -46,15 +45,13 @@ local function castDistance(origin: Vector3, delta: Vector3, ignore: { Instance 
 	local params = cameraParams(ignore)
 	local direction = delta.Unit * distance
 	local nearest: number? = nil
-
 	local function consider(hit: RaycastResult?)
 		if hit and hit.Instance and hit.Instance:IsA("BasePart") and isCameraBlocker(hit.Instance) then
 			nearest = if nearest then math.min(nearest, hit.Distance) else hit.Distance
 		end
 	end
-
 	local ok, sphereHit = pcall(function()
-		return Workspace:Spherecast(origin, 0.55, direction, params)
+		return Workspace:Spherecast(origin, 0.45, direction, params)
 	end)
 	if ok then
 		consider(sphereHit)
@@ -64,7 +61,7 @@ local function castDistance(origin: Vector3, delta: Vector3, ignore: { Instance 
 end
 
 local function cameraBlocked(position: Vector3, ignore: { Instance }): boolean
-	local parts = Workspace:GetPartBoundsInBox(CFrame.new(position), Vector3.new(1.7, 1.7, 1.7), overlapParams(ignore))
+	local parts = Workspace:GetPartBoundsInBox(CFrame.new(position), Vector3.new(1.35, 1.35, 1.35), overlapParams(ignore))
 	for _, part in ipairs(parts) do
 		if part:IsA("BasePart") and isCameraBlocker(part) then
 			return true
@@ -73,44 +70,51 @@ local function cameraBlocked(position: Vector3, ignore: { Instance }): boolean
 	return false
 end
 
-local function pullCamera(origin: Vector3, desired: Vector3, ignore: { Instance }): Vector3
+local function inCorridor(root: BasePart): boolean
+	local p = root.Position
+	return p.Z > 14 and p.Z < 74 and math.abs(p.X) < 7
+end
+
+local function clampCorridor(position: Vector3, root: BasePart): Vector3
+	if not inCorridor(root) then
+		return position
+	end
+	return Vector3.new(math.clamp(position.X, -4.05, 4.05), math.clamp(position.Y, 2.2, 10.5), position.Z)
+end
+
+local function pullCamera(origin: Vector3, desired: Vector3, ignore: { Instance }, root: BasePart): Vector3
 	local delta = desired - origin
 	local distance = delta.Magnitude
 	if distance < 0.2 then
-		return origin
+		return origin + Vector3.new(0, 0.4, 3.1)
 	end
 	local unit = delta.Unit
 	local nearest = distance
-	local samples = {
-		Vector3.zero,
-		Vector3.new(0.5, 0, 0),
-		Vector3.new(-0.5, 0, 0),
-		Vector3.new(0, 0.45, 0),
-		Vector3.new(0, -0.4, 0),
-		Vector3.new(0.4, 0.3, 0),
-		Vector3.new(-0.4, 0.3, 0),
-		Vector3.new(0.4, -0.25, 0),
-		Vector3.new(-0.4, -0.25, 0),
-	}
-	for _, sample in ipairs(samples) do
-		local sampleOrigin = origin + sample
-		local hitDistance = castDistance(sampleOrigin, desired - sampleOrigin, ignore)
-		if hitDistance then
-			nearest = math.min(nearest, hitDistance)
-		end
+	local hitDistance = castDistance(origin, delta, ignore)
+	if hitDistance then
+		nearest = math.min(nearest, hitDistance)
 	end
-	-- Stay in front of the hit. A floor of 1.4 studs previously overshot a close wall.
-	local safe = math.clamp(nearest - CLEARANCE, MIN_DISTANCE, distance)
-	local position = origin + unit * safe
-	for _ = 1, 12 do
-		if not cameraBlocked(position, ignore) then
-			break
-		end
-		safe = math.max(MIN_DISTANCE, safe - 0.28)
-		position = origin + unit * safe
-	end
+	local safe = math.clamp(nearest - CLEARANCE, MIN_DISTANCE, math.max(distance, MIN_DISTANCE))
+	local position = clampCorridor(origin + unit * safe, root)
 	if cameraBlocked(position, ignore) then
-		position = origin + unit * MIN_DISTANCE
+		local candidates = {
+			position + Vector3.new(0, 1.1, 0),
+			origin + Vector3.new(0, 1.4, 0) + unit * MIN_DISTANCE,
+			origin + Vector3.new(-unit.Z, 0.8, unit.X) * 1.6 + unit * MIN_DISTANCE,
+			origin + Vector3.new(unit.Z, 0.8, -unit.X) * 1.6 + unit * MIN_DISTANCE,
+			origin + Vector3.new(0, 2.2, 0),
+		}
+		for _, candidate in ipairs(candidates) do
+			local placed = clampCorridor(candidate, root)
+			if (placed - origin).Magnitude >= 2.6 and not cameraBlocked(placed, ignore) then
+				return placed
+			end
+		end
+		-- Stay outside the character even if the corridor is tight.
+		position = clampCorridor(origin + Vector3.new(0, 1.6, 0) - Vector3.new(unit.X, 0, unit.Z) * MIN_DISTANCE, root)
+	end
+	if (position - origin).Magnitude < 2.6 then
+		position = clampCorridor(origin + unit * MIN_DISTANCE + Vector3.new(0, 0.6, 0), root)
 	end
 	return position
 end
@@ -156,18 +160,17 @@ function CameraController.start()
 			shake = 0.11
 		end
 		local t = os.clock()
-		local offset = CFrame.new(0.22 + sway * 0.15, 0.16 + lift, 0)
+		local offset = CFrame.new(0.18 + sway * 0.12, 0.22 + lift, 0)
 			* CFrame.Angles(0, 0, math.rad(sway * 1.2))
 		if shake > 0 then
 			offset *= CFrame.new(math.sin(t * 21) * shake, math.cos(t * 17) * shake * 0.7, 0)
 		end
 		local shifted = camera.CFrame * offset
 		if root and root:IsA("BasePart") and character then
-			local origin = root.Position + Vector3.new(0, 1.6, 0)
+			local origin = root.Position + Vector3.new(0, 1.55, 0)
 			local ignore = { character }
-			local safePos = pullCamera(origin, shifted.Position, ignore)
-			safePos = pullCamera(origin, safePos, ignore)
-			shifted = CFrame.new(safePos) * (shifted - shifted.Position)
+			local safePos = pullCamera(origin, shifted.Position, ignore, root)
+			shifted = CFrame.new(safePos) * (camera.CFrame - camera.CFrame.Position)
 		end
 		camera.CFrame = shifted
 	end)
