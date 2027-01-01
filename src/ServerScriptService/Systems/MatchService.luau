@@ -374,7 +374,7 @@ function MatchService.build(parent: Instance)
 		labelGui.MaxDistance = 8
 		labelGui:SetAttribute("UsePrompt", true)
 		labelGui.AlwaysOnTop = false
-		local light = WorldKit.pointLight(pad, Color3.fromRGB(110, 210, 190), 0.46, 10)
+		local light = WorldKit.pointLight(pad, Color3.fromRGB(110, 210, 190), 0.46, 7)
 		light.Shadows = false
 		pads[circle.id] = pad
 		pad:SetAttribute("FloatPhase", circle.id)

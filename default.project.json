@@ -51,35 +51,35 @@
         "ShadowSoftness": 0.18,
         "ExposureCompensation": 0.14,
         "FogColor": [0.125, 0.18, 0.188],
-        "FogStart": 6,
-        "FogEnd": 108
+        "FogStart": 8,
+        "FogEnd": 58
       },
       "Atmosphere": {
         "$className": "Atmosphere",
         "$properties": {
-          "Density": 0.5,
-          "Offset": 0.16,
+          "Density": 0.58,
+          "Offset": 0.18,
           "Color": [0.337, 0.439, 0.447],
           "Decay": [0.188, 0.243, 0.251],
-          "Glare": 0.08,
-          "Haze": 2.2
+          "Glare": 0.14,
+          "Haze": 3.1
         }
       },
       "ColorCorrection": {
         "$className": "ColorCorrectionEffect",
         "$properties": {
           "Brightness": -0.01,
-          "Contrast": 0.14,
-          "Saturation": 0.04,
-          "TintColor": [0.737, 0.847, 0.831]
+          "Contrast": 0.18,
+          "Saturation": 0.1,
+          "TintColor": [0.69, 0.839, 0.824]
         }
       },
       "Bloom": {
         "$className": "BloomEffect",
         "$properties": {
-          "Intensity": 0.28,
-          "Size": 40,
-          "Threshold": 1.05
+          "Intensity": 0.52,
+          "Size": 36,
+          "Threshold": 0.9
         }
       },
       "SunRays": {

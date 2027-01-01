@@ -23,9 +23,9 @@ local function ceilingLamp(parent: Instance, x: number, z: number, dead: boolean
 	local fixture = WorldKit.part(parent, "Fluoro", Vector3.new(4.4, 0.18, 0.55), CFrame.new(x, 12.15, z), if dead then Color3.fromRGB(70, 72, 68) else Color3.fromRGB(214, 196, 164), Enum.Material.SmoothPlastic)
 	if not dead then
 		fixture:SetAttribute("Flicker", math.random() < 0.35)
-		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(236, 214, 176), 1.35, 22, 72)
+		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(236, 214, 176), 1.05, 22, 72)
 		light.Shadows = true
-		WorldKit.pointLight(fixture, Color3.fromRGB(232, 210, 174), 0.85, 18)
+		WorldKit.pointLight(fixture, Color3.fromRGB(232, 210, 174), 0.62, 18)
 	end
 	return fixture
 end
@@ -279,12 +279,12 @@ function FloorGenSystem.build(floorIndex: number): Model
 		local light = WorldKit.pointLight(fill, Color3.fromRGB(220, 206, 180), 0.45, 20)
 		light.Shadows = false
 	end
-	for _, pos in ipairs({ Vector3.new(-3.2, 11.4, 22), Vector3.new(3.2, 11.4, 64) }) do
-		local sparkAnchor = WorldKit.part(floor, "SparkAnchor", Vector3.new(0.3, 0.3, 0.3), CFrame.new(pos), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
+	for _, pos in ipairs({ Vector3.new(0, 6.2, 18), Vector3.new(0, 6.2, 46) }) do
+		local sparkAnchor = WorldKit.part(floor, "SparkAnchor", Vector3.new(4.5, 2.2, 5), CFrame.new(pos), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
 			Transparency = 1,
 			CanCollide = false,
 		})
-		WorldKit.sparks(sparkAnchor, 2)
+		WorldKit.sparks(sparkAnchor, 3)
 	end
 
 	local dressed, dressErr = pcall(function()

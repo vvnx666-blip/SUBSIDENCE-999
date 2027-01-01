@@ -121,7 +121,11 @@ function ElevatorSystem.build(parent: Instance)
 	WorldKit.pointLight(lamp, Color3.fromRGB(236, 214, 176), 0.7, 16)
 	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(232, 210, 172), 0.38, 14, 64)
 	lamp:SetAttribute("Flicker", true)
-	WorldKit.sparks(lamp, 2)
+	local sparkAnchor = WorldKit.part(cabin, "SparkAnchor", Vector3.new(6, 2.4, 6), CFrame.new(0, 6.2, -8), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
+		Transparency = 1,
+		CanCollide = false,
+	})
+	WorldKit.sparks(sparkAnchor, 3)
 
 	local status = WorldKit.part(cabin, "StatusPlate", Vector3.new(4.6, 1.4, 0.12), CFrame.new(-4.4, 7.2, -15.05), Color3.fromRGB(10, 12, 14), Enum.Material.Metal)
 	WorldKit.surfaceText(status, Enum.NormalId.Front, "THE RIG", Color3.fromRGB(120, 220, 190), Color3.fromRGB(8, 10, 12))

@@ -118,26 +118,29 @@ function WorldKit.sparks(parent: BasePart, rate: number?)
 	local sparks = Instance.new("ParticleEmitter")
 	sparks.Name = "Sparks"
 	sparks.Texture = "rbxasset://textures/particles/sparkles_main.dds"
-	sparks.Rate = rate or 2
-	sparks.Lifetime = NumberRange.new(0.6, 1.2)
-	sparks.Speed = NumberRange.new(0.2, 0.8)
-	sparks.SpreadAngle = Vector2.new(40, 40)
-	sparks.EmissionDirection = Enum.NormalId.Bottom
+	sparks.Enabled = true
+	sparks.Rate = rate or 3
+	sparks.Lifetime = NumberRange.new(1.4, 2.2)
+	sparks.Speed = NumberRange.new(0.15, 0.55)
+	sparks.SpreadAngle = Vector2.new(180, 180)
+	sparks.EmissionDirection = Enum.NormalId.Top
 	sparks.Rotation = NumberRange.new(0, 360)
-	sparks.RotSpeed = NumberRange.new(-30, 30)
+	sparks.RotSpeed = NumberRange.new(-20, 20)
 	sparks.Size = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.05),
-		NumberSequenceKeypoint.new(0.35, 0.1),
-		NumberSequenceKeypoint.new(1, 0),
+		NumberSequenceKeypoint.new(0, 0.28),
+		NumberSequenceKeypoint.new(0.4, 0.52),
+		NumberSequenceKeypoint.new(1, 0.08),
 	})
 	sparks.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.2),
+		NumberSequenceKeypoint.new(0, 0.05),
+		NumberSequenceKeypoint.new(0.7, 0.2),
 		NumberSequenceKeypoint.new(1, 1),
 	})
-	sparks.Color = ColorSequence.new(Color3.fromRGB(255, 186, 112), Color3.fromRGB(168, 214, 208))
-	sparks.LightEmission = 0.75
+	sparks.Color = ColorSequence.new(Color3.fromRGB(255, 196, 120), Color3.fromRGB(255, 168, 84))
+	sparks.LightEmission = 1
 	sparks.LightInfluence = 0
-	sparks.Acceleration = Vector3.new(0, -0.6, 0)
+	sparks.ZOffset = 1
+	sparks.Acceleration = Vector3.new(0, 0.15, 0)
 	sparks.Parent = parent
 	return sparks
 end

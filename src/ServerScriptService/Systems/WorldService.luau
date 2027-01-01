@@ -57,18 +57,18 @@ local function lighting()
 	-- Specular stays below the previous 0.72 so lobby stone and avatars do not wash white.
 	Lighting.EnvironmentSpecularScale = 0.24
 	Lighting.FogColor = Color3.fromRGB(32, 46, 48)
-	Lighting.FogStart = 6
-	Lighting.FogEnd = 108
+	Lighting.FogStart = 8
+	Lighting.FogEnd = 58
 	Lighting.GlobalShadows = true
 	Lighting.ShadowSoftness = 0.18
 	-- Keep the hazy exposure that left the hall readable.
 	Lighting.ExposureCompensation = 0.14
 
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
-	atmosphere.Density = 0.5
-	atmosphere.Offset = 0.16
-	atmosphere.Haze = 2.2
-	atmosphere.Glare = 0.08
+	atmosphere.Density = 0.58
+	atmosphere.Offset = 0.18
+	atmosphere.Haze = 3.1
+	atmosphere.Glare = 0.14
 	atmosphere.Color = Color3.fromRGB(86, 112, 114)
 	atmosphere.Decay = Color3.fromRGB(48, 62, 64)
 	atmosphere.Parent = Lighting
@@ -76,20 +76,20 @@ local function lighting()
 	local grade = ensureEffect("ColorCorrectionEffect", "Grade") :: ColorCorrectionEffect
 	grade.Enabled = true
 	grade.Brightness = -0.01
-	grade.Contrast = 0.14
-	grade.Saturation = 0.04
-	grade.TintColor = Color3.fromRGB(188, 216, 212)
+	grade.Contrast = 0.18
+	grade.Saturation = 0.1
+	grade.TintColor = Color3.fromRGB(176, 214, 210)
 	local legacyGrade = Lighting:FindFirstChild("ColorCorrection")
 	if legacyGrade and legacyGrade:IsA("ColorCorrectionEffect") then
 		legacyGrade.Enabled = false
 	end
 
-	-- Wide, soft bloom so the haze covers the room. Intensity stays below the level that flattened the avatar.
+	-- Soft bloom has to read across the room. Lobby fill is lower so clothing does not flatten with it.
 	local bloom = ensureEffect("BloomEffect", "SoftBloom") :: BloomEffect
 	bloom.Enabled = true
-	bloom.Intensity = 0.28
-	bloom.Size = 40
-	bloom.Threshold = 1.05
+	bloom.Intensity = 0.52
+	bloom.Size = 36
+	bloom.Threshold = 0.9
 	local legacyBloom = Lighting:FindFirstChild("Bloom")
 	if legacyBloom and legacyBloom:IsA("BloomEffect") then
 		legacyBloom.Enabled = false
@@ -121,14 +121,14 @@ function WorldService.applyRaidMood(collapsing: boolean)
 		end
 	else
 		Lighting.FogColor = Color3.fromRGB(32, 46, 48)
-		Lighting.FogStart = 6
-		Lighting.FogEnd = 108
+		Lighting.FogStart = 8
+		Lighting.FogEnd = 58
 		Lighting.Ambient = Color3.fromRGB(42, 54, 56)
 		Lighting.ExposureCompensation = 0.14
 		if grade and grade:IsA("ColorCorrectionEffect") then
-			grade.TintColor = Color3.fromRGB(188, 216, 212)
-			grade.Contrast = 0.14
-			grade.Saturation = 0.04
+			grade.TintColor = Color3.fromRGB(176, 214, 210)
+			grade.Contrast = 0.18
+			grade.Saturation = 0.1
 		end
 	end
 end
@@ -142,9 +142,9 @@ function WorldService.buildLobby()
 	local lit, lightErr = pcall(lighting)
 	if not lit then
 		warn("[SUBSIDENCE 999] lighting setup failed: ", lightErr)
-		Lighting.FogStart = 6
-		Lighting.FogEnd = 108
-		Lighting.FogColor = Color3.fromRGB(36, 40, 44)
+		Lighting.FogStart = 8
+		Lighting.FogEnd = 58
+		Lighting.FogColor = Color3.fromRGB(32, 46, 48)
 	end
 
 	-- Clear default baseplate if present.
@@ -217,7 +217,7 @@ function WorldService.buildLobby()
 		classLabel.MaxDistance = 10
 		classLabel:SetAttribute("UsePrompt", true)
 		classLabel:SetAttribute("ClassId", info.id)
-		local light = WorldKit.pointLight(pad, classGlow[info.id], 0.48, 9)
+		local light = WorldKit.pointLight(pad, classGlow[info.id], 0.42, 6)
 		light.Shadows = false
 		rememberFloat(halo, index * 0.7)
 		rememberFloat(pad, index * 0.7)
@@ -237,17 +237,22 @@ function WorldService.buildLobby()
 		local center = x == 0
 		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), if center then 0.22 else 0.46, if center then 14 else 20)
 		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), if center then 0.1 else 0.2, if center then 12 else 16, 48)
-		if not center then
-			WorldKit.sparks(fixture, 2)
-		end
 	end
-	for _, pos in ipairs({ Vector3.new(-16, 7, -28), Vector3.new(16, 7, -28), Vector3.new(-14, 6, -44), Vector3.new(14, 6, -44) }) do
+	-- Side fills stay off the spawn so the avatar keeps clothing color. Side lamps still light the hall.
+	for _, pos in ipairs({ Vector3.new(-20, 7, -26), Vector3.new(20, 7, -26), Vector3.new(-18, 6, -46), Vector3.new(18, 6, -46) }) do
 		local fill = WorldKit.part(lobby, "LobbyFill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(pos), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
 			Transparency = 1,
 			CanCollide = false,
 		})
-		local light = WorldKit.pointLight(fill, Color3.fromRGB(228, 196, 156), 0.42, 24)
-		light.Shadows = false
+		local light = WorldKit.pointLight(fill, Color3.fromRGB(228, 196, 156), 0.2, 14)
+		light.Shadows = true
+	end
+	for _, pos in ipairs({ Vector3.new(-7, 5.6, -42), Vector3.new(7, 5.6, -42), Vector3.new(0, 5.2, -27) }) do
+		local sparkAnchor = WorldKit.part(lobby, "SparkAnchor", Vector3.new(5.5, 2.4, 3.2), CFrame.new(pos), Color3.fromRGB(40, 42, 40), Enum.Material.SmoothPlastic, {
+			Transparency = 1,
+			CanCollide = false,
+		})
+		WorldKit.sparks(sparkAnchor, 3)
 	end
 
 	-- Rain sheets outside back windows
