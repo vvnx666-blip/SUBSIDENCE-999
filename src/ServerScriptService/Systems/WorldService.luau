@@ -3,7 +3,6 @@ local Workspace = game:GetService("Workspace")
 
 local WorldKit = require(script.Parent.WorldKit)
 local ElevatorSystem = require(script.Parent.ElevatorSystem)
-local PbrRuntime = require(script.Parent.PbrRuntime)
 
 local WorldService = {}
 
@@ -30,10 +29,10 @@ local function lighting()
 		Lighting.LightingStyle = Enum.LightingStyle.Realistic
 		Lighting.PrioritizeLightingQuality = true
 	end)
-	Lighting.Brightness = 0.85
-	Lighting.ClockTime = 20.15
-	Lighting.Ambient = Color3.fromRGB(12, 14, 16)
-	Lighting.OutdoorAmbient = Color3.fromRGB(22, 26, 32)
+	Lighting.Brightness = 1.6
+	Lighting.ClockTime = 19.2
+	Lighting.Ambient = Color3.fromRGB(46, 48, 52)
+	Lighting.OutdoorAmbient = Color3.fromRGB(58, 62, 68)
 	Lighting.ColorShift_Top = Color3.fromRGB(48, 56, 64)
 	Lighting.ColorShift_Bottom = Color3.fromRGB(8, 8, 10)
 	Lighting.EnvironmentDiffuseScale = 0.28
@@ -43,7 +42,7 @@ local function lighting()
 	Lighting.FogEnd = 96
 	Lighting.GlobalShadows = true
 	Lighting.ShadowSoftness = 0.28
-	Lighting.ExposureCompensation = -0.08
+	Lighting.ExposureCompensation = 0.12
 
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
 	atmosphere.Density = 0.48
@@ -92,8 +91,8 @@ function WorldService.applyRaidMood(collapsing: boolean)
 		Lighting.FogColor = Color3.fromRGB(36, 40, 44)
 		Lighting.FogStart = 8
 		Lighting.FogEnd = 96
-		Lighting.Ambient = Color3.fromRGB(12, 14, 16)
-		Lighting.ExposureCompensation = -0.08
+		Lighting.Ambient = Color3.fromRGB(46, 48, 52)
+		Lighting.ExposureCompensation = 0.12
 		if grade and grade:IsA("ColorCorrectionEffect") then
 			grade.TintColor = Color3.fromRGB(214, 224, 232)
 			grade.Contrast = 0.16
@@ -125,12 +124,12 @@ function WorldService.buildLobby()
 	lobby.Parent = world
 
 	local stone = Color3.fromRGB(38, 40, 44)
-	local wall = Color3.fromRGB(52, 50, 48)
+	local wall = Color3.fromRGB(132, 126, 116)
 	local trim = Color3.fromRGB(86, 70, 48)
 
-	WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(46, 48, 50), Enum.Material.Marble)
-	WorldKit.part(lobby, "FloorWear", Vector3.new(18, 0.04, 22), CFrame.new(0, 0.03, -28), Color3.fromRGB(36, 38, 40), Enum.Material.Concrete, { CanCollide = false })
-	WorldKit.part(lobby, "Ceiling", Vector3.new(56, 1, 36), CFrame.new(0, 16.5, -34), Color3.fromRGB(24, 25, 27), Enum.Material.Concrete)
+	WorldKit.part(lobby, "Floor", Vector3.new(56, 1, 36), CFrame.new(0, -0.5, -34), Color3.fromRGB(118, 116, 110), Enum.Material.Concrete)
+	WorldKit.part(lobby, "FloorWear", Vector3.new(18, 0.04, 22), CFrame.new(0, 0.03, -28), Color3.fromRGB(96, 90, 82), Enum.Material.Concrete, { CanCollide = false })
+	WorldKit.part(lobby, "Ceiling", Vector3.new(56, 1, 36), CFrame.new(0, 16.5, -34), Color3.fromRGB(86, 84, 80), Enum.Material.Concrete)
 	WorldKit.part(lobby, "Back", Vector3.new(56, 17, 1), CFrame.new(0, 8, -52), wall, Enum.Material.Concrete)
 	WorldKit.part(lobby, "Left", Vector3.new(1, 17, 36), CFrame.new(-28, 8, -34), wall, Enum.Material.Concrete)
 	WorldKit.part(lobby, "Right", Vector3.new(1, 17, 36), CFrame.new(28, 8, -34), wall, Enum.Material.Concrete)
@@ -175,9 +174,10 @@ function WorldService.buildLobby()
 
 	-- Lobby lights
 	for _, x in ipairs({ -16, 0, 16 }) do
-		local fixture = WorldKit.part(lobby, "LobbyLamp", Vector3.new(4, 0.2, 0.5), CFrame.new(x, 15.8, -34), Color3.fromRGB(210, 200, 170), Enum.Material.Neon)
+		local fixture = WorldKit.part(lobby, "LobbyLamp", Vector3.new(5.2, 0.28, 0.7), CFrame.new(x, 15.6, -34), Color3.fromRGB(232, 224, 196), Enum.Material.Neon)
 		fixture:SetAttribute("Flicker", true)
-		WorldKit.pointLight(fixture, Color3.fromRGB(220, 205, 170), 1.1, 22)
+		WorldKit.pointLight(fixture, Color3.fromRGB(236, 226, 196), 2.4, 32)
+		WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(230, 220, 190), 2.2, 28, 80)
 	end
 
 	-- Rain sheets outside back windows
@@ -221,34 +221,12 @@ function WorldService.buildLobby()
 	rainBed.RollOffMaxDistance = 90
 	rainBed:Play()
 
-	-- Materials are optional. A failed skin must not erase the lobby or elevator.
-	local dressed, dressErr = pcall(function()
-		local rig = ElevatorSystem.model()
-		local doorL = rig and rig:FindFirstChild("DoorL")
-		local doorR = rig and rig:FindFirstChild("DoorR")
-		local heroL = PbrRuntime.placeHero("ElevatorDoor", CFrame.new(-3.15, 5.05, -0.72), 3.15, "Metal", rig)
-		local heroR = PbrRuntime.placeHero("ElevatorDoor", CFrame.new(3.15, 5.05, -0.72) * CFrame.Angles(0, math.pi, 0), 3.15, "Metal", rig)
-		local function carry(mesh, door)
-			if mesh and door and door:IsA("BasePart") then
-				mesh.Anchored = false
-				mesh.Massless = true
-				local weld = Instance.new("WeldConstraint")
-				weld.Part0 = door
-				weld.Part1 = mesh
-				weld.Parent = mesh
-			end
-		end
-		carry(heroL, doorL)
-		carry(heroR, doorR)
-		PbrRuntime.placeHero("SupplyCrate", CFrame.new(-12, 0.7, -30), 2.2, "Wood", lobby)
-		PbrRuntime.placeHero("SupplyCrate", CFrame.new(12.5, 0.7, -29), 2.0, "Wood", lobby)
-		PbrRuntime.placeHero("FluorescentLamp", CFrame.new(0, 15.4, -34), 2.4, "Metal", lobby)
-		PbrRuntime.placeHero("DebrisCluster", CFrame.new(8, 0.2, -46), 2.6, "Concrete", lobby)
-		PbrRuntime.skinTree(world)
-	end)
-	if not dressed then
-		warn("[SUBSIDENCE 999] material dress failed: ", dressErr)
-	end
+	-- Part-built props. Runtime MeshParts were empty in Studio, so they are not used.
+	local crate = WorldKit.part(lobby, "LobbyCrate", Vector3.new(2.4, 2.0, 2.0), CFrame.new(-12, 1.1, -30), Color3.fromRGB(132, 96, 58), Enum.Material.Wood)
+	WorldKit.part(lobby, "LobbyCrateBand", Vector3.new(2.5, 0.14, 2.1), crate.CFrame * CFrame.new(0, 0.45, 0), Color3.fromRGB(118, 122, 126), Enum.Material.Metal)
+	WorldKit.part(lobby, "LobbyCrate", Vector3.new(2.2, 1.8, 1.8), CFrame.new(12.5, 1.0, -29), Color3.fromRGB(124, 90, 54), Enum.Material.Wood)
+	WorldKit.part(lobby, "LobbyDebris", Vector3.new(2.2, 0.7, 1.6), CFrame.new(8, 0.45, -46), Color3.fromRGB(128, 122, 112), Enum.Material.Concrete)
+	WorldKit.wedge(lobby, "LobbyChunk", Vector3.new(1.4, 0.8, 1.2), CFrame.new(9.2, 0.5, -46.6), Color3.fromRGB(118, 112, 104), Enum.Material.Concrete)
 
 	return world
 end

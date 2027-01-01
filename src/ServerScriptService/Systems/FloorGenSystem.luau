@@ -1,20 +1,19 @@
 -- Authored abandoned-office floor. Parts, not a gray box.
 local WorldKit = require(script.Parent.WorldKit)
 local WorldService = require(script.Parent.WorldService)
-local PbrRuntime = require(script.Parent.PbrRuntime)
 
 local FloorGenSystem = {}
 
 local current: Model?
 
-local WALL = Color3.fromRGB(158, 148, 132)
-local WALL_STAIN = Color3.fromRGB(118, 108, 96)
-local CARPET = Color3.fromRGB(58, 54, 50)
-local CEILING = Color3.fromRGB(176, 174, 166)
-local METAL = Color3.fromRGB(78, 74, 70)
-local RUST = Color3.fromRGB(96, 64, 42)
-local WOOD = Color3.fromRGB(84, 62, 42)
-local DARK = Color3.fromRGB(28, 28, 30)
+local WALL = Color3.fromRGB(176, 166, 148)
+local WALL_STAIN = Color3.fromRGB(142, 128, 110)
+local CARPET = Color3.fromRGB(92, 82, 72)
+local CEILING = Color3.fromRGB(196, 192, 182)
+local METAL = Color3.fromRGB(124, 120, 114)
+local RUST = Color3.fromRGB(142, 88, 54)
+local WOOD = Color3.fromRGB(128, 92, 58)
+local DARK = Color3.fromRGB(48, 50, 52)
 
 local function wall(parent: Instance, name: string, size: Vector3, cf: CFrame, stained: boolean?)
 	return WorldKit.part(parent, name, size, cf, if stained then WALL_STAIN else WALL, Enum.Material.Concrete)
@@ -23,9 +22,10 @@ end
 local function ceilingLamp(parent: Instance, x: number, z: number, dead: boolean?)
 	local fixture = WorldKit.part(parent, "Fluoro", Vector3.new(4.4, 0.18, 0.55), CFrame.new(x, 12.55, z), if dead then Color3.fromRGB(70, 72, 68) else Color3.fromRGB(214, 226, 210), Enum.Material.Neon)
 	if not dead then
-		fixture:SetAttribute("Flicker", math.random() < 0.55)
-		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(206, 220, 208), 1.35, 18, 70)
+		fixture:SetAttribute("Flicker", math.random() < 0.35)
+		local light = WorldKit.spot(fixture, Enum.NormalId.Bottom, Color3.fromRGB(220, 230, 214), 2.6, 26, 85)
 		light.Shadows = true
+		WorldKit.pointLight(fixture, Color3.fromRGB(214, 224, 208), 1.8, 22)
 	end
 	return fixture
 end
@@ -124,7 +124,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	wall(floor, "CorrR3", Vector3.new(1, 13, 12), CFrame.new(5.5, 6.5, 69), true)
 
 	ceilingLamp(floor, 0, 22, false)
-	ceilingLamp(floor, 0, 38, true)
+	ceilingLamp(floor, 0, 38, false)
 	ceilingLamp(floor, 0, 54, false)
 	ceilingLamp(floor, 0, 68, false)
 
@@ -145,7 +145,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	cabinet(floor, -28, 56)
 	cabinet(floor, -28, 62)
 	WorldKit.part(floor, "Shelf", Vector3.new(8, 5, 1.2), CFrame.new(-18, 2.6, 68), METAL, Enum.Material.Metal)
-	ceilingLamp(floor, -18, 56, true)
+	ceilingLamp(floor, -18, 56, false)
 	debris(floor, -12, 60)
 
 	-- Cubicle farm east, Z 18-46
@@ -182,7 +182,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 		WorldKit.pointLight(led, Color3.fromRGB(40, 180, 90), 0.4, 6)
 		rack:SetAttribute("Rack", true)
 	end
-	ceilingLamp(floor, 0, 86, true)
+	ceilingLamp(floor, 0, 86, false)
 	local threatNest = WorldKit.part(floor, "ThreatNest", Vector3.new(2, 0.2, 2), CFrame.new(8, 0.3, 92), Color3.fromRGB(20, 8, 8), Enum.Material.SmoothPlastic, { Transparency = 1, CanCollide = false })
 	threatNest:SetAttribute("ThreatNest", true)
 
@@ -196,7 +196,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	column:SetAttribute("Broken", false)
 	WorldKit.billboard(column, "承重柱  E 拆除", Color3.fromRGB(255, 170, 90), Vector2.new(170, 32))
 	WorldKit.pointLight(column, Color3.fromRGB(180, 90, 40), 0.45, 10)
-	ceilingLamp(floor, 34, 86, true)
+	ceilingLamp(floor, 34, 86, false)
 
 	-- Ceiling holes / hanging tiles
 	WorldKit.part(floor, "HangTile", Vector3.new(3.2, 0.12, 2.4), CFrame.new(0, 11.2, 40) * CFrame.Angles(0.4, 0.2, 0.1), CEILING, Enum.Material.Concrete)
@@ -263,18 +263,7 @@ function FloorGenSystem.build(floorIndex: number): Model
 	WorldKit.part(floor, "CrateBand", Vector3.new(2.3, 0.12, 1.9), crateA.CFrame * CFrame.new(0, 0.4, 0), Color3.fromRGB(70, 74, 78), Enum.Material.Metal)
 	WorldKit.part(floor, "CrateDress", Vector3.new(2.0, 1.6, 1.6), CFrame.new(36, 1.0, 78), Color3.fromRGB(104, 80, 48), Enum.Material.Wood)
 
-	local dressed, dressErr = pcall(function()
-		PbrRuntime.placeHero("SupplyCrate", CFrame.new(-26, 1.1, 48), 2.1, "Wood", floor)
-		PbrRuntime.placeHero("SupplyCrate", CFrame.new(36, 1.0, 78), 2.0, "Wood", floor)
-		PbrRuntime.placeHero("FluorescentLamp", CFrame.new(0, 12.2, 22), 2.2, "Metal", floor)
-		PbrRuntime.placeHero("FluorescentLamp", CFrame.new(16, 12.2, 30), 2.2, "Metal", floor)
-		PbrRuntime.placeHero("DebrisCluster", CFrame.new(34, 0.3, 84), 2.8, "Concrete", floor)
-		PbrRuntime.placeHero("DebrisCluster", CFrame.new(-12, 0.3, 60), 2.4, "Concrete", floor)
-		PbrRuntime.skinTree(floor)
-	end)
-	if not dressed then
-		warn("[SUBSIDENCE 999] floor material dress failed: ", dressErr)
-	end
+	-- Existing crates and debris are already built from parts above.
 
 	floor:SetAttribute("FloorIndex", floorIndex)
 	return floor

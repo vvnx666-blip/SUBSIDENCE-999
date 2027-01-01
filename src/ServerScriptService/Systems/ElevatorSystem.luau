@@ -61,10 +61,10 @@ function ElevatorSystem.build(parent: Instance)
 	cabin.Name = "Cabin"
 	cabin.Parent = rig
 
-	local steel = Color3.fromRGB(58, 62, 66)
-	local dark = Color3.fromRGB(28, 30, 33)
-	local rust = Color3.fromRGB(92, 62, 42)
-	local grate = Color3.fromRGB(46, 48, 50)
+	local steel = Color3.fromRGB(118, 122, 126)
+	local dark = Color3.fromRGB(72, 74, 78)
+	local rust = Color3.fromRGB(138, 86, 52)
+	local grate = Color3.fromRGB(96, 98, 102)
 
 	WorldKit.part(cabin, "Floor", Vector3.new(14, 0.6, 15), CFrame.new(0, 0.3, -8), grate, Enum.Material.DiamondPlate)
 	WorldKit.part(cabin, "Ceiling", Vector3.new(14, 0.5, 15), CFrame.new(0, 11.4, -8), dark, Enum.Material.Metal)
@@ -78,8 +78,22 @@ function ElevatorSystem.build(parent: Instance)
 	WorldKit.part(cabin, "FrameL", Vector3.new(1.1, 9.2, 0.7), CFrame.new(-6.4, 5.1, -0.7), rust, Enum.Material.CorrodedMetal)
 	WorldKit.part(cabin, "FrameR", Vector3.new(1.1, 9.2, 0.7), CFrame.new(6.4, 5.1, -0.7), rust, Enum.Material.CorrodedMetal)
 
-	leftDoor = WorldKit.part(rig, "DoorL", Vector3.new(6.2, 9, 0.35), CFrame.new(-3.15, 5.05, -0.55), Color3.fromRGB(74, 78, 82), Enum.Material.Metal)
-	rightDoor = WorldKit.part(rig, "DoorR", Vector3.new(6.2, 9, 0.35), CFrame.new(3.15, 5.05, -0.55), Color3.fromRGB(74, 78, 82), Enum.Material.Metal)
+	leftDoor = WorldKit.part(rig, "DoorL", Vector3.new(6.2, 9, 0.35), CFrame.new(-3.15, 5.05, -0.55), Color3.fromRGB(132, 136, 140), Enum.Material.Metal)
+	rightDoor = WorldKit.part(rig, "DoorR", Vector3.new(6.2, 9, 0.35), CFrame.new(3.15, 5.05, -0.55), Color3.fromRGB(132, 136, 140), Enum.Material.Metal)
+	local panelL = WorldKit.part(rig, "DoorPanelL", Vector3.new(4.4, 6.2, 0.08), CFrame.new(-3.15, 5.2, -0.74), Color3.fromRGB(86, 108, 104), Enum.Material.Metal, { CanCollide = false })
+	local panelR = WorldKit.part(rig, "DoorPanelR", Vector3.new(4.4, 6.2, 0.08), CFrame.new(3.15, 5.2, -0.74), Color3.fromRGB(86, 108, 104), Enum.Material.Metal, { CanCollide = false })
+	panelL.Anchored = false
+	panelR.Anchored = false
+	panelL.Massless = true
+	panelR.Massless = true
+	local weldL = Instance.new("WeldConstraint")
+	weldL.Part0 = leftDoor
+	weldL.Part1 = panelL
+	weldL.Parent = panelL
+	local weldR = Instance.new("WeldConstraint")
+	weldR.Part0 = rightDoor
+	weldR.Part1 = panelR
+	weldR.Parent = panelR
 	WorldKit.part(leftDoor, "SlitL", Vector3.new(1.4, 2.2, 0.08), leftDoor.CFrame * CFrame.new(1.4, 1.4, -0.18), Color3.fromRGB(18, 22, 24), Enum.Material.Glass, { Transparency = 0.35, CanCollide = false })
 	-- slit as sibling so door tween stays simple
 	local slitL = WorldKit.part(rig, "DoorSlitL", Vector3.new(1.3, 2.1, 0.08), CFrame.new(-1.7, 6.4, -0.74), Color3.fromRGB(20, 28, 30), Enum.Material.Glass, { Transparency = 0.4, CanCollide = false })
@@ -97,8 +111,9 @@ function ElevatorSystem.build(parent: Instance)
 	WorldKit.part(cabin, "Panel", Vector3.new(1.6, 2.4, 0.2), CFrame.new(5.6, 5.4, -14.9), Color3.fromRGB(24, 26, 28), Enum.Material.Metal)
 	WorldKit.billboard(lever, "E  拉闸", Color3.fromRGB(255, 210, 120), Vector2.new(120, 28))
 
-	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(3.2, 0.2, 0.6), CFrame.new(0, 11.05, -8), Color3.fromRGB(220, 230, 210), Enum.Material.Neon)
-	WorldKit.pointLight(lamp, Color3.fromRGB(210, 220, 200), 1.6, 18)
+	local lamp = WorldKit.part(cabin, "CabinLamp", Vector3.new(4.4, 0.24, 0.7), CFrame.new(0, 11.05, -8), Color3.fromRGB(236, 240, 220), Enum.Material.Neon)
+	WorldKit.pointLight(lamp, Color3.fromRGB(230, 234, 214), 3.2, 24)
+	WorldKit.spot(lamp, Enum.NormalId.Bottom, Color3.fromRGB(226, 230, 210), 2.6, 22, 90)
 	lamp:SetAttribute("Flicker", true)
 
 	local status = WorldKit.part(cabin, "StatusPlate", Vector3.new(4.6, 1.4, 0.12), CFrame.new(-4.4, 7.2, -15.05), Color3.fromRGB(10, 12, 14), Enum.Material.Metal)

@@ -166,45 +166,10 @@ function PbrRuntime.init(): boolean
 	return ready
 end
 
-function PbrRuntime.skinPart(part: BasePart)
-	if not ready or not cubeMesh then
-		return
-	end
-	if part:GetAttribute("PbrSkinned") == true or part.Transparency >= 1 then
-		return
-	end
-	local mapName = MATERIAL_MAP[part.Material]
-	if not mapName then
-		return
-	end
-	if part.Size.X * part.Size.Y * part.Size.Z < 0.4 then
-		return
-	end
-	local skin = cubeMesh:Clone()
-	skin.Name = part.Name .. "_PBR"
-	skin.Anchored = true
-	skin.CanCollide = false
-	skin.CanQuery = false
-	skin.CanTouch = false
-	skin.CastShadow = part.CastShadow
-	skin.Size = part.Size
-	skin.CFrame = part.CFrame
-	skin.Color = part.Color
-	skin.Material = part.Material
-	local surface = appearance(mapName)
-	if surface then
-		surface.Parent = skin
-	end
-	skin.Parent = part
-	-- Unanchor and weld so door tweens carry the skin. Static parts stay anchored.
-	skin.Anchored = false
-	skin.Massless = true
-	local weld = Instance.new("WeldConstraint")
-	weld.Part0 = part
-	weld.Part1 = skin
-	weld.Parent = skin
-	part.Transparency = 1
-	part:SetAttribute("PbrSkinned", true)
+function PbrRuntime.skinPart(_part: BasePart)
+	-- Mac Studio produced MeshParts with empty MeshId and empty SurfaceAppearance maps.
+	-- The played scene stays on authored parts and materials.
+	return
 end
 
 function PbrRuntime.skinTree(root: Instance)
@@ -218,26 +183,9 @@ function PbrRuntime.skinTree(root: Instance)
 	end
 end
 
-function PbrRuntime.placeHero(name: string, cf: CFrame, scale: number, mapName: string, parent: Instance): MeshPart?
-	if not PbrRuntime.init() then
-		return nil
-	end
-	local template = heroTemplates[name]
-	if not template then
-		return nil
-	end
-	local mesh = template:Clone()
-	mesh.Name = name
-	mesh.Anchored = true
-	mesh.CanCollide = false
-	mesh.CFrame = cf
-	mesh.Size = template.Size * scale
-	local surface = appearance(mapName)
-	if surface then
-		surface.Parent = mesh
-	end
-	mesh.Parent = parent
-	return mesh
+function PbrRuntime.placeHero(_name: string, _cf: CFrame, _scale: number, _mapName: string, _parent: Instance): MeshPart?
+	-- Do not spawn MeshParts that this pipeline cannot give a real MeshId.
+	return nil
 end
 
 return PbrRuntime
